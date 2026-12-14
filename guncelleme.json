@@ -1,7 +1,7 @@
 {
- "versionCode": 13,
- "versionName": "1.7.4",
+ "versionCode": 14,
+ "versionName": "1.7.5",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "b60ed55b15ef6e361f977799ac3237acf70a369863b60382f1bb611b703e2ca2",
- "notlar": "Pazar bölümüne Üreticiler sayfası eklendi: yazıcısı olanları gör, profiline bak, isteğini doğrudan yaz. İş bitince müşteri ve üretici birbirini 1-5 yıldızla puanlar. Ödeme ve kargonun uygulama dışında olduğu her adımda açıkça yazıyor. Ayarlar'a Gizlilik bölümü eklendi. Kayıtların aynen kalır."
+ "sha256": "fad7b9e64f6fbef2691672e8c0d2344414d4057c5f80f2ccefb5dee33482bdda",
+ "notlar": "Ekranlar yenilendi: alt menü artık yazılı ve her ekranda aynı, Özet ve Ayarlar üstte sabit duruyor. Keşfet yüklenirken sayfa artık zıplamıyor. Tablette ekran ortalanıyor. Telefon belleği azaldığında uygulama kapanmak yerine kendini yeniden açıyor. Kayıtların aynen kalır."
 }

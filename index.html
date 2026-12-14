@@ -47,7 +47,9 @@ button{cursor:pointer}
 .ust h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .ust p{margin:3px 0 0;font-size:14px;color:var(--soluk)}
 .ust .bos{display:none}
-.ust>div:nth-child(2){flex:1;min-width:0}
+.ust .ustbaslik{flex:1;min-width:0}
+.ust .ustdugme{display:flex;gap:8px;flex:none}
+.ust #geriBtn{align-self:flex-end}
 .ikonbtn{width:40px;height:40px;border-radius:20px;border:0;background:var(--alan);display:grid;place-items:center;color:var(--yazi);flex:none}
 .ikonbtn:active{opacity:.6}
 main{padding:0 16px 20px}
@@ -95,7 +97,7 @@ nav#nav button{flex:1;min-width:0;background:none;border:0;color:var(--soluk);fo
 nav#nav button .ic{width:24px;height:24px;stroke-width:1.5;flex:none}
 nav#nav .nad{display:block;max-width:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 nav#nav button.on{color:var(--ana)}
-nav#nav button.on .ic{stroke-width:1.9}
+
 nav#nav .rozet{position:absolute;top:0;left:calc(50% + 7px);background:var(--anaDolgu);color:var(--uzerinde);font-size:10px;font-weight:600;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:grid;place-items:center}
 /* rakamlar */
 .dev{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
@@ -260,12 +262,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .seg{border-radius:14px;padding:3px}.seg button{border-radius:11px}
 nav#nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px 6px;border:0;border-radius:28px;align-items:center;box-shadow:0 10px 30px rgba(28,25,23,.14),0 2px 6px rgba(28,25,23,.06)}
 html[data-tema="koyu"] nav#nav{border:1px solid var(--cizgi2);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-nav#nav button{padding:8px 0 10px;gap:0}
-nav#nav button .nad{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-nav#nav button.on::after{content:"";position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:3px;background:var(--ana)}
-nav#nav .rozet{top:2px}
+nav#nav button{padding:4px 0 2px;gap:2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+nav#nav button .ic{width:22px;height:22px;stroke-width:1.7;box-sizing:content-box;padding:4px 14px;border-radius:16px;transition:background .15s,color .15s}
+nav#nav button.on .ic{background:var(--anaAcik)}
+nav#nav button .nad{font-size:10.5px;font-weight:500;line-height:1.2}
+nav#nav button.on .nad{font-weight:700}
+nav#nav .rozet{top:0;left:calc(50% + 8px)}
 nav#nav button.orta{flex:none;width:56px;height:56px;margin:-26px 4px 0;padding:0;border-radius:28px;background:var(--anaDolgu);color:var(--uzerinde);display:grid;place-items:center;box-shadow:0 8px 18px rgba(194,65,12,.38);border:4px solid var(--bg)}
-nav#nav button.orta .ic{width:26px;height:26px;stroke-width:2.2}
+nav#nav button.orta .ic{width:26px;height:26px;stroke-width:2.2;padding:0;background:none}
 nav#nav button.orta:active{transform:scale(.94)}
 /* Keşfet: kampanya kartları */
 .kpromo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}
@@ -302,6 +306,23 @@ nav#nav button.orta:active{transform:scale(.94)}
 .kgrid.yatay .kdaha{flex:0 0 120px;border:0;border-radius:18px;background:var(--anaAcik);color:var(--ana);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 details.kfiltre{border-top:0;margin-top:10px;padding-top:0}
 details.kfiltre summary{padding:6px 2px;font-size:14px;color:var(--ana)}
+
+/* 1.7.5 düzen: üst düğmeler, geniş ekran, sabit Keşfet */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a{touch-action:manipulation}
+.ikonbtn.on{background:var(--anaAcik);color:var(--ana);box-shadow:none}
+.ust{padding-left:max(20px,calc((100% - 720px)/2));padding-right:max(20px,calc((100% - 720px)/2))}
+main{padding-left:max(16px,calc((100% - 720px)/2));padding-right:max(16px,calc((100% - 720px)/2))}
+.kgrid{grid-template-columns:repeat(auto-fill,minmax(min(150px,calc(50% - 6px)),1fr))}
+.kkart .kad{min-height:2.6em}
+#kDurum{min-height:2.8em}
+.kpromo .kp{min-height:164px}
+.kiskelet .kres{animation:kparla 1.2s ease-in-out infinite}
+@keyframes kparla{50%{opacity:.55}}
+.kbasrow.kiskelet h3{width:180px;height:20px;border-radius:8px;background:var(--alan)}
+@media (max-width:350px){nav#nav button .nad{display:none}nav#nav button .ic{padding:6px 10px}}
+@media (min-width:600px){nav#nav{left:50%;right:auto;width:560px;margin-left:-280px}.ozet3{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:600px){.sayfa{border-radius:20px 20px 0 0}}
 
 /* Pazar alanı */
 .pztur{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
@@ -567,7 +588,7 @@ try{
   <symbol id="i-musteri" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.1-3.4 3.8-5.3 7-5.3s5.9 1.9 7 5.3"/></symbol>
   <symbol id="i-atolye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.4a5.6 5.6 0 0 1 5.6 5.6M6.4 12A5.6 5.6 0 0 0 12 17.6"/></symbol>
   <symbol id="i-ozet" viewBox="0 0 24 24"><path d="M4 20h16M6.5 20v-6M11 20V9M15.5 20v-8M20 20V5"/></symbol>
-  <symbol id="i-ayar" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
+  <symbol id="i-ayar" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-arti" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-paylas" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
   <symbol id="i-kamera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13.5" r="3.3"/></symbol>
@@ -591,10 +612,13 @@ try{
 </svg>
 
 <header class="ust">
+  <button class="ikonbtn hidden" id="geriBtn" aria-label="Geri"><svg class="ic"><use href="#i-geri"/></svg></button>
   <div class="logo"><svg class="ic"><use href="#i-nozul"/></svg></div>
-  <div><h1 id="ustBaslik">Layerly</h1><p id="ustAlt">Art'st Studio</p></div>
-  <div class="bos"></div>
-  <button class="ikonbtn" id="ayarBtn" aria-label="Ayarlar"><svg class="ic"><use href="#i-ayar"/></svg></button>
+  <div class="ustbaslik"><h1 id="ustBaslik">Layerly</h1><p id="ustAlt">Art'st Studio</p></div>
+  <div class="ustdugme">
+    <button class="ikonbtn" id="ozetBtn" aria-label="Özet"><svg class="ic"><use href="#i-ozet"/></svg></button>
+    <button class="ikonbtn" id="ayarBtn" aria-label="Ayarlar"><svg class="ic"><use href="#i-ayar"/></svg></button>
+  </div>
 </header>
 
 <main>
@@ -1049,12 +1073,11 @@ try{
 <nav id="nav">
   <button data-t="hesap" class="on" aria-label="Hesapla"><svg class="ic"><use href="#i-hesap"/></svg><span class="nad">Hesapla</span></button>
   <button data-t="defter" aria-label="Defter"><svg class="ic"><use href="#i-defter"/></svg><span class="nad">Defter</span><span class="rozet hidden" id="rozetDefter"></span></button>
-  <button data-t="musteri" aria-label="Müşteriler"><svg class="ic"><use href="#i-musteri"/></svg><span class="nad">Müşteriler</span></button>
+  <button data-t="musteri" aria-label="Müşteriler"><svg class="ic"><use href="#i-musteri"/></svg><span class="nad">Müşteri</span></button>
   <button class="orta" id="navArti" aria-label="Hızlı tahmin"><svg class="ic"><use href="#i-arti"/></svg></button>
   <button data-t="atolye" aria-label="Atölye"><svg class="ic"><use href="#i-atolye"/></svg><span class="nad">Atölye</span><span class="rozet hidden" id="rozetAtolye"></span></button>
   <button data-t="pazar" aria-label="Pazar"><svg class="ic"><use href="#i-pazar"/></svg><span class="nad">Pazar</span><span class="rozet hidden" id="rozetPazar"></span></button>
   <button data-t="kesfet" aria-label="Keşfet"><svg class="ic"><use href="#i-kesfet"/></svg><span class="nad">Keşfet</span></button>
-  <button data-t="ozet" aria-label="Özet"><svg class="ic"><use href="#i-ozet"/></svg><span class="nad">Özet</span></button>
 </nav>
 
 <!-- ALT SAYFALAR -->
@@ -1348,7 +1371,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 13;
+const UI_SURUM = 14;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -1500,12 +1523,16 @@ function git(t) {
   document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x.dataset.t === t));
   document.querySelectorAll("main>section").forEach(s => s.classList.toggle("hidden", s.id !== "t-" + t));
   $("ustBaslik").textContent = BASLIK[t][0]; $("ustAlt").textContent = BASLIK[t][1];
-  $("ayarBtn").classList.toggle("hidden", t === "ayar" || t === "mak" || t === "mal");
+  $("ayarBtn").classList.toggle("on", t === "ayar" || t === "mak" || t === "mal");
+  $("ozetBtn").classList.toggle("on", t === "ozet");
+  $("geriBtn").classList.toggle("hidden", t !== "mak" && t !== "mal");
   ({ hesap: fillForm, defter: renderDefter, musteri: renderMusteriler, atolye: renderAtolye, ozet: renderKasa, kesfet: kesfetCiz, pazar: pazarCiz, ayar: renderSettings, mak: renderMachines, mal: renderMats })[t]();
   window.scrollTo(0, 0);
 }
 $("nav").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "navArti") { hzAc(); return; } if (b.dataset.t) git(b.dataset.t); };
 $("ayarBtn").onclick = () => git("ayar");
+$("ozetBtn").onclick = () => git("ozet");
+$("geriBtn").onclick = () => git("ayar");
 document.addEventListener("click", e => { const b = e.target.closest("[data-git]"); if (b) git(b.dataset.git); });
 window.geriBas = () => {
   if ($("diyalog").classList.contains("acik")) { dyKapat($("dyGirdi").classList.contains("hidden") ? false : null); return; }
@@ -2312,7 +2339,7 @@ function renderSettings() {
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.7.4 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm 1.7.5 · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -3272,7 +3299,8 @@ $("gListe").addEventListener("click", async e => {
 $("gZip").onclick = () => {
   if (!var_("disaAktar")) { tost("Bu özellik için Layerly 1.6 APK'sını kur."); return; }
   const yedek = { uygulama: "Layerly", surum: 2, tarih: bugun(), veri: D };
-  if (AND.disaAktar("zip", "Layerly-yedek-" + bugun() + ".zip", JSON.stringify(yedek))) { D.s.sonYedek = bugun(); save(); }
+  let ok = false; try { ok = AND.disaAktar("zip", "Layerly-yedek-" + bugun() + ".zip", JSON.stringify(yedek)); } catch (e) { ok = false; }
+  if (ok) { D.s.sonYedek = bugun(); save(); }
   else tost("Yedek hazırlanamadı.");
 };
 
@@ -3910,7 +3938,8 @@ async function kYukle(devam) {
     const qs = kSorgular.length ? kSorgular : [""];
     isler = []; Object.keys(ARAYICI).forEach(s => qs.forEach(q => isler.push({ s, q, devam: null })));
     $("kDurum").textContent = kSorgu ? `${tirnak(kSorgular)} aranıyor…` : "En popüler modeller getiriliyor…";
-    $("kSonuclar").innerHTML = `<div class="kgrid">${Array.from({ length: 6 }, () => `<div class="kkart"><div class="kres"></div><div class="kad">&nbsp;</div></div>`).join("")}</div>`;
+    const iskAna = !kSorgu && !kTumu, iskKart = () => `<div class="kkart kiskelet"><div class="kres"></div><div class="kad">&nbsp;</div><div class="kmeta">&nbsp;</div></div>`;
+    $("kSonuclar").innerHTML = iskAna ? `<div class="kbasrow kiskelet"><h3></h3></div><div class="kgrid yatay">${Array.from({ length: 4 }, iskKart).join("")}</div>` : `<div class="kgrid">${Array.from({ length: 6 }, iskKart).join("")}</div>`;
   }
   const dahaBtn = $("kDahaBtn"); if (devam && dahaBtn) { dahaBtn.disabled = true; dahaBtn.textContent = "Yükleniyor…"; }
   const notlar = new Map(), yeni = [], gorulen = new Set(kSonuc.map(x => x.url)), devamlar = [];
@@ -4078,15 +4107,16 @@ async function dilimleyiciyeGonder(g) {
   const sec = ["Telefondaki bir uygulamaya gönder (paylaş)", "Bilgisayara gönder (Drive, WhatsApp, Quick Share)", "İndirilenler klasörüne kaydet"];
   if (gc && ag.ip) sec.push(`Yazıcıya ağdan gönder (${ag.tur === "octoprint" ? "OctoPrint" : "Moonraker"}, ${ag.ip})`);
   const i = await secim("Dosya nereye gitsin?", sec);
-  if (i === 0) { if (!AND.modelPaylas(g.model, D.s.dilimleyiciPaket || "")) tost("Paylaşılamadı."); }
-  if (i === 1) { if (!AND.modelPaylas(g.model, "")) tost("Paylaşılamadı."); }
-  if (i === 2) { if (!AND.disaAktar("model", g.model, "")) tost("Kaydedilemedi."); }
+  const dene = f => { try { return f(); } catch (e) { return false; } };
+  if (i === 0) { if (!dene(() => AND.modelPaylas(g.model, D.s.dilimleyiciPaket || ""))) tost("Paylaşılamadı."); }
+  if (i === 1) { if (!dene(() => AND.modelPaylas(g.model, ""))) tost("Paylaşılamadı."); }
+  if (i === 2) { if (!dene(() => AND.disaAktar("model", g.model, ""))) tost("Kaydedilemedi."); }
   if (i === 3) agaGonder(g);
 }
 async function agaGonder(g) {
   const ag = D.s.agYazici || {}; if (!var_("agaGonder")) return;
   const id = uid().replace(/[^A-Za-z0-9]/g, ""); tost("Yazıcıya gönderiliyor…");
-  AND.agaGonder(id, ag.tur || "moonraker", ag.ip, n(ag.port) || 0, anah("agKey"), g.model);
+  try { AND.agaGonder(id, ag.tur || "moonraker", ag.ip, n(ag.port) || 0, anah("agKey"), g.model); } catch (e) { tost("Yazıcıya gönderilemedi."); return; }
   const s = await new Promise(res => { let k = 0; const iv = setInterval(() => { let v = ""; try { v = AND.yzSonuc(id); } catch (e) {} if (v || ++k > 1200) { clearInterval(iv); res(v); } }, 250); });
   const c = parseInt(s, 10);
   tost(c >= 200 && c < 300 ? "Dosya yazıcıya gitti. Baskıyı yazıcıdan başlat." : c === 401 || c === 403 ? "Yazıcı anahtarı kabul etmedi." : c === -3 ? "Sadece ev ağındaki bir adrese gönderilebilir." : "Yazıcıya ulaşılamadı (" + (c || "bağlantı yok") + ").");
@@ -4121,7 +4151,7 @@ async function guncellemeKur() {
   const j = guncBilgi; if (!j || !var_("guncellemeIndir")) return;
   if (!/^https:\/\//.test(j.apkUrl || "") || !/^[0-9a-f]{64}$/i.test(j.sha256 || "")) { tost("Güncelleme bilgisi eksik; kurulmadı."); return; }
   const id = uid().replace(/[^A-Za-z0-9]/g, ""); $("guncDurum").textContent = "İndiriliyor…"; $("guncKur").disabled = true;
-  AND.guncellemeIndir(id, j.apkUrl, j.sha256.toLowerCase());
+  try { AND.guncellemeIndir(id, j.apkUrl, j.sha256.toLowerCase()); } catch (e) { $("guncDurum").textContent = "İndirme başlatılamadı."; $("guncKur").disabled = false; return; }
   const s = await new Promise(res => { let k = 0; const iv = setInterval(() => { let v = ""; try { v = AND.yzSonuc(id); } catch (e) {} if (v || ++k > 2400) { clearInterval(iv); res(v); } }, 250); });
   $("guncKur").disabled = false;
   const MESAJ = { tamam: "Kurulum ekranı açıldı. Onayla, uygulama güncellenir; kayıtların kalır.", izin: "Android, Layerly'nin uygulama kurmasına izin istiyor. Açılan ekranda izni ver, sonra yine Güncellemeyi kur'a bas.",
