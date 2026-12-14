@@ -1,7 +1,7 @@
 {
- "versionCode": 17,
- "versionName": "1.7.8",
+ "versionCode": 18,
+ "versionName": "1.7.9",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "b127db3208ca1c7ee1324f7ebc5072abd54445c0c10f96016f4e2ef45e43b787",
- "notlar": "Sade, iPhone tarzı yeni görünüm; 4 sekme ve ortada artı menüsü; Ayarlar baştan düzenlendi; açılış animasyonu yenilendi."
+ "sha256": "7593b2e8a128212fbeb57ece35b5c9153fee99792fa023660cd9275b9b271035",
+ "notlar": "Yeni Layerly logosu ve renkli açılış; ayarlar sadeleşti: tek saat ücreti, elektrik için ev/iş yeri seçimi, filamentte sadece kg fiyatı, Vitrin Pazar'ın başında."
 }
