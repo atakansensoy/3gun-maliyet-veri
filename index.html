@@ -643,10 +643,16 @@ try{
   <div class="seg" id="kSekme"><button data-k="ara" class="on">Model ara</button><button data-k="site">Siteler</button><button data-k="kut">Kütüphanem</button></div>
   <div id="kAraBolum">
     <div class="kart">
-      <div class="arama"><input id="kSorgu" type="search" placeholder="örn. telefon tutucu, saksı" enterkeyhint="search" autocomplete="off"><button class="btn kucuk" id="kAraBtn">Ara</button></div>
-      <p class="not" id="kDurum">Türkçe yazabilirsin; arama İngilizceye çevrilir. Sonuçlar resimli gelir, diğer siteler de kendi sayfalarıyla uygulamanın içinde açılır.</p>
-      <div class="seg" id="kflisans" style="margin-top:10px"><button data-kf="lisans:hepsi" class="on">Hepsi</button><button data-kf="lisans:indir">Ücretsiz</button><button data-kf="lisans:ticari">Satılabilir lisans</button></div>
+      <div class="arama"><input id="kSorgu" type="search" placeholder="örn. telefon tutucu, saksı, ejderha" enterkeyhint="search" autocomplete="off"><button class="btn kucuk" id="kAraBtn">Ara</button></div>
+      <div class="cips hidden" id="kOneri" style="margin-top:8px"></div>
+      <p class="not" id="kDurum">Bir şey yazmasan da en popüler modeller listelenir. Türkçe yazdığında hem Türkçe hem İngilizce aranır.</p>
+      <div class="seg" id="kfucret" style="margin-top:10px"><button data-kf="ucret:hepsi" class="on">Hepsi</button><button data-kf="ucret:ucretsiz">Ücretsiz</button><button data-kf="ucret:ucretli">Ücretli</button></div>
+      <div class="satir" style="margin-top:10px;align-items:end">
+        <div><label for="kSirala" style="margin-top:0">Sırala</label><select id="kSirala"><option value="begeni">En popüler</option><option value="goruntu">En çok görüntülenen</option><option value="yeni">En yeni</option></select></div>
+        <label class="ayar-satir" style="margin:0"><span class="gov">Satılabilir lisans</span><span class="anahtar"><input type="checkbox" id="kTicari"><span></span></span></label>
+      </div>
     </div>
+    <div id="kIlgili"></div>
     <div class="cips hidden" id="kSiteCips"></div>
     <div id="kSonuclar"></div>
   </div>
@@ -754,7 +760,7 @@ try{
     <p class="not" id="yzDurum"></p>
     <label for="yzKey">Google Gemini anahtarın</label>
     <input id="yzKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Anahtarı buraya yapıştır">
-    <div class="btnlar"><button class="btn kucuk" id="yzKaydet">Kaydet</button><button class="btn duz kucuk" id="yzSil">Anahtarı sil</button></div>
+    <div class="btnlar"><button class="btn kucuk" id="yzKaydet">Kaydet</button><button class="btn duz kucuk" id="yzDeneBtn">Anahtarı dene</button><button class="btn duz kucuk" id="yzSil">Anahtarı sil</button></div>
     <p class="not">Anahtarı Google AI Studio'da (aistudio.google.com) kendi hesabınla ücretsiz oluşturabilirsin. Anahtar sadece bu telefonda saklanır, yedeğe de girmez. Kimseyle paylaşma.</p>
   </div>
   <div class="kart">
@@ -1011,6 +1017,8 @@ try{
         <button class="btn duz kucuk" data-foto="galeri"><svg class="ic k"><use href="#i-galeri"/></svg>Galeriden seç</button>
       </div>
       <p class="not hidden" id="hzFotoNot"></p>
+      <p class="lbl" style="margin-bottom:2px">Parçanın ölçüleri</p>
+      <p class="not" style="margin-top:0">Basılacak parçanın dış ölçüleri, santimetre olarak. Parçayı masaya koyup cetvelle ölç: <b>En</b> soldan sağa, <b>Boy</b> önden arkaya, <b>Yükseklik</b> masadan yukarı. Örnek: bir çakmak yaklaşık 2,5 × 1,2 × 8 cm.</p>
       <div class="satir3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
         <div><label for="hzEn">En (cm)</label><input id="hzEn" type="number" inputmode="decimal" placeholder="0"></div>
         <div><label for="hzBoy">Boy (cm)</label><input id="hzBoy" type="number" inputmode="decimal" placeholder="0"></div>
@@ -1131,7 +1139,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 9;
+const UI_SURUM = 10;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -2095,7 +2103,7 @@ function renderSettings() {
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.7 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm 1.7.1 · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -2137,17 +2145,33 @@ function hatirlatmaKur(izinIste) {
 
 /* ---------- YAPAY ZEKÂ AYARI ---------- */
 const YZ_KEY = "maliyet3d_yzkey", YZ_MODEL = "maliyet3d_yzmodel";
-const yzAnahtar = () => { try { return localStorage.getItem(YZ_KEY) || ""; } catch (e) { return ""; } };
+// Yapıştırırken gelen boşluk, satır sonu, tırnak ya da "API key:" gibi yazıları ayıklar.
+function yzTemizle(k) {
+  k = String(k || "").replace(/[\s\u200B-\u200D\uFEFF"'`]/g, "");
+  const g = k.match(/AIza[0-9A-Za-z_-]{20,}/); if (g) return g[0];
+  return k.replace(/[^\x21-\x7E]/g, "");
+}
+const yzAnahtar = () => { try { return yzTemizle(localStorage.getItem(YZ_KEY) || ""); } catch (e) { return ""; } };
 function yzAyarGoster() {
   const k = yzAnahtar();
   $("yzDurum").textContent = k ? "Anahtar kayıtlı (sonu …" + k.slice(-4) + "). Hesap sonucunda \"Yapay zekâya sor\" düğmesi çıkar." : "Anahtar yok. Bu kısım isteğe bağlı; diğer her şey anahtarsız çalışır.";
-  $("yzKey").value = ""; $("yzSil").classList.toggle("hidden", !k);
+  $("yzKey").value = ""; $("yzSil").classList.toggle("hidden", !k); $("yzDeneBtn").classList.toggle("hidden", !k);
 }
 $("yzKaydet").onclick = () => {
-  const k = $("yzKey").value.trim(); if (!k) { tost("Önce anahtarı yapıştır."); return; }
+  const k = yzTemizle($("yzKey").value); if (!k) { tost("Önce anahtarı yapıştır."); return; }
   try { localStorage.setItem(YZ_KEY, k); localStorage.removeItem(YZ_MODEL); } catch (e) {}
-  yzAyarGoster(); tost("Anahtar bu telefona kaydedildi.");
+  yzAyarGoster(); tost("Anahtar bu telefona kaydedildi."); yzDene();
 };
+// Anahtarı kaydedince Google'a küçük bir deneme isteği gönderir ve sonucu yazar.
+async function yzDene() {
+  const el = $("yzDurum"); if (!yzAnahtar()) return;
+  el.textContent = "Anahtar deneniyor…";
+  try { localStorage.removeItem(YZ_MODEL); } catch (e) {}
+  const m = await yzModelBul();
+  if (typeof m === "string") el.textContent = "Anahtar çalışıyor (sonu …" + yzAnahtar().slice(-4) + "). Hesap sonucunda \"Yapay zekâya sor\", Hızlı tahmin'de fotoğraf düğmeleri çıkar.";
+  else el.textContent = yzHataYazi(m.hata, m.ek);
+}
+$("yzDeneBtn").onclick = yzDene;
 $("yzSil").onclick = () => { try { localStorage.removeItem(YZ_KEY); localStorage.removeItem(YZ_MODEL); } catch (e) {} yzAyarGoster(); tost("Anahtar silindi."); };
 
 /* ---------- YEDEK ---------- */
@@ -2249,7 +2273,8 @@ async function yzModelBul() {
   let m = ""; try { m = localStorage.getItem(YZ_MODEL) || ""; } catch (e) {}
   if (m) return m;
   const r = await yzHttp("/v1beta/models?pageSize=200");
-  if (r.code !== 200) return { hata: r.code };
+  if (r.code === 404 || r.code >= 500) { try { localStorage.setItem(YZ_MODEL, "models/gemini-2.5-flash"); } catch (e) {} return "models/gemini-2.5-flash"; }
+  if (r.code !== 200) return { hata: r.code, ek: r.text };
   let ms = []; try { ms = JSON.parse(r.text).models || []; } catch (e) {}
   ms = ms.filter(x => (x.supportedGenerationMethods || []).includes("generateContent") && /gemini/.test(x.name) && !/image|tts|audio|live|embed|robotics|computer/.test(x.name));
   const ver = x => { const k = x.name.match(/gemini-(\d+(?:\.\d+)?)/); return k ? parseFloat(k[1]) : 0; };
@@ -2259,11 +2284,16 @@ async function yzModelBul() {
   try { localStorage.setItem(YZ_MODEL, ms[0].name); } catch (e) {}
   return ms[0].name;
 }
-function yzHataYazi(c) {
-  if (c === 400 || c === 401 || c === 403) return "Google anahtarı kabul edilmedi. Ayarlar'daki anahtarı kontrol et.";
+function yzHataYazi(c, ek) {
+  ek = String(ek || "").trim();
+  if (c === -2) return ek === "anahtar" ? "Kayıtlı anahtarda geçersiz bir karakter var. Ayarlar > Gelişmiş'te anahtarı silip Google AI Studio'dan yeniden kopyala." : ek === "boyut" ? "Fotoğraf gönderilemeyecek kadar büyük. Daha küçük bir fotoğraf seç." : "İstek hazırlanamadı. Tekrar dene.";
+  if (c === 400 && /API_KEY_INVALID|API key not valid/i.test(ek)) return "Google bu anahtarı geçersiz sayıyor. Ayarlar > Gelişmiş'te anahtarı silip Google AI Studio'dan yeniden kopyala.";
+  if (c === 403 && /SERVICE_DISABLED|has not been used|is disabled/i.test(ek)) return "Anahtarın bağlı olduğu Google projesinde Gemini kapalı. Google AI Studio'dan yeni bir anahtar oluşturup onu yapıştır.";
+  if (c === 400 && /location is not supported/i.test(ek)) return "Google bu bölgeden ücretsiz Gemini kullanımına izin vermiyor.";
+  if (c === 400 || c === 401 || c === 403) return "Google anahtarı kabul edilmedi (hata " + c + "). Ayarlar > Gelişmiş'te anahtarı kontrol et.";
   if (c === 429) return "Ücretsiz kullanım sınırı doldu. Biraz sonra tekrar dene.";
   if (c === -1) return "Hesabında kullanılabilir bir Gemini modeli bulunamadı.";
-  if (c === 0) return "Google'a ulaşılamadı. İnterneti kontrol edip tekrar dene.";
+  if (c === 0) return (navigator.onLine === false ? "Telefon internete bağlı görünmüyor." : "Google'a bağlanılamadı" + (ek ? " (" + ek.slice(0, 90) + ")" : "") + ". Wi-Fi ile mobil veri arasında geçip tekrar dene; yine olmazsa bu yazının ekran görüntüsünü gönder.");
   return "Yapay zekâdan cevap alınamadı (hata " + c + "). Biraz sonra tekrar dene.";
 }
 async function yzOner(o, r) {
@@ -2281,10 +2311,10 @@ Piyasa aralığı (tasarım hariç, kaba tahmin, ${r.P.tarih}): ${num(r5(r.alt))
   let sonuc = null, hata = null;
   for (let deneme = 0; deneme < 2 && sonuc === null && hata === null; deneme++) {
     const m = await yzModelBul();
-    if (typeof m !== "string") { hata = yzHataYazi(m.hata); break; }
+    if (typeof m !== "string") { hata = yzHataYazi(m.hata, m.ek); break; }
     const c = await yzHttp("/v1beta/" + m + ":generateContent", body);
     if (c.code === 404 && deneme === 0) { try { localStorage.removeItem(YZ_MODEL); } catch (e) {} continue; }
-    if (c.code !== 200) { hata = yzHataYazi(c.code); break; }
+    if (c.code !== 200) { hata = yzHataYazi(c.code, c.text); break; }
     try { sonuc = (JSON.parse(c.text).candidates[0].content.parts || []).map(p => p.text || "").join("").trim(); } catch (e) { sonuc = ""; }
   }
   if ($("yzBtn")) $("yzBtn").disabled = false;
@@ -2559,7 +2589,7 @@ function hzFotoGoster() {
   el.classList.toggle("hidden", !hzFoto && !hzModel); $("hzBaslik").textContent = hzModel ? "Dosyadan hesap" : "Hızlı tahmin";
   el.innerHTML = (hzFoto ? (u ? `<img src="${esc(u)}" alt="Parçanın fotoğrafı" style="width:84px;height:84px;object-fit:cover;border-radius:12px;vertical-align:middle;margin-right:8px">` : "") + "Fotoğraf teklife eklenecek." : "") +
     (hzModel ? `<br><b>Dosya:</b> ${esc(hzModel.ad || "model")}${hzModel.en ? ` · ${num(hzModel.en, 1)} × ${num(hzModel.boy, 1)} × ${num(hzModel.yuk, 1)} cm` : ""}${hzModel.hacim ? ` · hacim ${num(hzModel.hacim, 1)} cm³` : ""}${hzModel.parca > 1 ? ` · ${hzModel.parca} parça` : ""} <button class="baglanti" id="hzModelSil">Dosyayı kaldır</button>${hzModel.uyari ? `<br><span class="soluk">${esc(hzModel.uyari)}</span>` : ""}` : "") +
-    (hzFoto && yzAnahtar() ? `<br><button class="btn duz kucuk" id="hzBul" style="margin-top:8px">${ic("yz", 1)}Fotoğraftan hazır model bul</button>` : "") + `<div id="hzBulSonuc"></div>`;
+    (hzFoto && yzAnahtar() ? `<div class="btnlar" style="margin-top:8px"><button class="btn duz kucuk" id="hzOlcu">${ic("yz", 1)}Ölçüyü fotoğraftan tahmin et</button><button class="btn duz kucuk" id="hzBul">${ic("yz", 1)}Fotoğraftan hazır model bul</button></div><div id="hzOlcuSonuc"></div>` : "") + `<div id="hzBulSonuc"></div>`;
   hzLinkCiz();
 }
 function hzLinkCiz() {
@@ -2644,6 +2674,7 @@ $("sh-tahmin").addEventListener("click", async e => {
   if (b.id === "hzDosya") modelSec();
   if (b.id === "hzModelSil") { hzModel = null; hzFotoGoster(); hzHesapla(); }
   if (b.id === "hzBul") hazirModelBul();
+  if (b.id === "hzOlcu") olcuTahmin();
   if (b.dataset.link !== undefined) linkAc(hzLinkler[+b.dataset.link].u);
   if (b.id === "hzAktar" || b.id === "hzTeklif") hzAktar(b.id === "hzTeklif");
 });
@@ -2900,20 +2931,50 @@ function linkKontrol(u) {
     else if (t > 80) { clearInterval(iv); res({ code: 0, url: u }); }
   }, 250); });
 }
+// Gemini'ye gidecek fotoğraf: telefonda küçültülmüş kopya (en uzun kenar 1280 piksel).
+function fotoGemini(ad) {
+  let b = "";
+  if (var_("fotoOkuKucuk")) { try { b = AND.fotoOkuKucuk(ad, 1280) || ""; } catch (e) {} }
+  if (!b) { try { b = AND.fotoOku(ad) || ""; } catch (e) {} }
+  return b;
+}
+// Fotoğraftaki parçanın yaklaşık ölçüsünü Gemini'ye sorar ve En, Boy, Yükseklik kutularına yazar.
+async function olcuTahmin() {
+  const el = $("hzOlcuSonuc"); if (!el || !hzFoto) return;
+  const b = fotoGemini(hzFoto);
+  if (!b) { el.innerHTML = `<p class="not">Fotoğraf okunamadı.</p>`; return; }
+  el.innerHTML = `<p class="not">Gemini fotoğraftaki parçanın ölçüsünü tahmin ediyor…</p>`; $("hzOlcu").disabled = true;
+  const bitir = h => { el.innerHTML = h; if ($("hzOlcu")) $("hzOlcu").disabled = false; };
+  const soru = `Bu fotoğraftaki nesne 3D yazıcıda basılacak. Nesneyi tanı ve gerçek dünyadaki tipik boyutunu, fotoğraftaki diğer şeylerle karşılaştırarak santimetre olarak tahmin et. Sadece şu JSON'u yaz, başka bir şey yazma: {"nesne":"kısa Türkçe ad","en":sayı,"boy":sayı,"yukseklik":sayı,"sekil":"blok|kutu|ince|organik"}. en: soldan sağa genişlik, boy: önden arkaya derinlik, yukseklik: masadan yukarı. Sayılar cm.`;
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ inline_data: { mime_type: "image/jpeg", data: b } }, { text: soru }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 512, responseMimeType: "application/json" } });
+  const m = await yzModelBul();
+  if (typeof m !== "string") { bitir(`<p class="not kotu">${esc(yzHataYazi(m.hata, m.ek))}</p>`); return; }
+  const c = await yzHttp("/v1beta/" + m + ":generateContent", body);
+  if (c.code !== 200) { bitir(`<p class="not kotu">${esc(yzHataYazi(c.code, c.text))}</p>`); return; }
+  let o = null;
+  try { const t = (JSON.parse(c.text).candidates[0].content.parts || []).map(p => p.text || "").join(""); o = JSON.parse((t.match(/\{[\s\S]*\}/) || [""])[0]); } catch (e) {}
+  const sayi = v => { const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x > 0 && x < 100 ? Math.round(x * 10) / 10 : 0; };
+  const en = o && sayi(o.en), boy = o && sayi(o.boy), yuk = o && sayi(o.yukseklik);
+  if (!en || !boy || !yuk) { bitir(`<p class="not">Gemini bu fotoğraftan ölçü çıkaramadı. Parçayı cetvelle ölçüp kutulara yaz.</p>`); return; }
+  $("hzEn").value = en; $("hzBoy").value = boy; $("hzYuk").value = yuk;
+  const sb = document.querySelector(`#hzSekil [data-s="${String(o.sekil || "").replace(/[^a-z]/g, "")}"]`);
+  if (sb) document.querySelectorAll("#hzSekil button").forEach(x => x.classList.toggle("on", x === sb));
+  hzHesapla();
+  bitir(`<p class="not">${o.nesne ? `<b>${esc(String(o.nesne).slice(0, 60))}</b>: ` : ""}yaklaşık ${num(en, 1)} × ${num(boy, 1)} × ${num(yuk, 1)} cm yazdım. Bu bir tahmin; parça elindeyse cetvelle ölçüp düzelt.</p>`);
+}
 async function hazirModelBul() {
   const el = $("hzBulSonuc"); if (!el) return;
   if (!var_("linkKontrol")) { el.innerHTML = `<p class="not">Bu özellik için Layerly 1.6 APK'sını kur.</p>`; return; }
-  let b = ""; try { b = AND.fotoOku(hzFoto) || ""; } catch (e) {}
+  const b = fotoGemini(hzFoto);
   if (!b) { el.innerHTML = `<p class="not">Fotoğraf okunamadı.</p>`; return; }
   el.innerHTML = `<p class="not">Gemini fotoğrafa bakıyor ve hazır model arıyor…</p>`; $("hzBul").disabled = true;
   const soru = `Bu fotoğraftaki nesne 3D yazıcıda basılacak bir parça. İlk satıra "NESNE: " ve nesnenin kısa Türkçe adını yaz. İkinci satıra "ARAMA: " ve İngilizce kısa arama ifadesini yaz. Sonra Google'da bu nesne için hazır, indirilebilir 3D baskı modeli (STL) ara; Printables, Thingiverse, MakerWorld ve Thangs öncelikli. Bulduğun model sayfalarını kısaca say. Uydurma bağlantı yazma.`;
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ inline_data: { mime_type: "image/jpeg", data: b } }, { text: soru }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 1024 } });
   const bitir = h => { el.innerHTML = h; if ($("hzBul")) $("hzBul").disabled = false; };
   const m = await yzModelBul();
-  if (typeof m !== "string") { bitir(`<p class="not kotu">${esc(yzHataYazi(m.hata))}</p>`); return; }
+  if (typeof m !== "string") { bitir(`<p class="not kotu">${esc(yzHataYazi(m.hata, m.ek))}</p>`); return; }
   const c = await yzHttp("/v1beta/" + m + ":generateContent", body);
-  if (c.code === 0) { bitir(`<p class="not kotu">İnternete bağlanılamadı. Bağlantını kontrol edip tekrar dene.</p>`); return; }
-  if (c.code !== 200) { bitir(`<p class="not kotu">${esc(yzHataYazi(c.code))}</p>`); return; }
+  if (c.code !== 200) { bitir(`<p class="not kotu">${esc(yzHataYazi(c.code, c.text))}</p>`); return; }
   let j; try { j = JSON.parse(c.text).candidates[0]; } catch (e) { bitir(`<p class="not kotu">Gemini'nin cevabı okunamadı. Tekrar dene.</p>`); return; }
   const metin = ((j.content || {}).parts || []).map(p => p.text || "").join("");
   const nesne = (metin.match(/NESNE:\s*(.+)/) || [])[1] || "";
@@ -3045,7 +3106,7 @@ const KAYNAKLAR = [
 ];
 const TUR_AD = { ucretsiz: "Ücretsiz", karisik: "Ücretsiz ve ücretli", ucretli: "Ücretli", yz: "Yapay zekâ ile çizim", arama: "Arama motoru" };
 const ERISIM_AD = { api: "Uygulamada canlı", anahtar: "Anahtarla uygulamada", ara: "Sitede açılır", site: "Sitede açılır" };
-let kSonuc = [], kFiltre = { tur: "hepsi", lisans: "hepsi", site: "hepsi" }, kSekme = "ara", kSorgu = "", kSorguEn = "";
+let kSonuc = [], kFiltre = { ucret: "hepsi", ticari: false, site: "hepsi" }, kSekme = "ara", kSorgu = "", kSorguEn = "", kSorgular = [], kSirala = "begeni", kDevam = [], kYukleniyor = false, kIlkYukleme = false;
 const anah = k => { try { return localStorage.getItem("maliyet3d_" + k) || ""; } catch (e) { return ""; } };
 function webGet(url, basliklar) {
   if (!var_("webIstek")) return Promise.resolve({ code: -2, text: "" });
@@ -3061,7 +3122,10 @@ const LISANS_TICARI = l => { const s = String(l || "").toLowerCase(); if (!s) re
 const CEVIRI_KALIP = [["kurabiye kalıbı", "cookie cutter"], ["telefon tutucu", "phone holder"], ["telefon standı", "phone stand"], ["tablet standı", "tablet stand"], ["kalem kutusu", "pencil case"],
   ["kulaklık askısı", "headphone hanger"], ["kulaklık standı", "headphone stand"], ["kablo düzenleyici", "cable organizer"], ["anahtar askısı", "key holder"], ["duvar askısı", "wall hanger"], ["diş fırçası", "toothbrush"],
   ["saksı altlığı", "plant saucer"], ["masa düzenleyici", "desk organizer"], ["oyun kolu", "controller"], ["kol tutucu", "controller holder"], ["şarj standı", "charging stand"], ["bardak altlığı", "coaster"],
-  ["kapı tutucu", "door stopper"], ["kapı stoperi", "door stopper"], ["çiçek saksı", "flower pot"], ["ev sahibi", "house"], ["el feneri", "flashlight"], ["satranç takımı", "chess set"], ["noel süsü", "christmas ornament"]];
+  ["kapı tutucu", "door stopper"], ["kapı stoperi", "door stopper"], ["çiçek saksı", "flower pot"], ["ev sahibi", "house"], ["el feneri", "flashlight"], ["satranç takımı", "chess set"], ["noel süsü", "christmas ornament"],
+  ["yedek parça", "spare part"], ["kendinden sulamalı saksı", "self watering planter"], ["kablo tutucu", "cable holder"], ["kulaklık tutucu", "headphone holder"], ["kart tutucu", "card holder"],
+  ["isimlik", "name plate"], ["mıknatıslı", "magnetic"], ["eklemli ejderha", "articulated dragon"], ["eklemli", "articulated"], ["duvar süsü", "wall art"], ["masa lambası", "desk lamp"], ["gece lambası", "night light"],
+  ["filament tutucu", "spool holder"], ["makara tutucu", "spool holder"], ["alet tutucu", "tool holder"], ["fırça tutucu", "brush holder"], ["kumanda tutucu", "remote holder"]];
 const CEVIRI = { telefon: "phone", tutucu: "holder", tutacak: "holder", tutacağı: "holder", stand: "stand", standı: "stand", askı: "hanger", askılık: "hanger", kanca: "hook", saksı: "planter", vazo: "vase", kutu: "box",
   kapak: "lid", kalemlik: "pen holder", kalem: "pen", anahtarlık: "keychain", anahtar: "key", figür: "figure", heykel: "statue", büst: "bust", oyuncak: "toy", ejderha: "dragon", kedi: "cat", köpek: "dog", kuş: "bird",
   at: "horse", balık: "fish", kaplumbağa: "turtle", dinozor: "dinosaur", robot: "robot", araba: "car", uçak: "airplane", gemi: "ship", tank: "tank", lamba: "lamp", abajur: "lampshade", kulaklık: "headphone",
@@ -3076,7 +3140,9 @@ const CEVIRI = { telefon: "phone", tutucu: "holder", tutacak: "holder", tutacağ
   bebek: "baby", çocuk: "kids", noel: "christmas", cadılar: "halloween", bayram: "holiday", hediye: "gift", kutsal: "holy", minyatür: "miniature", asker: "soldier", savaşçı: "warrior", canavar: "monster",
   büyücü: "wizard", ejder: "dragon", kurt: "wolf", ayı: "bear", aslan: "lion", kaplan: "tiger", fil: "elephant", tavşan: "rabbit", baykuş: "owl", kafatası: "skull", iskelet: "skeleton", el: "hand", kol: "arm",
   büyük: "large", küçük: "small", mini: "mini", katlanır: "foldable", ayarlanabilir: "adjustable", desteksiz: "no supports", baskı: "print", model: "model", araç: "car", yazıcı: "printer", filament: "filament",
-  makara: "spool", nozul: "nozzle", ve: "and", için: "for", ile: "with" };
+  makara: "spool", nozul: "nozzle", takı: "jewelry", bahçe: "garden", aksesuar: "accessory", kapı: "door", pencere: "window", dolap: "cabinet", çekmece: "drawer", ofis: "office",
+  hayvan: "animal", vazosu: "vase", fidget: "fidget", kelebek: "butterfly", örümcek: "spider", yılan: "snake", ahtapot: "octopus", köpekbalığı: "shark", tren: "train", roket: "rocket", uzay: "space",
+  gitar: "guitar", müzik: "music", kamera: "camera", tripod: "tripod", mıknatıs: "magnet", organizer: "organizer", depolama: "storage", saklama: "storage", kova: "bucket", sepet: "basket", ve: "and", için: "for", ile: "with" };
 function cevir(q) {
   let s = " " + String(q || "").toLocaleLowerCase("tr").replace(/\s+/g, " ").trim() + " ";
   CEVIRI_KALIP.forEach(([tr, en]) => { s = s.split(" " + tr + " ").join(" " + en + " "); });
@@ -3084,41 +3150,135 @@ function cevir(q) {
   const en = s.trim().split(" ").map(w => kok(w) || w).join(" ").trim();
   return { en, degisti: en !== String(q || "").toLocaleLowerCase("tr").trim() };
 }
+/* Arama yardımı: yazım düzeltme ("Bunu mu demek istediniz"), yazarken öneri, ilgili aramalar ve eş anlamlılar. */
+const KATEGORI = [["Telefon standı", "telefon standı"], ["Saksı", "saksı"], ["Figür", "figür"], ["Anahtarlık", "anahtarlık"], ["Oyuncak", "oyuncak"], ["Masa düzenleyici", "masa düzenleyici"],
+  ["Mutfak", "mutfak"], ["Lamba", "lamba"], ["Takı", "takı"], ["Yedek parça", "yedek parça"], ["Hayvanlar", "hayvan"], ["Kask ve maske", "kask"], ["Eklemli", "eklemli ejderha"], ["Noel", "noel süsü"]];
+const ILGILI = [
+  ["telefon tutucu", "telefon standı", "tablet standı", "şarj standı", "kulaklık standı", "kablo düzenleyici", "kumanda tutucu"],
+  ["saksı", "vazo", "çiçek saksı", "saksı altlığı", "kendinden sulamalı saksı", "bitki", "bahçe"],
+  ["anahtarlık", "anahtar askısı", "isimlik", "logo", "tabela", "harf"],
+  ["figür", "heykel", "büst", "minyatür", "ejderha", "asker", "savaşçı", "canavar", "büyücü"],
+  ["oyuncak", "fidget", "eklemli ejderha", "araba", "robot", "dinozor", "zar", "bulmaca", "satranç takımı"],
+  ["masa düzenleyici", "kalemlik", "kalem kutusu", "kart tutucu", "raf", "kutu", "çekmece", "alet tutucu"],
+  ["mutfak", "kurabiye kalıbı", "bardak altlığı", "kase", "huni", "sabunluk", "kupa"],
+  ["lamba", "masa lambası", "gece lambası", "abajur", "led", "el feneri"],
+  ["noel süsü", "hediye", "kalp", "yıldız", "süs", "çerçeve", "duvar süsü"],
+  ["yedek parça", "dişli", "menteşe", "vida", "somun", "cıvata", "klips", "mıknatıslı"],
+  ["hayvan", "kedi", "köpek", "kuş", "at", "balık", "kaplumbağa", "baykuş", "tavşan", "aslan", "fil", "kelebek", "ahtapot"],
+  ["kask", "maske", "kılıç", "kalkan", "kafatası"],
+  ["takı", "yüzük", "kolye", "küpe", "bilezik"],
+  ["filament tutucu", "makara", "nozul", "yazıcı", "filament"],
+  ["oyun kolu", "kol tutucu", "kumanda", "klavye", "fare", "kulaklık tutucu"],
+  ["uzay", "roket", "ay", "gezegen", "astronot"]];
+const ES_ANLAM = { planter: "flower pot", "flower pot": "planter", vase: "planter", holder: "stand", stand: "holder", "phone holder": "phone stand", "phone stand": "phone holder", hanger: "hook", hook: "hanger",
+  box: "storage box", organizer: "storage", figure: "figurine", statue: "figurine", toy: "fidget toy", lamp: "light", keychain: "key ring", ornament: "decoration", mold: "mould", miniature: "mini figure",
+  mask: "cosplay mask", helmet: "cosplay helmet", dragon: "articulated dragon", "cookie cutter": "cookie stamp", "spare part": "replacement part", animal: "animals" };
+const katla = s => String(s || "").toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[âà]/g, "a").replace(/î/g, "i").replace(/û/g, "u");
+let SOZLUK = null;
+function sozluk() {
+  if (SOZLUK) return SOZLUK;
+  const st = new Set(Object.keys(CEVIRI)); CEVIRI_KALIP.forEach(([t]) => st.add(t)); ILGILI.forEach(g => g.forEach(t => st.add(t)));
+  SOZLUK = [...st].map(t => ({ t, k: katla(t) })); return SOZLUK;
+}
+const INGILIZCE = new Set((Object.values(CEVIRI).join(" ") + " " + CEVIRI_KALIP.map(k => k[1]).join(" ")).split(" "));
+function mesafe(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; for (let j = 1; j <= b.length; j++) d[i][j] = i ? 0 : j; }
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+/* Yanlış ya da Türkçe harfsiz yazılan kelimeyi sözlükteki en yakın kelimeyle değiştirir. Değişiklik yoksa "" döner. */
+function yazimDuzelt(q) {
+  const S = sozluk().filter(x => x.t.indexOf(" ") < 0);
+  let degisti = false;
+  const yeni = String(q || "").toLocaleLowerCase("tr").trim().split(/\s+/).map(w => {
+    if (w.length < 3 || /\d/.test(w) || CEVIRI[w] || INGILIZCE.has(w) || cevir(w).degisti) return w;
+    const k = katla(w), sinir = w.length <= 4 ? 1 : 2; let en = null, d = 9;
+    S.forEach(x => { const m = x.k === k ? 0 : mesafe(k, x.k); if (m < d) { d = m; en = x.t; } });
+    if (en && d <= sinir && en !== w) { degisti = true; return en; }
+    return w;
+  });
+  return degisti ? yeni.join(" ") : "";
+}
+/* Yazarken çıkan öneriler: yazılanla başlayan kelime ve kalıplar. */
+function tamamla(v) {
+  const k = katla(String(v || "").trim()); if (k.length < 2) return [];
+  const L = sozluk().filter(x => x.k !== k && (x.k.startsWith(k) || x.k.includes(" " + k))).map(x => x.t).sort((a, b) => a.length - b.length).slice(0, 8);
+  if (!L.length) { const d = yazimDuzelt(v); if (d) L.push(d); }
+  return L;
+}
+/* Aramayla aynı gruptaki diğer aramalar. */
+function ilgiliAramalar(q) {
+  const qk = katla(q).trim(), qw = qk.split(/\s+/).filter(w => w.length > 1), out = [];
+  const uyar = t => { const tw = katla(t).split(" "); return katla(t) === qk || tw.some(a => qw.some(b => a === b || (a.length >= 4 && b.startsWith(a)) || (b.length >= 4 && a.startsWith(b)))); };
+  ILGILI.forEach(g => { if (g.some(uyar)) g.forEach(t => { if (katla(t) !== qk && out.indexOf(t) < 0) out.push(t); }); });
+  return out.slice(0, 10);
+}
+/* Bir arama için gönderilecek sorgular: İngilizce çeviri, yazılan Türkçe hali ve bir eş anlamlı. */
+function aramaSorgulari(q) {
+  const tr = String(q || "").toLocaleLowerCase("tr").trim(), en = cevir(q).en, L = [en];
+  if (tr !== en) L.push(tr);
+  let es = ES_ANLAM[en];
+  if (!es) { const w = en.split(" "), son = w[w.length - 1]; if (ES_ANLAM[son] && ES_ANLAM[son].indexOf(" ") < 0) es = w.slice(0, -1).concat(ES_ANLAM[son]).join(" "); }
+  if (es && L.indexOf(es) < 0) L.push(es);
+  return L;
+}
 const resimSec = (L, hedef) => { L = (L || []).filter(x => x && x.url && /^https:\/\//.test(x.url)); if (!L.length) return ""; L.sort((a, b) => Math.abs((a.width || 0) - hedef) - Math.abs((b.width || 0) - hedef)); return L[0].url; };
+const SF_SIRA = { begeni: "-likeCount", goruntu: "-viewCount", yeni: "-publishedAt" };
+const sfUcretli = m => !!(m.isPurchasable || (typeof m.price === "number" && m.price > 0) || (m.price && +m.price.amount > 0));
+const sfCevir = m => ({ site: "sketchfab", uid: m.uid, baslik: m.name, yazar: (m.user || {}).displayName || "", lisans: (m.license && (m.license.label || m.license.slug)) || "",
+  gorsel: resimSec((m.thumbnails || {}).images, 400), buyuk: resimSec((m.thumbnails || {}).images, 1024), begeni: m.likeCount, goruntu: m.viewCount, tarih: m.publishedAt || "",
+  aciklama: m.description || "", url: m.viewerUrl || ("https://sketchfab.com/models/" + m.uid), ucretsiz: !sfUcretli(m), indir: false });
+/* Her arayıcı (sorgu, {sira, ucret, devam}) alır; { liste, devam } ya da { hata } / { yok } döner. Sorgu boşsa popüler modelleri getirir. */
 const ARAYICI = {
-  sketchfab: async q => {
-    const r = await webGet(`https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=24&q=${encodeURIComponent(q)}`);
-    if (r.code !== 200) return { hata: r.code };
-    const j = JSON.parse(r.text);
-    return (j.results || []).map(m => ({ site: "sketchfab", uid: m.uid, baslik: m.name, yazar: (m.user || {}).displayName || "", lisans: (m.license && (m.license.label || m.license.slug)) || "",
-      gorsel: resimSec((m.thumbnails || {}).images, 400), buyuk: resimSec((m.thumbnails || {}).images, 1024), begeni: m.likeCount, goruntu: m.viewCount,
-      aciklama: m.description || "", url: m.viewerUrl || ("https://sketchfab.com/models/" + m.uid), ucretsiz: true, indir: false }));
+  sketchfab: async (q, op) => {
+    const adres = etiket => { const p = new URLSearchParams({ type: "models", count: "24", sort_by: SF_SIRA[op.sira] || "-likeCount" });
+      if (q) p.set("q", q); else if (etiket) p.set("tags", "3dprint");
+      if (op.ucret === "ucretli") p.set("purchasable", "true"); else p.set("downloadable", "true");
+      return "https://api.sketchfab.com/v3/search?" + p; };
+    const getir = async url => { if (!/^https:\/\/api\.sketchfab\.com\//.test(url)) return { liste: [] };
+      const r = await webGet(url); if (r.code !== 200) return { hata: r.code };
+      const j = JSON.parse(r.text); let L = (j.results || []).map(sfCevir);
+      if (op.ucret === "ucretli") L = L.filter(x => !x.ucretsiz);
+      return { liste: L, devam: (j.results || []).length && typeof j.next === "string" ? j.next : "" }; };
+    if (op.devam) return getir(op.devam);
+    let r = await getir(adres(true));
+    if (!q && (r.hata !== undefined || r.liste.length < 6)) r = await getir(adres(false));
+    return r;
   },
-  thingiverse: async q => {
+  thingiverse: async (q, op) => {
     const t = anah("tvToken"); if (!t) return { yok: true };
-    const r = await webGet(`https://api.thingiverse.com/search/${encodeURIComponent(q)}?type=things&per_page=24`, { Authorization: "Bearer " + t });
+    if (op.ucret === "ucretli") return { liste: [] };
+    const sayfa = op.devam || 1;
+    const r = await webGet(`https://api.thingiverse.com/search/${q ? encodeURIComponent(q) : ""}?type=things&per_page=24&page=${sayfa}&sort=${op.sira === "yeni" ? "newest" : "popular"}`, { Authorization: "Bearer " + t });
     if (r.code !== 200) return { hata: r.code };
     const j = JSON.parse(r.text), L = Array.isArray(j) ? j : (j.hits || []);
-    return L.map(m => ({ site: "thingiverse", id: m.id, baslik: m.name, yazar: (m.creator || {}).name || "", lisans: m.license || "", gorsel: m.preview_image || m.thumbnail || "", buyuk: m.preview_image || "",
-      begeni: m.like_count, url: m.public_url || ("https://www.thingiverse.com/thing:" + m.id), ucretsiz: true, indir: true }));
+    return { liste: L.map(m => ({ site: "thingiverse", id: m.id, baslik: m.name, yazar: (m.creator || {}).name || "", lisans: m.license || "", gorsel: m.preview_image || m.thumbnail || "", buyuk: m.preview_image || "",
+      begeni: m.like_count, tarih: m.created_at || "", url: m.public_url || ("https://www.thingiverse.com/thing:" + m.id), ucretsiz: true, indir: true })), devam: L.length >= 24 ? sayfa + 1 : 0 };
   },
-  mmf: async q => {
+  mmf: async (q, op) => {
     const k = anah("mmfKey"); if (!k) return { yok: true };
-    const r = await webGet(`https://www.myminifactory.com/api/v2/search?per_page=24&q=${encodeURIComponent(q)}&key=${encodeURIComponent(k)}`);
+    const sayfa = op.devam || 1;
+    const r = await webGet(`https://www.myminifactory.com/api/v2/search?per_page=24&page=${sayfa}&sort=${op.sira === "yeni" ? "date" : op.sira === "goruntu" ? "visits" : "popularity"}&q=${encodeURIComponent(q || "")}&key=${encodeURIComponent(k)}`);
     if (r.code !== 200) return { hata: r.code };
-    const j = JSON.parse(r.text);
-    return (j.items || []).map(m => { const im = ((m.images || [])[0] || {}); return { site: "mmf", baslik: m.name, yazar: (m.designer || {}).name || "", lisans: ((m.licenses || [])[0] || {}).type || "",
-      gorsel: (im.thumbnail || {}).url || "", buyuk: (im.standard || im.original || im.thumbnail || {}).url || "", begeni: m.likes, aciklama: m.description || "",
+    const j = JSON.parse(r.text), I = j.items || [];
+    let L = I.map(m => { const im = ((m.images || [])[0] || {}); return { site: "mmf", baslik: m.name, yazar: (m.designer || {}).name || "", lisans: ((m.licenses || [])[0] || {}).type || "",
+      gorsel: (im.thumbnail || {}).url || "", buyuk: (im.standard || im.original || im.thumbnail || {}).url || "", begeni: m.likes, goruntu: m.views, tarih: m.published_at || "", aciklama: m.description || "",
       resimler: (m.images || []).map(x => (x.standard || x.thumbnail || {}).url).filter(Boolean), url: m.url || "", fiyat: m.price && m.price.value ? `${m.price.value} ${m.price.symbol || ""}`.trim() : "", ucretsiz: !(m.price && m.price.value), indir: false }; });
+    return { liste: L, devam: I.length >= 24 ? sayfa + 1 : 0 };
   },
-  cults: async q => {
+  cults: async (q, op) => {
     const u = anah("cultsUser"), k = anah("cultsKey"); if (!u || !k) return { yok: true };
+    if (!q || op.devam) return { liste: [] };
     const sorgu = JSON.stringify({ query: `{ creationsSearchBatch(query: ${JSON.stringify(q)}, limit: 24) { results { name url illustrationImageUrl creator { nick } license { name } price(currency: EUR) { formatted } } } }` });
     const r = await webGet("https://cults3d.com/graphql?" + new URLSearchParams({ q: sorgu }), { Authorization: "Basic " + btoa(u + ":" + k) });
     if (r.code !== 200) return { hata: r.code };
     const j = JSON.parse(r.text), L = (((j.data || {}).creationsSearchBatch || {}).results) || [];
-    return L.map(m => { const f = (m.price || {}).formatted || ""; const bedava = !f || /^(€|\$)?\s*0([.,]00)?\s*(€|\$)?$/.test(f.trim());
-      return { site: "cults", baslik: m.name, yazar: (m.creator || {}).nick || "", lisans: (m.license || {}).name || "", gorsel: m.illustrationImageUrl || "", buyuk: m.illustrationImageUrl || "", url: m.url, fiyat: bedava ? "" : f, ucretsiz: bedava, indir: false }; });
+    return { liste: L.map(m => { const f = (m.price || {}).formatted || ""; const bedava = !f || /^(€|\$)?\s*0([.,]00)?\s*(€|\$)?$/.test(f.trim());
+      return { site: "cults", baslik: m.name, yazar: (m.creator || {}).nick || "", lisans: (m.license || {}).name || "", gorsel: m.illustrationImageUrl || "", buyuk: m.illustrationImageUrl || "", url: m.url, fiyat: bedava ? "" : f, ucretsiz: bedava, indir: false }; }), devam: 0 };
   }
 };
 const kaynakAd = id => (KAYNAKLAR.find(k => k.id === id) || {}).ad || id;
@@ -3127,7 +3287,9 @@ const kisaAd = id => KISA_AD[id] || kaynakAd(id).replace(/\s*\(.*\)$/, "");
 function kesfetCiz() {
   segSec("kSekme", "k", kSekme);
   $("kAraBolum").classList.toggle("hidden", kSekme !== "ara"); $("kSiteBolum").classList.toggle("hidden", kSekme !== "site"); $("kKutBolum").classList.toggle("hidden", kSekme !== "kut");
-  if (kSekme === "site") siteListesi(); if (kSekme === "kut") renderGecmis(); if (kSekme === "ara") sonucCiz();
+  if (kSekme === "site") siteListesi(); if (kSekme === "kut") renderGecmis();
+  // Açılışta bu sekme hatırlanırsa sözlükler henüz tanımlanmamış olabilir; bir adım sonra çiz.
+  if (kSekme === "ara") setTimeout(() => { if (!kIlkYukleme && !kSorgu && !kSonuc.length && var_("webIstek")) { kIlkYukleme = true; kIlgiliCiz(); kYukle(false); } else { kIlgiliCiz(); sonucCiz(); } }, 0);
 }
 function siteListesi() {
   const f = $("kSiteTur").value;
@@ -3158,21 +3320,58 @@ function siteAc(id, q) {
   tarayiciAc(L.map(x => ({ ad: kisaAd(x.id), url: siteUrl(x, en) })), i);
 }
 async function kAra() {
-  const q = $("kSorgu").value.trim(); if (!q) { tost("Ne aradığını yaz."); return; }
-  kSorgu = q; kFiltre.site = "hepsi"; kSonuc = [];
-  const c = cevir(q); kSorguEn = c.en;
-  $("kDurum").textContent = c.degisti ? `“${c.en}” olarak aranıyor…` : "Aranıyor…"; $("kAraBtn").disabled = true;
-  $("kSonuclar").innerHTML = `<div class="kgrid">${Array.from({ length: 6 }, () => `<div class="kkart"><div class="kres"></div><div class="kad">&nbsp;</div></div>`).join("")}</div>`;
-  if (!var_("webIstek")) { $("kDurum").textContent = "Uygulama içinde arama için Layerly 1.7'yi kur. Aşağıdan siteleri açabilirsin."; $("kAraBtn").disabled = false; sonucCiz(); return; }
-  const notlar = [];
-  await Promise.all(Object.keys(ARAYICI).map(async s => {
-    try { const r = await ARAYICI[s](c.en); if (Array.isArray(r)) kSonuc.push(...r.filter(x => x.url && /^https:\/\//.test(x.url))); else if (r.hata !== undefined) notlar.push(`${kisaAd(s)}: ${r.hata === 401 || r.hata === 403 ? "anahtar kabul edilmedi" : r.hata === 0 || r.hata === -1 ? "bağlanılamadı" : "hata " + r.hata}`); }
-    catch (e) { notlar.push(kisaAd(s) + ": cevap okunamadı"); }
+  const q = $("kSorgu").value.trim();
+  $("kOneri").classList.add("hidden"); $("kOneri").innerHTML = "";
+  kSorgu = q; kFiltre.site = "hepsi";
+  // Yazım hatası varsa düzeltilmiş hali de aranır (örn. "saksi" → "saksı").
+  const dz = q ? yazimDuzelt(q) : "";
+  kSorgular = q ? aramaSorgulari(dz || q) : []; if (dz && kSorgular.indexOf(q.toLocaleLowerCase("tr")) < 0) kSorgular.push(q.toLocaleLowerCase("tr"));
+  kSorguEn = q ? kSorgular[0] : "";
+  kIlgiliCiz(); await kYukle(false);
+}
+const tirnak = L => L.map(x => `“${x}”`).join(", ");
+/* Sonuçları getirir. devam=true ise aynı aramanın sonraki sayfasını ekler. */
+let kBekleyen = false;
+async function kYukle(devam) {
+  if (kYukleniyor) { if (!devam) kBekleyen = true; return; }
+  if (!var_("webIstek")) { $("kDurum").textContent = "Uygulama içinde arama için Layerly 1.7'yi kur. Aşağıdan siteleri açabilirsin."; sonucCiz(); return; }
+  kYukleniyor = true; $("kAraBtn").disabled = true;
+  const op = { sira: kSirala, ucret: kFiltre.ucret };
+  let isler;
+  if (devam) isler = kDevam.filter(d => d.devam);
+  else {
+    kSonuc = []; kDevam = [];
+    const qs = kSorgular.length ? kSorgular : [""];
+    isler = []; Object.keys(ARAYICI).forEach(s => qs.forEach(q => isler.push({ s, q, devam: null })));
+    $("kDurum").textContent = kSorgu ? `${tirnak(kSorgular)} aranıyor…` : "En popüler modeller getiriliyor…";
+    $("kSonuclar").innerHTML = `<div class="kgrid">${Array.from({ length: 6 }, () => `<div class="kkart"><div class="kres"></div><div class="kad">&nbsp;</div></div>`).join("")}</div>`;
+  }
+  const dahaBtn = $("kDahaBtn"); if (devam && dahaBtn) { dahaBtn.disabled = true; dahaBtn.textContent = "Yükleniyor…"; }
+  const notlar = new Map(), yeni = [], gorulen = new Set(kSonuc.map(x => x.url)), devamlar = [];
+  await Promise.all(isler.map(async is => {
+    try {
+      const r = await ARAYICI[is.s](is.q, Object.assign({}, op, { devam: is.devam }));
+      if (r && Array.isArray(r.liste)) { r.liste.forEach(x => { if (x.url && /^https:\/\//.test(x.url) && !gorulen.has(x.url)) { gorulen.add(x.url); yeni.push(x); } }); devamlar.push({ s: is.s, q: is.q, devam: r.devam || 0 }); }
+      else if (r && r.hata !== undefined && !notlar.has(is.s)) notlar.set(is.s, `${kisaAd(is.s)}: ${r.hata === 401 || r.hata === 403 ? "anahtar kabul edilmedi" : r.hata === 0 || r.hata === -1 ? "bağlanılamadı" : "hata " + r.hata}`);
+    } catch (e) { if (!notlar.has(is.s)) notlar.set(is.s, kisaAd(is.s) + ": cevap okunamadı"); }
   }));
-  kSonuc.sort((a, b) => (b.begeni || 0) - (a.begeni || 0));
-  $("kAraBtn").disabled = false;
-  $("kDurum").textContent = (c.degisti ? `“${c.en}” olarak arandı. ` : "") + `${kSonuc.length} sonuç.` + (notlar.length ? " " + notlar.join(" · ") + "." : "");
+  const anahtar = { begeni: x => x.begeni || 0, goruntu: x => x.goruntu || (x.begeni || 0) * 50, yeni: x => Date.parse(x.tarih || "") || 0 }[kSirala] || (x => x.begeni || 0);
+  yeni.sort((a, b) => anahtar(b) - anahtar(a));
+  kSonuc = kSonuc.concat(yeni);
+  if (devam) kDevam = kDevam.filter(d => !d.devam).concat(devamlar); else kDevam = devamlar;
+  kYukleniyor = false; $("kAraBtn").disabled = false;
+  if (kBekleyen) { kBekleyen = false; return kYukle(false); }
+  const notYazi = notlar.size ? " " + [...notlar.values()].join(" · ") + "." : "";
+  $("kDurum").textContent = (kSorgu ? `${tirnak(kSorgular)} için ${kSonuc.length} sonuç.` : `En popüler ${kSonuc.length} model.`) + notYazi;
   sonucCiz();
+}
+/* "Bunu mu demek istediniz", ilgili aramalar ya da popüler kategoriler. */
+function kIlgiliCiz() {
+  const el = $("kIlgili"); if (!el) return;
+  if (!kSorgu) { el.innerHTML = `<p class="kbaslik">Popüler kategoriler</p><div class="cips">${KATEGORI.map(([a, q]) => `<button data-kq="${esc(q)}">${esc(a)}</button>`).join("")}</div>`; return; }
+  const d = yazimDuzelt(kSorgu), L = ilgiliAramalar(d || kSorgu);
+  el.innerHTML = (d ? `<p class="not" style="margin:10px 4px 0">Bunu mu demek istediniz: <button class="baglanti" data-kq="${esc(d)}"><b>${esc(d)}</b></button>?</p>` : "")
+    + (L.length ? `<p class="kbaslik">İlgili aramalar</p><div class="cips">${L.map(t => `<button data-kq="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : "");
 }
 const sayiKisa = v => !v ? "" : v >= 1e6 ? num(v / 1e6, 1) + " mn" : v >= 1e3 ? num(v / 1e3, v >= 1e4 ? 0 : 1) + " bin" : String(v);
 function kMeta(x) {
@@ -3182,14 +3381,17 @@ function kMeta(x) {
 }
 function sonucCiz() {
   const f = kFiltre;
-  const L = kSonuc.filter(x => (f.site === "hepsi" || x.site === f.site) && (f.lisans === "hepsi" || (f.lisans === "ticari" ? LISANS_TICARI(x.lisans) === true : f.lisans === "indir" ? x.ucretsiz : true)));
+  const L = kSonuc.filter(x => (f.site === "hepsi" || x.site === f.site) && (!f.ticari || LISANS_TICARI(x.lisans) === true) && (f.ucret === "hepsi" || (f.ucret === "ucretsiz" ? x.ucretsiz : !x.ucretsiz)));
   const siteler = [...new Set(kSonuc.map(x => x.site))];
   $("kSiteCips").classList.toggle("hidden", siteler.length < 2);
   $("kSiteCips").innerHTML = siteler.length < 2 ? "" : [["hepsi", "Hepsi"]].concat(siteler.map(s => [s, kisaAd(s)])).map(([s, a]) => `<button data-ks="${s}" class="${f.site === s ? "on" : ""}">${esc(a)}</button>`).join("");
-  const kart = x => `<button class="kkart" data-k="${kSonuc.indexOf(x)}"><div class="kres">${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<img src="${esc(x.gorsel)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="kyok" aria-hidden="true">${ic("galeri")}</div>${x.fiyat ? `<span class="kfiyat">${esc(String(x.fiyat).slice(0, 14))}</span>` : x.ucretsiz ? `<span class="kfiyat">Ücretsiz</span>` : ""}</div><div class="kad">${esc(String(x.baslik || "").slice(0, 90))}</div><div class="kmeta">${esc(kMeta(x))}</div></button>`;
-  const D2 = kSorgu ? digerSiteler() : [];
-  $("kSonuclar").innerHTML = (L.length ? `<div class="kgrid">${L.map(kart).join("")}</div>` : kSorgu && kSonuc.length ? `<p class="not">Bu filtrede sonuç yok.</p>` : "")
-    + (kSorgu ? `<p class="kbaslik">Diğer sitelerde “${esc(kSorguEn || kSorgu)}”</p><div class="ksiteler">${D2.map(k => `<button class="ksite" data-site="${k.id}">${esc(kisaAd(k.id))}</button>`).join("")}</div>
+  const kart = x => `<button class="kkart" data-k="${kSonuc.indexOf(x)}"><div class="kres">${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<img src="${esc(x.gorsel)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="kyok" aria-hidden="true">${ic("galeri")}</div>${x.fiyat ? `<span class="kfiyat">${esc(String(x.fiyat).slice(0, 14))}</span>` : `<span class="kfiyat">${x.ucretsiz ? "Ücretsiz" : "Ücretli"}</span>`}</div><div class="kad">${esc(String(x.baslik || "").slice(0, 90))}</div><div class="kmeta">${esc(kMeta(x))}</div></button>`;
+  const D2 = digerSiteler(), daha = kDevam.some(d => d.devam);
+  const bos = kYukleniyor ? "" : kSonuc.length ? `<p class="not">Bu filtrede sonuç yok.</p>` : kSorgu ? `<p class="not">Uygulamanın içinde sonuç bulunamadı. Yukarıdaki önerileri ya da aşağıdaki siteleri dene.</p>`
+    : kFiltre.ucret === "ucretli" ? `<p class="not">Ücretli modeller için aşağıdaki siteleri aç; ödeme her zaman satıcının sayfasında yapılır.</p>` : "";
+  $("kSonuclar").innerHTML = (L.length ? (kSorgu ? "" : `<p class="kbaslik">${kSirala === "yeni" ? "En yeni modeller" : "En popüler modeller"}</p>`) + `<div class="kgrid">${L.map(kart).join("")}</div>` : bos)
+    + (daha && !kYukleniyor ? `<button class="btn duz" id="kDahaBtn">Daha fazla göster</button>` : "")
+    + (D2.length ? `<p class="kbaslik">${kSorgu ? `Diğer sitelerde “${esc(kSorguEn || kSorgu)}”` : "Diğer sitelerdeki modeller"}</p><div class="ksiteler">${D2.map(k => `<button class="ksite" data-site="${k.id}">${esc(kisaAd(k.id))}</button>`).join("")}</div>
       <p class="not">Bu siteler kendi sayfalarıyla, resimleriyle uygulamanın içinde açılır. Giriş yapman gerekirse bir kez yaparsın; sitede indirdiğin model dosyası Kütüphanem'e kendiliğinden kaydedilir.</p>` : "");
 }
 /* Model sayfası: büyük resim, bilgiler, İndir. */
@@ -3208,7 +3410,7 @@ async function modelAc(i) {
 function mdCiz(x, resimler, secili) {
   const r = resimler.filter(u => /^https:\/\//.test(u));
   const bilgi = [["Site", kisaAd(x.site)], ["Tasarımcı", x.yazar], ["Lisans", x.lisans ? String(x.lisans).slice(0, 50) + (LISANS_TICARI(x.lisans) === false ? " (satış yok)" : "") : ""],
-    ["Fiyat", x.fiyat ? x.fiyat + " (satıcının sayfasında)" : x.ucretsiz ? "Ücretsiz" : ""], ["Beğeni", x.begeni ? sayiKisa(x.begeni) : ""], ["İndirme", x.indirme ? sayiKisa(x.indirme) : ""]].filter(a => a[1]);
+    ["Fiyat", x.fiyat ? x.fiyat + " (satıcının sayfasında)" : x.ucretsiz ? "Ücretsiz" : "Ücretli (fiyatı satıcının sayfasında)"], ["Beğeni", x.begeni ? sayiKisa(x.begeni) : ""], ["İndirme", x.indirme ? sayiKisa(x.indirme) : ""]].filter(a => a[1]);
   const acik = String(x.aciklama || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 600);
   const thingiverseIc = x.site === "thingiverse" && anah("tvToken") && var_("webIndir");
   $("mdIcerik").innerHTML = (r.length ? `<img class="kdetay-res" id="mdRes" src="${esc(r[secili] || r[0])}" alt="">` : `<div class="kdetay-res" style="display:grid;place-items:center;color:var(--silik)">${ic("galeri")}</div>`)
@@ -3216,8 +3418,8 @@ function mdCiz(x, resimler, secili) {
     + `<h3>${esc(String(x.baslik || "").slice(0, 140))}</h3>`
     + `<div class="kbilgi">${bilgi.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>`
     + (acik ? `<p class="not" style="margin-top:12px">${esc(acik)}${acik.length >= 600 ? "…" : ""}</p>` : "")
-    + `<button class="btn" data-md="indir" style="margin-top:16px">${x.fiyat ? "Satıcının sayfasında satın al" : "İndir"}</button>`
-    + `<p class="not">${thingiverseIc ? "Dosya uygulamanın içine iner ve hesap için açılır." : x.fiyat ? "Ödeme satıcının kendi sitesinde yapılır, uygulama para almaz." : `${esc(kisaAd(x.site))} sayfası uygulamanın içinde açılır. Giriş yapman istenirse bir kez giriş yap; sayfadaki İndir'e bastığında dosya Kütüphanem'e kaydedilir.`}${x.site === "sketchfab" ? " Sketchfab'da “Original format” ya da STL seç." : ""}</p>`;
+    + `<button class="btn" data-md="indir" style="margin-top:16px">${x.fiyat || !x.ucretsiz ? "Satıcının sayfasında satın al" : "İndir"}</button>`
+    + `<p class="not">${thingiverseIc ? "Dosya uygulamanın içine iner ve hesap için açılır." : x.fiyat || !x.ucretsiz ? "Ödeme satıcının kendi sitesinde yapılır, uygulama para almaz." : `${esc(kisaAd(x.site))} sayfası uygulamanın içinde açılır. Giriş yapman istenirse bir kez giriş yap; sayfadaki İndir'e bastığında dosya Kütüphanem'e kaydedilir.`}${x.site === "sketchfab" ? " Sketchfab'da “Original format” ya da STL seç." : ""}</p>`;
   $("mdIcerik").dataset.r = JSON.stringify(r.slice(0, 12));
 }
 $("mdIcerik").addEventListener("click", e => {
@@ -3235,10 +3437,19 @@ $("t-kesfet").addEventListener("click", async e => {
   if (b.id === "kAraBtn") { kAra(); return; }
   if (b.dataset.site) { siteAc(b.dataset.site, kSorgu || $("kSorgu").value.trim()); return; }
   if (b.dataset.ks) { kFiltre.site = b.dataset.ks; sonucCiz(); return; }
-  if (b.dataset.kf) { const [a, v] = b.dataset.kf.split(":"); kFiltre[a] = v; segSec("kf" + a, "kf", b.dataset.kf); sonucCiz(); return; }
+  if (b.dataset.kf) { const [a, v] = b.dataset.kf.split(":"); kFiltre[a] = v; segSec("kf" + a, "kf", b.dataset.kf); if (a === "ucret") kYukle(false); else sonucCiz(); return; }
+  if (b.dataset.kq) { $("kSorgu").value = b.dataset.kq; kAra(); return; }
+  if (b.id === "kDahaBtn") { kYukle(true); return; }
   if (b.classList.contains("kkart")) { modelAc(+b.dataset.k); return; }
 });
 $("kSorgu").addEventListener("keydown", e => { if (e.key === "Enter") kAra(); });
+$("kSorgu").addEventListener("input", e => {
+  const v = e.target.value, L = tamamla(v);
+  $("kOneri").innerHTML = L.map(t => `<button data-kq="${esc(t)}">${esc(t)}</button>`).join(""); $("kOneri").classList.toggle("hidden", !L.length);
+  if (!v.trim() && kSorgu) { kSorgu = ""; kSorgular = []; kSorguEn = ""; kIlgiliCiz(); kYukle(false); }
+});
+$("kSirala").addEventListener("change", e => { kSirala = e.target.value; kYukle(false); });
+$("kTicari").addEventListener("change", e => { kFiltre.ticari = e.target.checked; sonucCiz(); });
 $("kSiteTur").addEventListener("change", siteListesi);
 $("anahtarYardim").addEventListener("click", e => { const b = e.target.closest("[data-anahtar]"); if (b) tarayiciAc([{ ad: b.dataset.ad, url: b.dataset.anahtar }], 0); });
 async function thingiverseIndir(x, b) {

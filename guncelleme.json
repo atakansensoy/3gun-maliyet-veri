@@ -1,7 +1,7 @@
 {
- "versionCode": 9,
- "versionName": "1.7",
+ "versionCode": 10,
+ "versionName": "1.7.1",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "aa37b207cd63ede01886bd20dab8ea00fb0467d02df795847bf1ae4d16bf6d51",
- "notlar": "Keşfet artık resimli: Türkçe ara, sonuçlar resimli kartlarla gelir; diğer siteler uygulamanın içinde açılır ve indirdiğin dosya kütüphanene kaydedilir. Daha sade, yeni renkler ve yeni açılış. Okunmayan yazılar düzeltildi. Kayıtların aynen kalır."
+ "sha256": "830a528f534f0de48dcfeea165fe2b8a760cf3b7028b71e476287fd4c3b38252",
+ "notlar": "Keşfet yenilendi: aramadan en popüler modeller listelenir, yazım hatasında \"Bunu mu demek istediniz\" çıkar, ilgili aramalar ve popüler kategoriler var, Türkçe aramalar hem Türkçe hem İngilizce yapılır, Ücretsiz / Ücretli filtresi ve sıralama eklendi. Gemini bağlantı hatası düzeltildi; Ayarlar'da \"Anahtarı dene\" düğmesi var. Hızlı tahminde ölçü alanları açıklandı ve ölçüyü fotoğraftan tahmin etme eklendi. Kayıtların aynen kalır."
 }
