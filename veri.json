@@ -59,15 +59,15 @@
    "kg": 1580
   }
  ],
- "uiSurum": 6,
+ "uiSurum": 7,
  "uiUrl": "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/index.html",
  "piyasa": {
-  "tarih": "Mart 2026",
-  "kaynak": "Türkiye'deki 3D baskı hizmeti fiyat yazıları",
-  "gramKatAlt": 3,
-  "gramKatUst": 5,
-  "saatAlt": 20,
-  "saatUst": 40
+  "tarih": "Aralık 2026",
+  "kaynak": "ucuz3d.com gram başı 1,6–6 TL; 3dbasici.com 1,5 TL/g, en az 350 TL; oemotomotiv.com PLA 4, PETG 5 TL/g; pea3d.com saatlik 80–120 TL (PLA)",
+  "gramKatAlt": 2.2,
+  "gramKatUst": 6,
+  "saatAlt": 40,
+  "saatUst": 110
  },
  "fiyatlar": {
   "surum": 1,
