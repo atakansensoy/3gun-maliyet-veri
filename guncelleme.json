@@ -1,7 +1,7 @@
 {
- "versionCode": 18,
- "versionName": "1.7.9",
+ "versionCode": 19,
+ "versionName": "1.8.4",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "7593b2e8a128212fbeb57ece35b5c9153fee99792fa023660cd9275b9b271035",
- "notlar": "Yeni Layerly logosu ve renkli açılış; ayarlar sadeleşti: tek saat ücreti, elektrik için ev/iş yeri seçimi, filamentte sadece kg fiyatı, Vitrin Pazar'ın başında."
+ "sha256": "97813eb3731734585f35bc07821dcdfedd166ea6b944118b3b687b9e5e14e53e",
+ "notlar": "Teklif takibi, Muhasebeci için Excel, satış kanalları, yazıcı panosu ve ana ekran widget'ı, makara QR etiketi, İngilizce ve dövizli teklif, teslim günü, sabit giderler, malzemeler, hazır ürün rafı, güven rozetleri ve müşteriye durum mesajı."
 }
