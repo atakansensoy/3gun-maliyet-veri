@@ -161,6 +161,7 @@ nav#nav .rozet{position:absolute;top:0;left:calc(50% + 7px);background:var(--ana
 .fiyat.on b{color:var(--ana)}
 .nokta{width:8px;height:8px;border-radius:50%;background:var(--cizgi2);flex:none}
 .nokta.iyi{background:var(--iyi)}.nokta.dikkat{background:var(--dikkat)}.nokta.kotu{background:var(--kotu)}.nokta.ana{background:var(--ana)}
+.yzBekle{display:inline-flex;align-items:center;gap:8px}.yzNokta{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:yzDon .8s linear infinite;flex:none}@keyframes yzDon{to{transform:rotate(360deg)}}
 .yz{margin-top:12px;background:var(--alan);border:0;border-radius:var(--r2);padding:12px 14px;font-size:15px}
 .yz:empty{display:none}
 /* alt sayfa (sheet) */
@@ -1702,7 +1703,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 21;
+const UI_SURUM = 22;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -2673,7 +2674,7 @@ async function parcaAra(M, p, i) {
   const el = $("pyz" + i); if (!el || !p) return;
   el.textContent = "Gemini internette arıyor…";
   const metin = `Türkiye'de bugün "${M.ad}" 3D yazıcı için "${p.ad}" yedek parçasının satış fiyatını internette ara. Türk satıcıları (Hepsiburada, Trendyol, 3D mağazalar) öncelikli olsun; yoksa resmi mağaza fiyatını TL'ye çevir. En fazla 3 kısa satır yaz: fiyat (TL), satıcı adı, tarih. Bulamazsan "bulunamadı" yaz. Madde işareti ve kalın yazı kullanma.`;
-  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: metin }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 1024 } });
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: metin }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 2048 } });
   const m = await yzModelBul();
   if (typeof m !== "string") { el.textContent = yzHataYazi(m.hata); return; }
   const c = await yzHttp("/v1beta/" + m + ":generateContent", body);
@@ -2957,24 +2958,52 @@ function karGoster() {
 $("fSatis").addEventListener("input", karGoster);
 
 /* ---------- YAPAY ZEKÂ (kullanıcının kendi Google anahtarı) ---------- */
-function yzHttp(path, body) {
-  const key = yzAnahtar();
+/* Yeni Gemini modelleri cevap vermeden önce uzun uzun "düşünüyor"; kısa işler için bu kapatılır, cevap birkaç saniyede gelir. */
+var YZ_SURE = 40000;
+function yzDusunmeAdaylar(path, body) {
+  if (!body || !/:generateContent$/.test(path)) return [body];
+  let j; try { j = JSON.parse(body); } catch (e) { return [body]; }
+  if (j.generationConfig && j.generationConfig.thinkingConfig) return [body];
+  const ile = tc => { const k = JSON.parse(body); k.generationConfig = Object.assign({}, k.generationConfig, { thinkingConfig: tc }); return JSON.stringify(k); };
+  if (/gemini-2\.5-(flash|flash-lite)\b/.test(path)) return [ile({ thinkingBudget: 0 }), body];
+  if (/gemini-2\.5-pro/.test(path)) return [ile({ thinkingBudget: 128 }), body];
+  if (/gemini-([3-9]|\d\d)/.test(path)) return (/flash/.test(path) ? [ile({ thinkingLevel: "minimal" })] : []).concat([ile({ thinkingLevel: "low" }), body]);
+  return [body];
+}
+const yzDusunmeEkle = (path, body) => yzDusunmeAdaylar(path, body)[0];
+const yzDusunmeIyi = {};
+function yzHttpHam(path, body, sure) {
+  const key = yzAnahtar(), son = Date.now() + (sure || 90000);
   if (var_("yzIstek")) {
     const id = uid(); AND.yzIstek(id, path, key, body || "");
-    return new Promise(res => { let t = 0; const iv = setInterval(() => {
-      let r = ""; try { r = AND.yzSonuc(id); } catch (e) {} t++;
+    return new Promise(res => { const iv = setInterval(() => {
+      let r = ""; try { r = AND.yzSonuc(id); } catch (e) {}
       if (r) { clearInterval(iv); const i = r.indexOf("\n"); res({ code: +r.slice(0, i), text: r.slice(i + 1) }); }
-      else if (t > 300) { clearInterval(iv); res({ code: 0, text: "" }); }
-    }, 300); });
+      else if (Date.now() > son) { clearInterval(iv); res({ code: -3, text: "" }); }
+    }, 250); });
   }
-  return fetch("https://generativelanguage.googleapis.com" + path, { method: body ? "POST" : "GET", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: body || undefined })
-    .then(r => r.text().then(t => ({ code: r.status, text: t })), () => ({ code: 0, text: "" }));
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const zm = setTimeout(() => { if (ac) ac.abort(); }, sure || 90000);
+  return fetch("https://generativelanguage.googleapis.com" + path, { method: body ? "POST" : "GET", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: body || undefined, signal: ac ? ac.signal : undefined })
+    .then(r => r.text().then(t => ({ code: r.status, text: t })), () => ({ code: Date.now() >= son - 50 ? -3 : 0, text: "" }))
+    .finally(() => clearTimeout(zm));
+}
+async function yzHttp(path, body, sure) {
+  const ad = yzDusunmeAdaylar(path, body), bas = Date.now(), anah = path;
+  let r = null;
+  for (let i = yzDusunmeIyi[anah] || 0; i < ad.length; i++) {
+    r = await yzHttpHam(path, ad[i], sure && i ? Math.max(5000, sure - (Date.now() - bas)) : sure);
+    if (i < ad.length - 1 && r.code === 400 && /think/i.test(r.text)) continue;
+    if (r.code === 200) yzDusunmeIyi[anah] = i;
+    break;
+  }
+  return r;
 }
 async function yzModelBul() {
   let m = ""; try { m = localStorage.getItem(YZ_MODEL) || ""; } catch (e) {}
   if (m) return m;
-  const r = await yzHttp("/v1beta/models?pageSize=200");
-  if (r.code === 404 || r.code >= 500) { try { localStorage.setItem(YZ_MODEL, "models/gemini-2.5-flash"); } catch (e) {} return "models/gemini-2.5-flash"; }
+  const r = await yzHttp("/v1beta/models?pageSize=200", "", 20000);
+  if (r.code === 404 || r.code >= 500 || r.code === -3) { try { localStorage.setItem(YZ_MODEL, "models/gemini-2.5-flash"); } catch (e) {} return "models/gemini-2.5-flash"; }
   if (r.code !== 200) return { hata: r.code, ek: r.text };
   let ms = []; try { ms = JSON.parse(r.text).models || []; } catch (e) {}
   ms = ms.filter(x => (x.supportedGenerationMethods || []).includes("generateContent") && /gemini/.test(x.name) && !/image|tts|audio|live|embed|robotics|computer/.test(x.name));
@@ -2993,6 +3022,7 @@ function yzHataYazi(c, ek) {
   if (c === 400 && /location is not supported/i.test(ek)) return "Google bu bölgeden ücretsiz Gemini kullanımına izin vermiyor.";
   if (c === 400 || c === 401 || c === 403) return "Google anahtarı kabul edilmedi (hata " + c + "). Ayarlar > Gelişmiş'te anahtarı kontrol et.";
   if (c === 429) return "Ücretsiz kullanım sınırı doldu. Biraz sonra tekrar dene.";
+  if (c === -3) return "Google zamanında cevap vermedi. İnternetin yavaş olabilir ya da Google o an yoğun; biraz sonra tekrar dene.";
   if (c === -1) return "Hesabında kullanılabilir bir Gemini modeli bulunamadı.";
   if (c === 0) return (navigator.onLine === false ? "Telefon internete bağlı görünmüyor." : "Google'a bağlanılamadı" + (ek ? " (" + ek.slice(0, 90) + ")" : "") + ". Wi-Fi ile mobil veri arasında geçip tekrar dene; yine olmazsa bu yazının ekran görüntüsünü gönder.");
   return "Yapay zekâdan cevap alınamadı (hata " + c + "). Biraz sonra tekrar dene.";
@@ -3000,7 +3030,12 @@ function yzHataYazi(c, ek) {
 async function yzOner(o, r) {
   const el = $("yzSonuc");
   if (!yzAnahtar()) { el.textContent = "Ayarlar'a kendi Google Gemini anahtarını yapıştır."; return; }
-  el.textContent = "Soruluyor…"; $("yzBtn").disabled = true;
+  if (yzOner.calisiyor) return;
+  yzOner.calisiyor = true; $("yzBtn").disabled = true;
+  const bas = Date.now(), bitis = bas + YZ_SURE;
+  const durum = () => { const e = $("yzSonuc"); if (!e) return; const sn = Math.floor((Date.now() - bas) / 1000);
+    e.innerHTML = `<span class="yzBekle"><span class="yzNokta"></span>Yapay zekâya soruluyor… ${sn} sn</span>` + (sn >= 8 ? `<div class="kucukyazi" style="margin-top:4px">Google biraz yavaş cevap veriyor, bekliyorum. En fazla ${Math.round(YZ_SURE / 1000)} saniye beklerim.</div>` : ""); };
+  durum(); const sayac = setInterval(durum, 1000);
   const metin = `Türkiye'de evde 3D baskı yapan küçük bir işletmeye satış fiyatı önerisi ver. Kısa, sade Türkçe yaz, en fazla 4 cümle, madde işareti ve kalın yazı kullanma. Önerdiğin fiyatı TL olarak açıkça söyle ve kısaca nedenini anlat.
 Durum: ${o.mode === "tam" ? "filament işletmeden" : "filament müşteriden, sadece işçilik"}
 Yazıcı: ${o.makine}; filament: ${o.mat}, ${num(o.gram)} g${o.pay ? ` (hatalı baskı payıyla ${num(o.gramPayli, 1)} g)` : ""}; baskı süresi: ${num(o.saat)} saat; adet: ${o.adet}
@@ -3010,18 +3045,24 @@ Uygulamanın önerileri: ${r.liste.map(x => x.ad + " " + num(x.fiyat) + " TL").j
 Piyasa aralığı (tasarım hariç, kaba tahmin, ${r.P.tarih}): ${num(r5(r.alt))} – ${num(r5(r.ust))} TL.`;
   const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: metin }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } });
   let sonuc = null, hata = null;
+  try {
   for (let deneme = 0; deneme < 2 && sonuc === null && hata === null; deneme++) {
     const m = await yzModelBul();
     if (typeof m !== "string") { hata = yzHataYazi(m.hata, m.ek); break; }
-    const c = await yzHttp("/v1beta/" + m + ":generateContent", body);
+    const kalan = bitis - Date.now();
+    if (kalan < 3000) { hata = yzHataYazi(-3); break; }
+    const c = await yzHttp("/v1beta/" + m + ":generateContent", body, kalan);
     if (c.code === 404 && deneme === 0) { try { localStorage.removeItem(YZ_MODEL); } catch (e) {} continue; }
     if (c.code !== 200) { hata = yzHataYazi(c.code, c.text); break; }
     try { sonuc = (JSON.parse(c.text).candidates[0].content.parts || []).map(p => p.text || "").join("").trim(); } catch (e) { sonuc = ""; }
   }
+  } catch (e) { hata = "Yapay zekâdan cevap alınamadı. Tekrar dene."; }
+  clearInterval(sayac); yzOner.calisiyor = false;
   if ($("yzBtn")) $("yzBtn").disabled = false;
-  if (hata) { el.textContent = hata; return; }
-  if (!sonuc) { el.textContent = "Yapay zekâ boş cevap verdi. Biraz sonra tekrar dene."; return; }
-  el.innerHTML = esc(sonuc).replace(/\*\*/g, "").replace(/\n+/g, "<br>") + `<div class="kucukyazi" style="margin-top:6px">Yapay zekâ önerisi; son karar senin.</div>`;
+  const el2 = $("yzSonuc"); if (!el2) return;
+  if (hata) { el2.textContent = hata; return; }
+  if (!sonuc) { el2.textContent = "Yapay zekâ boş cevap verdi. Biraz sonra tekrar dene."; return; }
+  el2.innerHTML = esc(sonuc).replace(/\*\*/g, "").replace(/\n+/g, "<br>") + `<div class="kucukyazi" style="margin-top:6px">Yapay zekâ önerisi; son karar senin.</div>`;
 }
 
 /* ---------- FOTOĞRAF ---------- */
@@ -3746,7 +3787,7 @@ async function hazirModelBul() {
   if (!b) { el.innerHTML = `<p class="not">Fotoğraf okunamadı.</p>`; return; }
   el.innerHTML = `<p class="not">Gemini fotoğrafa bakıyor ve hazır model arıyor…</p>`; $("hzBul").disabled = true;
   const soru = `Bu fotoğraftaki nesne 3D yazıcıda basılacak bir parça. İlk satıra "NESNE: " ve nesnenin kısa Türkçe adını yaz. İkinci satıra "ARAMA: " ve İngilizce kısa arama ifadesini yaz. Sonra Google'da bu nesne için hazır, indirilebilir 3D baskı modeli (STL) ara; Printables, Thingiverse, MakerWorld ve Thangs öncelikli. Bulduğun model sayfalarını kısaca say. Uydurma bağlantı yazma.`;
-  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ inline_data: { mime_type: "image/jpeg", data: b } }, { text: soru }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 1024 } });
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ inline_data: { mime_type: "image/jpeg", data: b } }, { text: soru }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 2048 } });
   const bitir = h => { el.innerHTML = h; if ($("hzBul")) $("hzBul").disabled = false; };
   const m = await yzModelBul();
   if (typeof m !== "string") { bitir(`<p class="not kotu">${esc(yzHataYazi(m.hata, m.ek))}</p>`); return; }
