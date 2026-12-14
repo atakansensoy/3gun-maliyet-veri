@@ -1,23 +1,72 @@
 {
-  "tarih": "14.12.2026",
-  "not": "EPDK 4 Nisan 2026 tarifesi, vergiler dahil. 2027 tarifesi açıklanınca güncellenecek.",
-  "artis": 25,
-  "tarifs": [
-    { "id": "ev_yuksek", "ad": "Ev, yüksek kademe", "fiyat": 4.86 },
-    { "id": "ev_sktt", "ad": "Ev, son kaynak (yıllık 3.000 kWh üstü)", "fiyat": 6.84 },
-    { "id": "ev_dusuk", "ad": "Ev, düşük kademe", "fiyat": 3.24 },
-    { "id": "dukkan", "ad": "Dükkan (ticarethane), günde 30 kWh'e kadar", "fiyat": 6.60 },
-    { "id": "dukkan_y", "ad": "Dükkan (ticarethane), günde 30 kWh üstü", "fiyat": 7.33 }
-  ],
-  "mats": [
-    { "id": "pla", "kg": 650 },
-    { "id": "petg", "kg": 700 },
-    { "id": "htpetg", "kg": 1000 },
-    { "id": "asa", "kg": 900 },
-    { "id": "abs", "kg": 750 },
-    { "id": "tpu", "kg": 1100 },
-    { "id": "cf", "kg": 1500 }
-  ],
-  "uiSurum": 4,
-  "uiUrl": "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/index.html"
+ "tarih": "14.12.2026",
+ "not": "EPDK 4 Nisan 2026 tarifesi, vergiler dahil. Piyasa fiyat aralığı Mart 2026. 2027 tarifesi açıklanınca güncellenecek.",
+ "artis": 25,
+ "tarifs": [
+  {
+   "id": "ev_yuksek",
+   "ad": "Ev, yüksek kademe",
+   "fiyat": 4.86
+  },
+  {
+   "id": "ev_sktt",
+   "ad": "Ev, son kaynak (yıllık 3.000 kWh üstü)",
+   "fiyat": 6.84
+  },
+  {
+   "id": "ev_dusuk",
+   "ad": "Ev, düşük kademe",
+   "fiyat": 3.24
+  },
+  {
+   "id": "dukkan",
+   "ad": "Dükkan (ticarethane), günde 30 kWh'e kadar",
+   "fiyat": 6.6
+  },
+  {
+   "id": "dukkan_y",
+   "ad": "Dükkan (ticarethane), günde 30 kWh üstü",
+   "fiyat": 7.33
+  }
+ ],
+ "mats": [
+  {
+   "id": "pla",
+   "kg": 650
+  },
+  {
+   "id": "petg",
+   "kg": 700
+  },
+  {
+   "id": "htpetg",
+   "kg": 1000
+  },
+  {
+   "id": "asa",
+   "kg": 900
+  },
+  {
+   "id": "abs",
+   "kg": 750
+  },
+  {
+   "id": "tpu",
+   "kg": 1100
+  },
+  {
+   "id": "cf",
+   "kg": 1500
+  }
+ ],
+ "uiSurum": 5,
+ "uiUrl": "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/index.html",
+ "piyasa": {
+  "tarih": "Mart 2026",
+  "kaynak": "Türkiye'deki 3D baskı hizmeti fiyat yazıları",
+  "gramKatAlt": 3,
+  "gramKatUst": 5,
+  "saatAlt": 20,
+  "saatUst": 40
+ }
 }
