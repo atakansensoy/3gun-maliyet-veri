@@ -1,7 +1,7 @@
 {
- "versionCode": 14,
- "versionName": "1.7.5",
+ "versionCode": 15,
+ "versionName": "1.7.6",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "fad7b9e64f6fbef2691672e8c0d2344414d4057c5f80f2ccefb5dee33482bdda",
- "notlar": "Ekranlar yenilendi: alt menü artık yazılı ve her ekranda aynı, Özet ve Ayarlar üstte sabit duruyor. Keşfet yüklenirken sayfa artık zıplamıyor. Tablette ekran ortalanıyor. Telefon belleği azaldığında uygulama kapanmak yerine kendini yeniden açıyor. Kayıtların aynen kalır."
+ "sha256": "cc1d138ec9f75ca2f0fd9962f4c58ead29d8662340f590f74620be5bbbfd13c0",
+ "notlar": "Hesap ekranı sadeleşti, ayrıntılar Gelişmiş altında. Yeni: çok renkli baskı maliyeti, uygun makaranın kendiliğinden seçilmesi, iş durumu (bekliyor, baskıda, teslim), tek dokunuşla yeniden fiyatlama, en çok satanlar, Excel (CSV) çıktısı, logolu PDF teklif ve hazır yazıcı listesi. Kayıtların aynen kalır."
 }

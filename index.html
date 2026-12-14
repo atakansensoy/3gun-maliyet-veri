@@ -128,6 +128,7 @@ nav#nav .rozet{position:absolute;top:0;left:calc(50% + 7px);background:var(--ana
 .etiketler{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .ode{border:0;background:var(--dikkatAcik);color:var(--dikkat);font-weight:500;border-radius:9px;padding:7px 11px;font-size:13.5px;min-height:36px;display:inline-flex;align-items:center;gap:5px}
 .ode.on{background:var(--iyiAcik);color:var(--iyi)}
+.ode.durum{background:var(--alan);color:var(--soluk)}.ode.durum.baskida{background:var(--anaAcik);color:var(--ana)}.ode.durum.teslim{background:var(--alan);color:var(--soluk)}.ode.durum.bekliyor{background:var(--dikkatAcik);color:var(--dikkat)}
 .bos-durum{text-align:center;color:var(--soluk);font-size:15px;padding:26px 12px}
 .bos-durum .ic{width:32px;height:32px;color:var(--cizgi2);margin-bottom:8px;stroke-width:1.4}
 .cubuk{height:6px;background:var(--alan);border:0;border-radius:3px;overflow:hidden;margin-top:8px}
@@ -323,6 +324,14 @@ main{padding-left:max(16px,calc((100% - 720px)/2));padding-right:max(16px,calc((
 @media (max-width:350px){nav#nav button .nad{display:none}nav#nav button .ic{padding:6px 10px}}
 @media (min-width:600px){nav#nav{left:50%;right:auto;width:560px;margin-left:-280px}.ozet3{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:600px){.sayfa{border-radius:20px 20px 0 0}}
+
+/* 1.7.6: sade hesap, çok renk, logo */
+#t-hesap .satir>div{min-width:0}
+.renk{display:grid;grid-template-columns:1.2fr .9fr 1fr 36px;gap:8px;align-items:end;margin-top:8px}
+.renk .ikonbtn{width:36px;height:46px;border-radius:12px;box-shadow:none;background:var(--alan)}
+#renkSay:not(:empty){margin-left:8px}
+.logoon{display:flex;align-items:center;gap:12px;margin-top:8px}.logoon img{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--cizgi)}
+.urunsira{display:flex;justify-content:space-between;gap:10px}
 
 /* Pazar alanı */
 .pztur{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
@@ -630,34 +639,39 @@ try{
     <button class="btn duz kucuk" id="tahminAc"><svg class="ic k"><use href="#i-kamera"/></svg>Ölçüden tahmin</button>
   </div>
   <div class="kart">
-    <div class="seg" id="modeSeg">
+    <label for="fMat" style="margin-top:0">Malzeme</label><select id="fMat"></select>
+    <div class="satir">
+      <div><label for="fGram">Gramaj (g)</label><input id="fGram" type="number" inputmode="decimal" placeholder="örn. 120"></div>
+      <div><label for="fH">Süre (saat)</label><input id="fH" type="number" inputmode="numeric" placeholder="0"></div>
+      <div><label for="fM">dakika</label><input id="fM" type="number" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <p class="not" id="stokNot"></p>
+    <details class="gelismis ic" id="hesapGelismis"><summary>Gelişmiş<small id="hgOzet"></small></summary>
+    <div class="seg" id="modeSeg" style="margin-top:10px">
       <button data-m="tam" class="on">Filament benden</button>
       <button data-m="isci">Filament müşteriden</button>
     </div>
     <p class="not" id="modeNote"></p>
     <div class="satir">
       <div><label for="fMachine">Yazıcı</label><select id="fMachine"></select></div>
-      <div><label for="fMat">Filament</label><select id="fMat"></select></div>
+      <div><label for="fAdet">Kaç adet</label><input id="fAdet" type="number" inputmode="numeric" value="1"></div>
     </div>
     <p class="not" id="makNot" style="margin-top:4px"></p>
     <div class="satir">
-      <div><label for="fGram">Filament (gram)</label><input id="fGram" type="number" inputmode="decimal" placeholder="örn. 120"></div>
       <div id="kgWrap"><label for="fKg">1 kg fiyatı (TL)</label><input id="fKg" type="number" inputmode="decimal" placeholder="0"></div>
+      <div><label for="fDiff">Fire payı (zorluk)</label><select id="fDiff"></select></div>
     </div>
-    <div class="satir">
-      <div><label for="fH">Dilimleme süresi (saat)</label><input id="fH" type="number" inputmode="numeric" placeholder="0"></div>
-      <div><label for="fM">dakika</label><input id="fM" type="number" inputmode="numeric" placeholder="0"></div>
-    </div>
+    <p class="not" id="firePayNot"></p>
     <div class="satir">
       <div><label for="fEmekDk">Hazırlık: dilimleme, tabla (dk)</label><input id="fEmekDk" type="number" inputmode="numeric" placeholder="0"></div>
       <div><label for="fSonDk">Son işlem: söküm, zımpara (dk)</label><input id="fSonDk" type="number" inputmode="numeric" placeholder="0"></div>
     </div>
-    <p class="not" id="firePayNot"></p>
-    <div class="satir">
-      <div><label for="fDiff">Zorluk</label><select id="fDiff"></select></div>
-      <div><label for="fAdet">Kaç adet</label><input id="fAdet" type="number" inputmode="numeric" value="1"></div>
-    </div>
-
+    <details id="renkDetay">
+      <summary>Çok renkli baskı<span class="kucukyazi" id="renkSay"></span></summary>
+      <p class="not" style="margin-top:0">Yukarıdaki malzeme ve gramaj 1. renktir. Diğer renkleri buraya ekle; her rengin gramı ve parası ayrı hesaplanır. Renk değişiminde atılan filamenti de o rengin gramına kat.</p>
+      <div id="renkListe"></div>
+      <button class="btn duz kucuk" id="renkEkle"><svg class="ic k"><use href="#i-arti"/></svg>Renk ekle</button>
+    </details>
     <details id="tsDetay">
       <summary>Tasarım / çizim ücreti</summary>
       <div class="satir">
@@ -677,6 +691,7 @@ try{
         <div><label for="fKar">Kâr payı (%)</label><input id="fKar" type="number" inputmode="decimal"></div>
         <div></div>
       </div>
+    </details>
     </details>
     <p class="not">Boş bıraktığın kutular 0 sayılır.</p>
     <button class="btn" id="calcBtn"><svg class="ic"><use href="#i-hesap"/></svg>Hesapla</button>
@@ -710,7 +725,7 @@ try{
 <!-- DEFTER -->
 <section id="t-defter" class="hidden">
   <div class="ozet3" id="dOzet"></div>
-  <button class="btn" id="dYeni"><svg class="ic"><use href="#i-arti"/></svg>Yeni iş yaz</button>
+  <div class="btnlar" style="margin-top:0"><button class="btn" id="dYeni"><svg class="ic"><use href="#i-arti"/></svg>Yeni iş yaz</button><button class="btn duz" id="csvBtn2"><svg class="ic"><use href="#i-paylas"/></svg>Excel'e aktar</button></div>
   <div class="kart">
     <div class="seg" id="dFiltre"><button data-f="hepsi" class="on">Tüm işler</button><button data-f="borc">Parası alınmayanlar</button></div>
     <input id="dAra" type="search" placeholder="İş ya da müşteri ara" style="margin-top:10px">
@@ -845,6 +860,7 @@ try{
     <button class="btn ikinci" id="kGelirBtn"><svg class="ic"><use href="#i-arti"/></svg>Gelir yaz</button>
   </div>
   <div class="kart" id="kRapor"></div>
+  <button class="btn duz kucuk" id="csvBtn"><svg class="ic k"><use href="#i-paylas"/></svg>Excel'e aktar</button>
   <div class="kart">
     <div class="kartbas"><h2>Para hareketleri</h2></div>
     <div class="liste" id="kListe"></div>
@@ -895,6 +911,8 @@ try{
     <h2>Teklif bilgilerin</h2>
     <label for="sIsletme">İşletme adın (teklif ve özetlerde görünür)</label>
     <input id="sIsletme" placeholder="örn. Art'st Studio">
+    <label>Logon (tekliflerde sağ üstte görünür)</label>
+    <div class="logoon"><img id="sLogoRes" class="hidden" alt="Logo"><div class="btnlar" style="flex:1;margin:0"><button class="btn duz kucuk" id="sLogoSec"><svg class="ic k"><use href="#i-galeri"/></svg>Logo seç</button><button class="btn sil kucuk hidden" id="sLogoSil">Kaldır</button></div></div>
     <div class="satir">
       <div><label for="sTel">Telefon (teklifte görünür)</label><input id="sTel" type="tel" placeholder="isteğe bağlı"></div>
       <div><label for="sInsta">Instagram adın</label><input id="sInsta" placeholder="isteğe bağlı"></div>
@@ -1153,6 +1171,8 @@ try{
         <div><label for="dMusteri">Müşteri</label><input id="dMusteri" list="dMusteriler" placeholder="örn. Ahmet" autocomplete="off"><datalist id="dMusteriler"></datalist></div>
         <div><label for="dTarih">Tarih</label><input id="dTarih" type="date"></div>
       </div>
+      <label>İşin durumu</label>
+      <div class="seg" id="dDurum"><button data-du="bekliyor">Bekliyor</button><button data-du="baskida">Baskıda</button><button data-du="teslim">Teslim edildi</button></div>
       <label for="dAd">Ne basıldı</label>
       <input id="dAd" placeholder="örn. kask askısı">
       <div class="satir">
@@ -1204,6 +1224,7 @@ try{
     </div>
     <button class="btn" id="dKaydet">Deftere kaydet</button>
     <div class="btnlar" id="dDuzenBtn">
+      <button class="btn" id="dTekrar"><svg class="ic"><use href="#i-hesap"/></svg>Yeniden fiyatla</button>
       <button class="btn ikinci" id="dPaylas"><svg class="ic"><use href="#i-paylas"/></svg>Ödeme özeti paylaş</button>
       <button class="btn duz" id="dVitrin"><svg class="ic"><use href="#i-arti"/></svg>Vitrine ekle</button>
       <button class="btn sil" id="dSil"><svg class="ic"><use href="#i-cop"/></svg>Sil</button>
@@ -1234,8 +1255,9 @@ try{
     </div>
     <div class="btnlar">
       <button class="btn" id="tGorsel"><svg class="ic"><use href="#i-paylas"/></svg>Görsel ve mesajı paylaş</button>
-      <button class="btn ikinci" id="tMetin">Sadece mesajı gönder</button>
+      <button class="btn ikinci" id="tPdf"><svg class="ic"><use href="#i-paylas"/></svg>PDF olarak paylaş</button>
     </div>
+    <button class="btn duz kucuk" id="tMetin">Sadece mesajı gönder</button>
     <button class="yazibtn" id="tKopya">Mesajı kopyala</button>
   </div>
 
@@ -1371,7 +1393,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 14;
+const UI_SURUM = 15;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -1566,8 +1588,45 @@ function fillForm() {
     $("fTsUcret").value = D.s.tasarimSaat ?? 250;
     $("fEmekDk").value = n(D.s.hazirlikDk); $("fSonDk").value = n(D.s.sonDk);
   }
-  setMode(D.s.mode); fireNot();
+  setMode(D.s.mode); fireNot(); renkCiz(); stokNotYaz();
 }
+let renkler = [];
+function renkCiz() {
+  $("renkListe").innerHTML = renkler.map((r, i) => `<div class="renk" data-ri="${i}">
+    <div><label>${i + 2}. renk</label><select data-rk="mat">${D.mats.map(F => `<option value="${esc(F.id)}"${F.id === r.mat ? " selected" : ""}>${esc(F.ad)}</option>`).join("")}</select></div>
+    <div><label>Gram</label><input data-rk="gram" type="number" inputmode="decimal" placeholder="0" value="${r.gram || ""}"></div>
+    <div><label>Renk</label><input data-rk="ad" maxlength="20" placeholder="örn. kırmızı" value="${esc(r.ad || "")}"></div>
+    <button class="ikonbtn" data-rsil="${i}" aria-label="Rengi kaldır"><svg class="ic k"><use href="#i-x"/></svg></button></div>`).join("");
+  $("renkSay").textContent = renkler.length ? `${renkler.length + 1} renk` : "";
+  hgOzetYaz();
+}
+$("renkEkle").onclick = () => { renkler.push({ mat: $("fMat").value, gram: 0, ad: "" }); renkCiz(); };
+$("renkListe").addEventListener("input", e => { const r = e.target.closest("[data-ri]"), k = e.target.dataset.rk; if (!r || !k) return; const o = renkler[+r.dataset.ri]; if (!o) return; o[k] = k === "gram" ? n(e.target.value) : e.target.value; stokNotYaz(); });
+$("renkListe").addEventListener("change", e => { const r = e.target.closest("[data-ri]"), k = e.target.dataset.rk; if (r && k === "mat" && renkler[+r.dataset.ri]) { renkler[+r.dataset.ri].mat = e.target.value; stokNotYaz(); } });
+$("renkListe").addEventListener("click", e => { const b = e.target.closest("[data-rsil]"); if (b) { renkler.splice(+b.dataset.rsil, 1); renkCiz(); stokNotYaz(); } });
+function hgOzetYaz() {
+  const M = find(D.machines, $("fMachine").value), Z = find(D.diffs, $("fDiff").value), adet = Math.max(1, Math.round(n($("fAdet").value)) || 1);
+  if (!$("hgOzet")) return;
+  $("hgOzet").textContent = [M ? M.ad : "", adet > 1 ? adet + " adet" : "", Z ? `fire %${num(hataYuzde(Z), 0)}` : "", `kâr %${num(n($("fKar").value), 0)}`, D.s.mode === "isci" ? "filament müşteriden" : "", renkler.length ? renkler.length + 1 + " renk" : ""].filter(Boolean).join(" · ");
+}
+/* Seçilen filamentten stokta ne kadar var; iş bitince Deftere kaydedince makaradan düşülür. */
+const turKalan = tur => D.stok.filter(s => s.tur === tur).reduce((a, s) => a + stokKalan(s), 0);
+function stokNotYaz() {
+  const el = $("stokNot"); if (!el) return;
+  if (D.s.mode !== "tam") { el.textContent = ""; return; }
+  const ist = {}; const ekle = (tur, g) => { if (tur) ist[tur] = (ist[tur] || 0) + n(g); };
+  ekle($("fMat").value, n($("fGram").value)); renkler.forEach(r => ekle(r.mat, r.gram));
+  const parca = Object.keys(ist).map(tur => {
+    const F = find(D.mats, tur), ad = F ? F.ad : "Filament", var_g = turKalan(tur), g = ist[tur];
+    if (!D.stok.some(s => s.tur === tur)) return `Stokta ${esc(ad)} makarası yok.`;
+    if (g > var_g) return `<span class="dikkat">Stokta ${num(var_g, 0)} g ${esc(ad)} var, bu iş ${num(g, 0)} g istiyor.</span>`;
+    return `Stokta ${num(var_g, 0)} g ${esc(ad)} var${g > 0 ? `; bu işten sonra ${num(var_g - g, 0)} g kalır` : ""}.`;
+  });
+  el.innerHTML = parca.join(" ") + (parca.length && D.stok.length ? " Deftere kaydedince makaradan düşülür." : "");
+}
+["fGram", "fMat"].forEach(id => $(id).addEventListener("input", stokNotYaz));
+$("fMat").addEventListener("change", stokNotYaz);
+["fMachine", "fDiff", "fAdet", "fKar"].forEach(id => { $(id).addEventListener("input", hgOzetYaz); $(id).addEventListener("change", hgOzetYaz); });
 function fireNot() {
   const M = find(D.machines, $("fMachine").value), F = find(D.mats, $("fMat").value), Z = find(D.diffs, $("fDiff").value);
   if (!M || !F || !Z) return;
@@ -1585,7 +1644,7 @@ function setMode(m) {
   $("modeNote").textContent = m === "tam"
     ? "Filamenti sen veriyorsun; filament parası maliyete eklenir."
     : "Müşteri kendi filamentini getiriyor; filament 0 TL sayılır, borç yazılmaz. Bozulan baskının filamenti müşterinin.";
-  fireNot();
+  fireNot(); hgOzetYaz(); stokNotYaz();
 }
 $("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { setMode(b.dataset.m); if (!$("resCard").classList.contains("hidden")) calc(); } };
 function makNot() {
@@ -1623,7 +1682,9 @@ function calc() {
   const birim = tarifPrice(T);
   const watt = n(M.guc) * n(F.guc) + MS.kabinW;
   const kwh = watt / 1000 * mSaat;
-  const filament = mode === "tam" ? gram / 1000 * kg : 0;
+  const ekRenk = renkler.filter(r => n(r.gram) > 0).map((r, i) => { const RF = find(D.mats, r.mat) || F, rkg = r.mat === F.id ? kg : n(RF.kg); return { ad: r.ad || `${i + 2}. renk`, F: RF, gram: n(r.gram), kg: rkg, tutar: n(r.gram) / 1000 * rkg }; });
+  const ekGram = ekRenk.reduce((a, r) => a + r.gram, 0);
+  const filament = mode === "tam" ? gram / 1000 * kg + ekRenk.reduce((a, r) => a + r.tutar, 0) : 0;
   const elektrik = kwh * birim;
   const amorSaat = n(M.omur) > 0 ? n(M.fiyat) / n(M.omur) : 0;
   const amortisman = amorSaat * mSaat;
@@ -1643,7 +1704,8 @@ function calc() {
   const sureYz = `${sureYazi(mSaat)} makine süresi`;
   const rows = [];
   if (mode !== "tam") rows.push(["Filament", 0, "Müşteri kendi filamentini getirdi; sana maliyeti yok, borç yazılmaz", "Baskıda harcanan malzeme"]);
-  if (mode === "tam") rows.push(["Filament", filament, `${num(gram)} g × ${num(kg)} TL/kg (${esc(F.ad)})`, "Baskıda harcanan malzeme"]);
+  if (mode === "tam" && !ekRenk.length) rows.push(["Filament", filament, `${num(gram)} g × ${num(kg)} TL/kg (${esc(F.ad)})`, "Baskıda harcanan malzeme"]);
+  if (mode === "tam" && ekRenk.length) { rows.push(["Filament, 1. renk", gram / 1000 * kg, `${num(gram)} g × ${num(kg)} TL/kg (${esc(F.ad)})`, "Ana renk"]); ekRenk.forEach(r => rows.push([`Filament, ${esc(r.ad)}`, r.tutar, `${num(r.gram)} g × ${num(r.kg)} TL/kg (${esc(r.F.ad)})`, "Çok renkli baskı"])); }
   rows.push(["Elektrik", elektrik, `${num(watt, 0)} W${MS.kabinW ? ` (kabin ısıtma ${num(MS.kabinW, 0)} W dahil)` : ""} × ${sureYz} = ${num(kwh, 3)} kWh × ${num(birim)} TL (${esc(T.ad)}${D.s.use2027 == 1 ? ", 2027 tahmini" : ""})`, "Yazıcının ısınma dahil çektiği elektrik"]);
   rows.push(["Makine payı (amortisman)", amortisman, `Yazıcı ${num(n(M.fiyat), 0)} TL ÷ ${num(n(M.omur), 0)} saat ömür = saatte ${num(amorSaat)} TL × ${sureYz}`, "Yazıcının kendini geri ödemesi için her saate düşen pay"]);
   rows.push(["Parça aşınması", yipranma, `Saatte ${num(parcaSaat)} TL × ${num(n(F.yip))} (${esc(F.ad)}) × ${sureYz}`, "Nozul, tabla, kayış, fan gibi parçaların yıpranma payı"]);
@@ -1658,7 +1720,7 @@ function calc() {
   $("resTotal").textContent = tl2(toplam);
   $("resPer").textContent = (saat > 0 ? `Dilimleme ${sureYazi(saat)} → gerçek makine süresi ${sureYazi(mSaat)}` : "Baskı süresi yazılmadı") + (adet > 1 ? ` · adet başı ${tl(toplam / adet)}` : "") + (tasarim > 0 ? ` · tasarım ${tl(tasarim)} dahil` : "");
   const ozet = [
-    ["Filament", filament, mode === "tam" ? `${num(gram)} g` : "müşteriden"],
+    ["Filament", filament, mode === "tam" ? `${num(gram + ekGram)} g${ekRenk.length ? `, ${ekRenk.length + 1} renk` : ""}` : "müşteriden"],
     ["Elektrik", elektrik, `${sureYazi(mSaat)}, ısınma dahil`],
     ["Makine payı", amortisman + yipranma, "amortisman ve parçalar"],
     ["Hatalı baskı payı", hata, `%${num(hataYz, 0)}`],
@@ -1682,7 +1744,7 @@ function calc() {
   if (D.s.tarif.startsWith("ev") && n(M.guc) >= 250) extra += `<p class="not dikkat">Evde yılda 3.000 kWh'i geçersen 2027'de son kaynak tarifesine geçersin; o zaman tarifeyi "Ev, son kaynak" yap.</p>`;
   $("resExtra").innerHTML = extra;
   D.s.tasarimSaat = tsUcret; save();
-  last = { tarih: bugun(), mode, makine: M.ad, makineId: M.id, mat: F.ad, matId: F.id, gram, gramPayli, pay, saat, makineSaat: mSaat, isinma: MS.isin, uzama: MS.uz, hataYuzde: hataYz,
+  last = { tarih: bugun(), mode, makine: M.ad, makineId: M.id, mat: F.ad, matId: F.id, gram: gram + ekGram, gramAna: gram, renkler: ekRenk.map(r => ({ mat: r.F.id, gram: r.gram, ad: r.ad })), gramPayli, pay, saat, makineSaat: mSaat, isinma: MS.isin, uzama: MS.uz, hataYuzde: hataYz,
     emekDk, sonDk, zorlukId: Z.id, zorlukAd: Z.ad.split(" (")[0], tsSaat, paket, toplam, baski, adet, tasarim, kar, filament,
     kalemler: rows.map(r => `${r[0]} ${num(r[1])} TL`).join(", ") };
   secilenFiyat = 2;
@@ -1695,7 +1757,7 @@ $("saveBtn").onclick = () => {
   if (!last) return;
   const fiyat = n($("fSatis").value) || (last.oneri ? last.oneri.liste[secilenFiyat].fiyat : Math.ceil(last.toplam / 5) * 5);
   const h = Math.floor(last.saat), m = Math.round((last.saat - h) * 60);
-  dFormAc({ tarih: bugun(), mat: last.matId, makine: last.makineId, gram: last.gram || "", saat: h || "", dk: m || "", fire: last.mode === "tam" ? last.hataYuzde : firePay(),
+  dFormAc({ tarih: bugun(), durum: "bekliyor", renkler: last.renkler, gramAna: last.gramAna, mat: last.matId, makine: last.makineId, gram: last.gram || "", saat: h || "", dk: m || "", fire: last.mode === "tam" ? last.hataYuzde : firePay(),
     ucret: n(D.s.saatlik), kimin: last.mode === "tam" ? "ben" : "musteri", tutar: fiyat, tutarElle: true, odendi: false, ad: last.adet > 1 ? `${last.adet} adet` : "" });
 };
 $("teklifBtn").onclick = () => { if (last) teklifAc(last); };
@@ -1712,6 +1774,12 @@ const sirala = a => a.slice().sort((p, q) => (q.tarih || "").localeCompare(p.tar
 let dDuzen = null, dTutarElle = false, dAlimElle = false, dKimin = "ben", dOdendi = false, dFilOdendi = false, dFiltre = "hepsi", dFire = 10, dFoto = "", dFotoEski = "";
 
 function dKgFiyat() { const mk = makaraKg($("dMakara").value); if (mk) return mk; const F = find(D.mats, $("dMat").value); return n(F && F.kg); }
+/* Yeni işte aynı filamentten, işe yetecek kadar dolu (yoksa en dolu) makara. */
+function otoMakara(tur, gram) {
+  const L = D.stok.filter(s => s.tur === tur && stokKalan(s) > 0).sort((a, b) => stokKalan(a) - stokKalan(b));
+  const yeter = L.find(s => stokKalan(s) >= gram);
+  return (yeter || L[L.length - 1] || {}).id || "";
+}
 function dMakaraDoldur(sec) {
   const tur = $("dMat").value;
   const sp = D.stok.slice().sort((a, b) => (b.tur === tur) - (a.tur === tur));
@@ -1746,6 +1814,21 @@ function fotoGoster() {
   $("dFoto").classList.toggle("hidden", !dFoto); $("dFotoSil").classList.toggle("hidden", !dFoto);
   if (dFoto) $("dFoto").src = fotoUrl(dFoto);
 }
+/* Defterdeki bir işi bugünkü fiyatlarla yeniden hesaplar: aynı yazıcı, filament, gram ve süre. */
+function yenidenFiyatla(e) {
+  if (!e) return;
+  if (find(D.machines, e.makine)) D.s.machine = e.makine;
+  if (find(D.mats, e.mat)) D.s.mat = e.mat;
+  setMode(e.kimin === "musteri" ? "isci" : "tam");
+  opts($("fMachine"), D.machines, D.s.machine); opts($("fMat"), D.mats, D.s.mat); makNot();
+  $("fKg").value = find(D.mats, $("fMat").value).kg;
+  renkler = (e.renkler || []).map(r => ({ mat: r.mat, gram: n(r.gram), ad: r.ad || "" }));
+  $("fGram").value = n(e.gramAna != null ? e.gramAna : e.gram) || ""; $("fH").value = n(e.saat) || ""; $("fM").value = n(e.dk) || "";
+  const ad = /^(\d+) adet$/.exec(String(e.ad || "").trim()); $("fAdet").value = ad ? ad[1] : 1;
+  if (acikSayfa) sayfaKapat();
+  git("hesap"); renkCiz(); stokNotYaz(); fireNot(); hgOzetYaz(); calc();
+  tost("Bugünkü fiyatlarla yeniden hesaplandı.");
+}
 function dFormAc(e = {}, duzen = null) {
   dDuzen = duzen;
   opts($("dMat"), D.mats, e.mat || D.s.mat);
@@ -1761,7 +1844,9 @@ function dFormAc(e = {}, duzen = null) {
   dTutarElle = !!e.tutarElle; $("dTutar").value = e.tutar || "";
   dAlimElle = !!e.alimElle; $("dAlim").value = e.filAlim || "";
   dFoto = e.foto || ""; dFotoEski = dFoto;
-  dMakaraDoldur(e.makara || "");
+  dDurum = DURUM[e.durum] ? e.durum : (duzen ? "teslim" : "bekliyor"); segSec("dDurum", "du", dDurum);
+  dRenkler = Array.isArray(e.renkler) ? e.renkler : []; dGramAna = n(e.gramAna);
+  dMakaraDoldur(e.makara || (duzen || dKimin === "musteri" ? "" : otoMakara(e.mat || D.s.mat, n(e.gram))));
   $("dBaslik").textContent = duzen ? "İşi düzenle" : "Yeni iş";
   $("dKaydet").textContent = duzen ? "Değişikliği kaydet" : "Deftere kaydet";
   $("dDuzenBtn").classList.toggle("hidden", !duzen);
@@ -1780,6 +1865,11 @@ $("dFilOdeme").onclick = e => { const b = e.target.closest("button"); if (!b) re
 $("dFiltre").onclick = e => { const b = e.target.closest("button"); if (!b) return; dFiltre = b.dataset.f; segSec("dFiltre", "f", dFiltre); renderDefterListe(); };
 $("dAra").addEventListener("input", () => renderDefterListe());
 $("dYeni").onclick = () => dFormAc({});
+/* İş durumu: eski kayıtlar teslim edilmiş sayılır, yeni işler "Bekliyor" başlar. */
+let dDurum = "bekliyor", dRenkler = [], dGramAna = 0;
+const DURUM = { bekliyor: "Bekliyor", baskida: "Baskıda", teslim: "Teslim edildi" }, DURUM_SIRA = ["bekliyor", "baskida", "teslim"];
+const isDurum = x => DURUM[x.durum] ? x.durum : "teslim";
+$("dDurum").onclick = e => { const b = e.target.closest("button"); if (!b) return; dDurum = b.dataset.du; segSec("dDurum", "du", dDurum); };
 function dFormOku() {
   const F = find(D.mats, $("dMat").value);
   return {
@@ -1787,7 +1877,8 @@ function dFormOku() {
     makine: $("dMak").value, mat: F ? F.id : "", matAd: F ? F.ad : "", gram: n($("dGram").value), fire: dFire, saat: n($("dH").value), dk: n($("dM").value),
     ucret: n($("dUcret").value), kimin: dKimin, tutar: n($("dTutar").value), tutarElle: dTutarElle, odendi: dOdendi,
     makara: dKimin === "musteri" ? "" : $("dMakara").value,
-    filAlim: dKimin === "aldim" ? n($("dAlim").value) : 0, alimElle: dAlimElle, filOdendi: dKimin === "aldim" ? dFilOdendi : false, foto: dFoto
+    filAlim: dKimin === "aldim" ? n($("dAlim").value) : 0, alimElle: dAlimElle, filOdendi: dKimin === "aldim" ? dFilOdendi : false, foto: dFoto,
+    durum: dDurum, renkler: dRenkler, gramAna: dRenkler.length ? dGramAna : undefined
   };
 }
 $("dKaydet").onclick = () => {
@@ -1799,6 +1890,7 @@ $("dKaydet").onclick = () => {
   if (ekran !== "defter" && ekran !== "musteri") git("defter"); else yenile();
   tost("Deftere kaydedildi.");
 };
+$("dTekrar").onclick = () => { const e = D.defter.find(x => x.id === dDuzen); if (e) yenidenFiyatla(e); };
 $("dSil").onclick = async () => {
   const x = D.defter.find(y => y.id === dDuzen); if (!x) return;
   if (!await soru(`"${isAd(x)}" defterden silinsin mi?`, { evet: "Sil", tehlike: true })) return;
@@ -1818,6 +1910,7 @@ function isSatir(x, musteriGoster = true) {
     ${x.foto ? `<img class="kucukfoto" src="${esc(fotoUrl(x.foto))}" alt="">` : ""}
     <div class="gov"><div class="ad">${esc(isAd(x))}</div><div class="alt">${alt}</div>
       <div class="etiketler">
+        <button class="ode durum ${isDurum(x)}" data-durum="${esc(x.id)}">${DURUM[isDurum(x)]}</button>
         <button class="ode ${x.odendi ? "on" : ""}" data-ode="${esc(x.id)}" data-alan="odendi">${x.odendi ? ic("tik", 1) + (aldim ? "İşçilik alındı" : "Alındı") : (aldim ? "İşçilik bekliyor" : "Para bekliyor")}</button>
         ${aldim ? `<button class="ode ${x.filOdendi ? "on" : ""}" data-ode="${esc(x.id)}" data-alan="filOdendi">${x.filOdendi ? ic("tik", 1) + "Filament alındı" : "Filament " + tl(n(x.filAlim))}</button>` : ""}
       </div></div>
@@ -1825,6 +1918,8 @@ function isSatir(x, musteriGoster = true) {
   </div>`;
 }
 function listeTik(e) {
+  const du = e.target.closest("[data-durum]");
+  if (du) { e.stopPropagation(); const x = D.defter.find(y => y.id === du.dataset.durum); if (x) { x.durum = DURUM_SIRA[(DURUM_SIRA.indexOf(isDurum(x)) + 1) % 3]; save(); yenile(); tost("Durum: " + DURUM[x.durum]); } return; }
   const o = e.target.closest("[data-ode]");
   if (o) { e.stopPropagation(); const x = D.defter.find(y => y.id === o.dataset.ode); if (x) { x[o.dataset.alan] = !x[o.dataset.alan]; save(); yenile(); if (ekran === "defter") renderDefterOzet(); tost(x[o.dataset.alan] ? "Para alındı olarak işaretlendi." : "Para bekliyor olarak işaretlendi."); } return; }
   const r = e.target.closest("[data-is]");
@@ -2137,7 +2232,13 @@ function aylikRapor(ay) {
   isler.forEach(x => { const g = isGram(x); if (g > 0) { const a = x.matAd || "Filament"; fil[a] = (fil[a] || 0) + g; } });
   return { hs, gelir, gider, net: gelir - gider, isler, isTutar: isler.reduce((a, x) => a + isToplam(x), 0), saat: isler.reduce((a, x) => a + isSaat(x), 0),
     gram: Object.values(fil).reduce((a, b) => a + b, 0), fil, kat: KATLAR.map(k => [k[1], hs.filter(x => x.tur === "gider" && x.kat === k[0]).reduce((a, x) => a + x.tutar, 0)]).filter(k => k[1] > 0),
-    enIyi: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 3), alacak: isler.reduce((a, x) => a + isBorc(x), 0) };
+    enIyi: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 3), alacak: isler.reduce((a, x) => a + isBorc(x), 0), urunler: enCokSatan(isler) };
+}
+/* İş adına göre gruplar ("2 adet" gibi sadece adet yazanlar sayılmaz); en çok satılan 5 ürün. */
+function enCokSatan(isler) {
+  const u = {};
+  isler.forEach(x => { const ad = String(x.ad || "").replace(/^\d+\s*adet\s*/i, "").trim(); if (!ad) return; const k = ad.toLocaleLowerCase("tr"); if (!u[k]) u[k] = { ad, adet: 0, tutar: 0 }; u[k].adet++; u[k].tutar += isToplam(x); });
+  return Object.values(u).sort((a, b) => b.adet - a.adet || b.tutar - a.tutar).slice(0, 5);
 }
 function renderKasaListe() {
   const ay = kAySecili || bugun().slice(0, 7), r = aylikRapor(ay);
@@ -2153,6 +2254,7 @@ function renderKasaListe() {
       ${r.alacak > 0 ? `<div class="s"><span>Bu dönemin alınmayan parası</span><b class="dikkat">${tl(r.alacak)}</b></div>` : ""}
       ${r.kat.map(k => `<div class="s"><span class="soluk">Gider: ${k[0]}</span><b>${tl(k[1])}</b></div>`).join("")}
     </div>
+    ${r.urunler.length ? `<p class="lbl">En çok satan ürünler</p><div class="satirlar">${r.urunler.map((u, i) => `<div class="s"><span>${i + 1}. ${esc(u.ad)} <span class="soluk" style="font-size:12.5px">· ${u.adet} iş</span></span><b>${tl(u.tutar)}</b></div>`).join("")}</div>` : ""}
     ${r.enIyi.length ? `<p class="lbl">En çok iş verenler</p><div class="satirlar">${r.enIyi.map((m, i) => `<div class="s"><span>${i + 1}. ${esc(m[0])}</span><b>${tl(m[1])}</b></div>`).join("")}</div>` : ""}
     <p class="not">Gelir, parasını aldığın işlerdir. Alınmayan paralar Defter'de "Alacağın" olarak durur.</p>`;
   $("raporPaylas").onclick = () => raporPaylas(ay, r);
@@ -2268,11 +2370,31 @@ $("mEdit").addEventListener("click", async e => {
     M.parcalar.splice(+b.dataset.pdel, 1); save(); renderMachines();
   }
 });
-$("mAdd").onclick = () => {
-  const m = { id: uid(), ad: "Yeni yazıcı", fiyat: 0, odeme: "", omur: 5000, guc: 150, oncekiSaat: 0, parcalar: [
+/* Yaygın yazıcılar: ortalama güç (PLA baskı, W), ömür (saat), saatte basılan gram ve yaklaşık alış fiyatı.
+   Fiyatlar tahminidir; eklenince kendi ödediğin fiyatı yazman istenir. */
+const HAZIR_YAZICI = [
+  { ad: "Creality Ender-3 V3 (CoreXZ)", fiyat: 22000, guc: 120, omur: 5000, akis: 30, isin: "ender3v3" },
+  { ad: "Creality Ender-3 V3 SE", fiyat: 12000, guc: 110, omur: 4000, akis: 22, isin: "ender3v3" },
+  { ad: "Creality Ender-3 V3 KE", fiyat: 16000, guc: 120, omur: 4500, akis: 28, isin: "ender3v3" },
+  { ad: "Creality K1C", fiyat: 28000, guc: 150, omur: 5000, akis: 36, isin: "ender3v3" },
+  { ad: "Creality K1 Max", fiyat: 38000, guc: 200, omur: 5500, akis: 38, isin: "creator5pro" },
+  { ad: "Bambu Lab A1 mini", fiyat: 14000, guc: 80, omur: 4500, akis: 28, isin: "ender3v3" },
+  { ad: "Bambu Lab A1", fiyat: 20000, guc: 95, omur: 5000, akis: 32, isin: "ender3v3" },
+  { ad: "Bambu Lab P1S", fiyat: 32000, guc: 130, omur: 6000, akis: 38, isin: "creator5pro" },
+  { ad: "Bambu Lab X1 Carbon", fiyat: 55000, guc: 150, omur: 6000, akis: 40, isin: "creator5pro" },
+  { ad: "Prusa MK4S", fiyat: 45000, guc: 90, omur: 8000, akis: 30, isin: "ender3v3" },
+  { ad: "Elegoo Neptune 4 Pro", fiyat: 13000, guc: 120, omur: 4000, akis: 30, isin: "ender3v3" },
+  { ad: "Anycubic Kobra 3", fiyat: 15000, guc: 120, omur: 4000, akis: 30, isin: "ender3v3" }
+];
+$("mAdd").onclick = async () => {
+  const i = await secim("Hangi yazıcıyı ekleyelim?", HAZIR_YAZICI.map(y => y.ad).concat(["Listede yok, kendim dolduracağım"]));
+  if (i < 0) return;
+  const H = HAZIR_YAZICI[i];
+  const m = { id: uid(), ad: H ? H.ad : "Yeni yazıcı", fiyat: H ? H.fiyat : 0, odeme: H ? "Fiyat tahmini; kendi alış fiyatını yaz." : "", omur: H ? H.omur : 5000, guc: H ? H.guc : 150, oncekiSaat: 0, uzama: 5, kabinW: 0, akis: H ? H.akis : 30, isinma: isinmaTablosu(H ? H.isin : "ender3v3"), parcalar: [
     { ad: "Nozul", fiyat: 200, omur: 500 }, { ad: "Hotend / ısıtıcı", fiyat: 1000, omur: 2500 },
     { ad: "Baskı plakası", fiyat: 900, omur: 1500 }, { ad: "Kayışlar", fiyat: 400, omur: 3000 }, { ad: "Fanlar", fiyat: 500, omur: 3000 }].map(p => ({ id: uid(), basSaat: 0, ...p })) };
   D.machines.push(m); D.s.editM = m.id; save(); renderMachines();
+  tost(H ? "Eklendi. Elektrik ve yıpranma kendiliğinden hesaplanır; alış fiyatını kendi ödediğinle değiştir." : "Yeni yazıcı eklendi.");
 };
 $("mDel").onclick = async () => {
   if (D.machines.length <= 1) { tost("En az bir yazıcı kalmalı."); return; }
@@ -2339,7 +2461,7 @@ function renderSettings() {
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.7.5 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm 1.7.6 · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -2567,13 +2689,74 @@ const fotoKullaniliyor = ad => D.defter.concat(D.gecmis || [], vitrin()).some(x 
 function fotoSilDosya(ad) { if (ad && var_("fotoSil") && !fotoKullaniliyor(ad)) { try { AND.fotoSil(ad); } catch (e) {} } }
 $("dFotoBtn").onclick = e => { const b = e.target.closest("[data-foto]"); if (b && var_("fotoSec")) AND.fotoSec(b.dataset.foto, "is-" + uid() + ".jpg"); };
 $("dFotoSil").onclick = () => { dFoto = ""; fotoGoster(); };
+let logoBekliyor = false;
+function logoGoster() {
+  const v = D.s.logo && var_("fotoKlasor") ? (() => { try { return AND.fotoKlasor() + D.s.logo; } catch (e) { return ""; } })() : "";
+  $("sLogoRes").classList.toggle("hidden", !v); if (v) $("sLogoRes").src = v; $("sLogoSil").classList.toggle("hidden", !D.s.logo);
+  $("sLogoSec").innerHTML = ic("galeri", 1) + (D.s.logo ? "Logoyu değiştir" : "Logo seç");
+}
+$("sLogoSec").onclick = () => { if (!var_("fotoSec")) { tost("Logo için uygulamayı telefonda aç."); return; } logoBekliyor = true; AND.fotoSec("galeri", "logo-" + uid().replace(/[^A-Za-z0-9]/g, "") + ".jpg"); };
+$("sLogoSil").onclick = () => { if (D.s.logo && var_("fotoSil")) { try { AND.fotoSil(D.s.logo); } catch (e) {} } D.s.logo = ""; save(); logoGoster(); };
 window.fotoGeldi = (ad, durum) => {
+  if (logoBekliyor) { logoBekliyor = false; if (durum === "tamam") { if (D.s.logo && D.s.logo !== ad && var_("fotoSil")) { try { AND.fotoSil(D.s.logo); } catch (e) {} } D.s.logo = ad; save(); logoGoster(); tost("Logo kaydedildi; tekliflerde görünecek."); } else if (durum && durum !== "iptal") tost("Logo alınamadı."); return; }
   if (durum !== "tamam") { if (durum && durum !== "iptal") tost(durum === "kamera" ? "Kamera açılamadı." : "Fotoğraf alınamadı."); return; }
   if (acikSayfa === "sh-is") { dFoto = ad; fotoGoster(); }
   if (acikSayfa === "sh-tahmin") { hzFoto = ad; hzFotoGoster(); }
   if (acikSayfa === "sh-vitrin") { vtFotoAd = ad; vtFotoGoster(); }
   if (acikSayfa === "sh-pztalep") { ptFotoAd = ad; ptFotoGoster(); }
 };
+
+/* ---------- EXCEL (CSV) ---------- */
+/* Türkçe Excel noktalı virgülle ayrılmış, UTF-8 (BOM'lu) dosyayı doğrudan açar. */
+function csvYap(satirlar) {
+  const h = v => { if (typeof v === "number") return String(Math.round(v * 100) / 100).replace(".", ","); const t = String(v == null ? "" : v); return /[;"\n\r]/.test(t) || /^[=+\-@]/.test(t) ? '"' + (/^[=+\-@]/.test(t) ? "'" : "") + t.replace(/"/g, '""') + '"' : t; };
+  return "\uFEFF" + satirlar.map(r => r.map(h).join(";")).join("\r\n") + "\r\n";
+}
+function b64Utf8(t) { const b = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }
+function yeniApk(kod) { const s = surumBilgi(); return !window.Android || (s && n(s.kod) >= kod); }
+const CSV_TUR = ["Defter: tüm işler", "Para hareketleri (gelir, gider)", "Müşteriler", "Filament stoğu", "Fiyat listesi: filament ve yazıcılar"];
+function csvVeri(i) {
+  const evet = b => b ? "Evet" : "Hayır";
+  if (i === 0) return ["defter", [["Tarih", "Müşteri", "İş", "Yazıcı", "Filament", "Gram", "Baskı süresi (saat)", "Tutar (TL)", "Ödendi", "Alınmayan (TL)"]].concat(
+    D.defter.slice().sort((a, b) => (a.tarih || "").localeCompare(b.tarih || "")).map(x => [x.tarih || "", musteriAd(x), x.ad || "", (find(D.machines, x.makine) || {}).ad || "", (find(D.mats, x.mat) || {}).ad || x.matAd || "", n(x.gram), isSaat(x), isToplam(x), evet(x.odendi), isBorc(x)]))];
+  if (i === 1) return ["para-hareketleri", [["Tarih", "Tür", "Açıklama", "Kategori", "Tutar (TL)"]].concat(
+    kHareketler().slice().sort((a, b) => (a.tarih || "").localeCompare(b.tarih || "")).map(x => [x.tarih || "", x.tur === "gelir" ? "Gelir" : "Gider", x.ad || "", x.tur === "gelir" ? "" : katAd(x.kat), x.tutar]))];
+  if (i === 2) return ["musteriler", [["Müşteri", "İş sayısı", "Toplam (TL)", "Alınmayan (TL)", "Son iş"]].concat(musteriListesi().map(m => [m.ad, m.isler.length, m.toplam, m.borc, m.son || ""]))];
+  if (i === 3) return ["filament-stogu", [["Makara", "Alınan (g)", "Kalan (g)", "Fiyat (TL)", "Tarih"]].concat(D.stok.map(st => [makaraAd(st), n(st.gram), stokKalan(st), n(st.fiyat), st.tarih || ""]))];
+  return ["fiyat-listesi", [["Tür", "Ad", "Fiyat (TL)", "Bilgi"]].concat(
+    D.mats.map(F => ["Filament", F.ad, n(F.kg), "1 kg fiyatı, fire %" + num(n(F.hata), 0)]),
+    D.machines.map(M => { const sa = (n(M.omur) > 0 ? n(M.fiyat) / n(M.omur) : 0) + M.parcalar.reduce((a, q) => a + (n(q.omur) > 0 ? n(q.fiyat) / n(q.omur) : 0), 0); return ["Yazıcı", M.ad, n(M.fiyat), `${num(n(M.guc), 0)} W, saatte ${num(sa)} TL makine payı`]; }))];
+}
+async function csvAktar() {
+  if (!yeniApk(15)) { tost("Excel'e aktarmak için Layerly'nin yeni sürümünü kur (Ayarlar > Güncelleme)."); return; }
+  const i = await secim("Hangi kayıtlar Excel'e aktarılsın?", CSV_TUR); if (i < 0) return;
+  const [ad, satir] = csvVeri(i);
+  if (satir.length < 2) { tost("Aktarılacak kayıt yok."); return; }
+  dosyaPaylas(b64Utf8(csvYap(satir)), "text/csv", `layerly-${ad}-${bugun()}.csv`, "Layerly: " + CSV_TUR[i]);
+}
+$("csvBtn").onclick = csvAktar; $("csvBtn2").onclick = csvAktar;
+
+/* ---------- PDF (teklif) ---------- */
+/* Tek sayfalık PDF: JPEG teklif görseli A4 genişliğinde bir sayfaya yerleştirilir. */
+function pdfYap(jpegB64, w, h) {
+  const img = atob(jpegB64), PW = 595.28, PH = Math.round(PW * h / w * 100) / 100, enc = new TextEncoder();
+  const parca = [], ofs = []; let boy = 0;
+  const yaz = x => { const b = typeof x === "string" ? Uint8Array.from(x, c => c.charCodeAt(0) & 255) : x; parca.push(b); boy += b.length; };
+  const nesne = (no, govde) => { ofs[no] = boy; yaz(no + " 0 obj\n"); govde(); yaz("\nendobj\n"); };
+  yaz("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  nesne(1, () => yaz("<< /Type /Catalog /Pages 2 0 R >>"));
+  nesne(2, () => yaz("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+  nesne(3, () => yaz(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  nesne(4, () => { yaz(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`); yaz(img); yaz("\nendstream"); });
+  const icerik = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+  nesne(5, () => { yaz(`<< /Length ${icerik.length} >>\nstream\n${icerik}\nendstream`); });
+  const xref = boy;
+  yaz("xref\n0 6\n0000000000 65535 f \n" + [1, 2, 3, 4, 5].map(k => String(ofs[k]).padStart(10, "0") + " 00000 n \n").join(""));
+  yaz(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  const tum = new Uint8Array(boy); let o = 0; parca.forEach(b => { tum.set(b, o); o += b.length; });
+  let s = ""; for (let i = 0; i < tum.length; i += 8192) s += String.fromCharCode.apply(null, tum.subarray(i, i + 8192));
+  void enc; return btoa(s);
+}
 
 /* ---------- PAYLAŞILAN GÖRSELLER ---------- */
 function dosyaPaylas(b64, mime, ad, metin) {
@@ -2732,12 +2915,22 @@ function fotoYukle(ad) {
     const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "data:image/jpeg;base64," + b;
   });
 }
-async function teklifGorsel(t) {
+$("tPdf").onclick = async () => {
+  const t = tkVeri(); if (!t.fiyat) { tost("Fiyat yaz."); return; }
+  if (!yeniApk(15)) { tost("PDF için Layerly'nin yeni sürümünü kur (Ayarlar > Güncelleme)."); return; }
+  $("tPdf").disabled = true;
+  try {
+    const g = await teklifGorsel(t, true);
+    if (g && g.b64) { gecmiseYaz(); tkSay(); save(); dosyaPaylas(pdfYap(g.b64, g.w, g.h), "application/pdf", "fiyat-teklifi-" + bugun() + ".pdf", $("tMesaj").value); }
+    else tost("PDF hazırlanamadı.");
+  } finally { $("tPdf").disabled = false; }
+};
+async function teklifGorsel(t, jpeg) {
   await fontHazir();
   const W = 1080, P = 64, c = document.createElement("canvas"), x = c.getContext("2d");
   if (!x) return "";
   const YESIL = "#17181B", KOYU = "#0E0F10", ALTIN = "#E8601F", YAZI = "#16171A", SOLUK = "#5E6066", ZEMIN = "#F4F4F2";
-  const foto = await fotoYukle(TK.foto);
+  const foto = await fotoYukle(TK.foto), logo = D.s.logo ? await fotoYukle(D.s.logo) : null;
   const sat = (m, font, en) => { x.font = font; const k = String(m).split(" "), r = []; let s = ""; k.forEach(w => { const d = s ? s + " " + w : w; if (x.measureText(d).width > en && s) { r.push(s); s = w; } else s = d; }); if (s) r.push(s); return r; };
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const tik = (X, Y) => { x.fillStyle = YESIL; x.beginPath(); x.arc(X, Y, 17, 0, 7); x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 4; x.lineCap = "round"; x.beginPath(); x.moveTo(X - 7, Y + 1); x.lineTo(X - 2, Y + 7); x.lineTo(X + 8, Y - 6); x.stroke(); };
@@ -2750,6 +2943,7 @@ async function teklifGorsel(t) {
       x.fillStyle = "#FFFFFF"; x.font = "800 30px  Inter"; x.fillText((isletme() || "3D baskı atölyesi").toLocaleUpperCase("tr"), P, 120);
       x.font = "800 76px  Inter"; x.fillText(t.tahmini ? "Tahmini teklif" : "Fiyat teklifi", P, 212);
       x.fillStyle = "#B9BBC0"; x.font = "600 28px  Inter"; x.fillText([`No. ${no}`, trTarih(bugun()), t.kim].filter(Boolean).join("   ·   "), P, 266);
+      if (logo) { const L = 150, LX = W - P - L, LY = 64; x.save(); rr(LX, LY, L, L, 28); x.fillStyle = "#FFFFFF"; x.fill(); x.clip(); const k = Math.min((L - 24) / logo.width, (L - 24) / logo.height), lw = logo.width * k, lh = logo.height * k; x.drawImage(logo, LX + (L - lw) / 2, LY + (L - lh) / 2, lw, lh); x.restore(); }
     }
     let y = 316;
     // ana kart
@@ -2810,7 +3004,7 @@ async function teklifGorsel(t) {
     return y + bh + 40;
   };
   c.width = W; c.height = 600; const h = ciz(false); c.height = Math.ceil(h); ciz(true);
-  try { return c.toDataURL("image/png").split(",")[1]; } catch (e) { return ""; }
+  try { if (jpeg) return { b64: c.toDataURL("image/jpeg", 0.92).split(",")[1], w: c.width, h: c.height }; return c.toDataURL("image/png").split(",")[1]; } catch (e) { return jpeg ? null : ""; }
 }
 
 /* ---------- HIZLI TAHMİN ve STL ---------- */
@@ -4233,6 +4427,7 @@ async function raporPaylas(ay, r) {
   const bl = [{ tur: "baslik", metin: "Para" }, { tur: "satir", sol: "Gelir", sag: tl(r.gelir), renk: "#1F7A4A" }, { tur: "satir", sol: "Gider", sag: tl(r.gider), renk: "#B42318" },
     { tur: "baslik", metin: "İşler" }, { tur: "satir", sol: "Yapılan iş", sag: r.isler.length + " iş" }, { tur: "satir", sol: "Baskı süresi", sag: num(r.saat, 1) + " saat" },
     { tur: "satir", sol: "Kullanılan filament", sag: num(r.gram / 1000, 2) + " kg" }];
+  if (r.urunler && r.urunler.length) { bl.push({ tur: "baslik", metin: "En çok satan ürünler" }); r.urunler.forEach((u, i) => bl.push({ tur: "satir", sol: (i + 1) + ". " + u.ad + " (" + u.adet + " iş)", sag: tl(u.tutar) })); }
   if (r.enIyi.length) { bl.push({ tur: "baslik", metin: "En çok iş verenler" }); r.enIyi.forEach((m, i) => bl.push({ tur: "satir", sol: (i + 1) + ". " + m[0], sag: tl(m[1]) })); }
   bl.push({ tur: "toplam", sol: r.net >= 0 ? "Kâr" : "Zarar", sag: (r.net < 0 ? "−" : "") + tl(Math.abs(r.net)), renk: r.net >= 0 ? "#1F7A4A" : "#B42318" });
   const b64 = await gorselCiz(ay === "hepsi" ? "Genel rapor" : "Ay raporu", ayAd(ay), bl, "Gelir, parası alınan işlerdir. Kendi kaydın içindir.");
@@ -4359,7 +4554,7 @@ window.addEventListener("online", () => guncelle(false));
 /* ---------- AÇILIŞ ---------- */
 if (n((D.fiyat || {}).surum) < FIYATLAR.surum) fiyatUygula(FIYATLAR);
 if (D.s.isletme === undefined) D.s.isletme = "Art'st Studio";
-$("sIsletme").value = D.s.isletme;
+$("sIsletme").value = D.s.isletme; logoGoster();
 save(); git("hesap"); rozetler(); hatirlatmaKur(false);
 try { if (var_("fotoTemizle")) AND.fotoTemizle(JSON.stringify(D.defter.concat(D.gecmis || [], Array.isArray(D.vitrin) ? D.vitrin : []).map(x => x.foto).filter(Boolean))); } catch (e) {}
 try { if (var_("uiTamam")) AND.uiTamam(UI_SURUM); } catch (e) {}
