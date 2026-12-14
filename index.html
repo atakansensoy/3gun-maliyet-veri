@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<!--3DMALIYET-UI-->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Baskı Maliyet</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#20242d;--line:#2c313c;--txt:#eef0f4;--mut:#9aa3b2;--acc:#ff7a1a;--ok:#3ecf8e;--warn:#ffb020}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:76px}
+header{padding:14px 16px 6px}
+header h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+main{padding:8px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px 6px;border-radius:9px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--acc);color:#111}
+.btn{border:0;background:var(--acc);color:#111;font-weight:700;padding:12px 14px;border-radius:12px;font-size:15px;width:100%;margin-top:12px}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;margin-top:8px}
+.btn.del{background:#3a1d22;color:#ff8a8a;border:1px solid #5a2a31}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#12141a;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:11.5px;padding:6px 2px;border-radius:10px}
+nav button b{display:block;font-size:19px;line-height:1.2}
+nav button.on{color:var(--acc)}
+.res-total{font-size:30px;font-weight:800;margin:4px 0}
+.res-sub{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 2px;border-bottom:1px solid var(--line);vertical-align:top}
+td.v{text-align:right;white-space:nowrap;font-weight:600}
+td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.pill{display:inline-block;font-size:11.5px;padding:3px 8px;border-radius:20px;background:var(--card2);color:var(--mut);margin:2px 4px 2px 0}
+.price{background:#22190f;border:1px solid #5b3a14;border-radius:12px;padding:12px;margin-top:12px}
+.price .big{font-size:24px;font-weight:800;color:var(--acc)}
+.note{font-size:12.5px;color:var(--mut);margin-top:8px}
+.warn{color:var(--warn)}
+.okc{color:var(--ok)}
+.part{display:grid;grid-template-columns:1.6fr 1fr 1fr 34px;gap:6px;align-items:center;margin-top:6px}
+.part input{padding:9px 7px;font-size:14px}
+.x{background:#3a1d22;color:#ff8a8a;border:0;border-radius:8px;height:38px;font-size:16px}
+.hd{display:grid;grid-template-columns:1.6fr 1fr 1fr 34px;gap:6px;font-size:11.5px;color:var(--mut);margin-top:8px}
+.mat{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr .9fr 34px;gap:5px;align-items:center;margin-top:6px}
+.mat input{padding:9px 5px;font-size:13.5px}
+.mhd{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr .9fr 34px;gap:5px;font-size:11px;color:var(--mut);margin-top:8px}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.hist{padding:10px 0;border-bottom:1px solid var(--line)}
+.hist b{display:block}
+.hidden{display:none}
+.src a{color:var(--acc)}
+.gdurum{margin:6px 0 0;font-size:12px;color:var(--mut)}
+.gdurum.ok::before{content:"● ";color:var(--ok)}
+.gdurum.eski::before{content:"● ";color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <h1>3D Baskı Maliyet</h1>
+  <p id="hdrsub">Art'st Studio · makine, elektrik, yıpranma ve hata payı dahil</p>
+  <p id="gDurum" class="gdurum"></p>
+</header>
+<main>
+
+<!-- HESAPLA -->
+<section id="t-hesap">
+  <div class="card">
+    <div class="seg" id="modeSeg">
+      <button data-m="tam" class="on">Tam maliyet</button>
+      <button data-m="isci">Sadece işçilik</button>
+    </div>
+    <p class="note" id="modeNote"></p>
+
+    <label>Makine</label>
+    <select id="fMachine"></select>
+
+    <div class="row">
+      <div><label>Filament türü</label><select id="fMat"></select></div>
+      <div><label>Baskı zorluğu</label><select id="fDiff"></select></div>
+    </div>
+
+    <div class="row">
+      <div><label>Kullanılan filament (gram)</label><input id="fGram" type="number" inputmode="decimal" placeholder="örn. 120"></div>
+      <div id="kgWrap"><label>Filament fiyatı (TL / 1 kg)</label><input id="fKg" type="number" inputmode="decimal" placeholder="örn. 1000"></div>
+    </div>
+
+    <div class="row">
+      <div><label>Baskı süresi (saat)</label><input id="fH" type="number" inputmode="numeric" placeholder="0"></div>
+      <div><label>(dakika)</label><input id="fM" type="number" inputmode="numeric" placeholder="0"></div>
+    </div>
+
+    <div class="row">
+      <div><label>Kaç adet (bu baskıda)</label><input id="fAdet" type="number" inputmode="numeric" value="1"></div>
+      <div><label>Elektrik</label><select id="fTarif"></select></div>
+    </div>
+
+    <div class="tasarim">
+      <label style="margin-top:12px;font-weight:600">Tasarım / çizim ücreti (varsa)</label>
+      <div class="row">
+        <div><label>Tasarım süresi (saat)</label><input id="fTsH" type="number" inputmode="decimal" placeholder="0"></div>
+        <div><label>(dakika)</label><input id="fTsM" type="number" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="row">
+        <div><label>Tasarım saat ücreti (TL)</label><input id="fTsUcret" type="number" inputmode="decimal" placeholder="0"></div>
+        <div><label>veya sabit tasarım ücreti (TL)</label><input id="fTsSabit" type="number" inputmode="decimal" placeholder="0"></div>
+      </div>
+      <p class="note">Boş bıraktığın her kutu 0 TL sayılır. Saat ücretini değiştirirsen bir dahakine de o gelir. Tasarım ücretine kâr eklenmez, çünkü saat ücretin zaten senin kazancın.</p>
+    </div>
+
+    <details style="margin-top:12px">
+      <summary>Ek ayarlar (emek, sarf, kâr)</summary>
+      <div class="row">
+        <div><label>Hazırlık + temizlik (dakika)</label><input id="fEmekDk" type="number" inputmode="numeric" value="0"></div>
+        <div><label>Kâr marjı (%)</label><input id="fKar" type="number" inputmode="decimal"></div>
+      </div>
+    </details>
+
+    <button class="btn" id="calcBtn">Hesapla</button>
+  </div>
+
+  <div class="card hidden" id="resCard">
+    <div class="res-sub" id="resTitle"></div>
+    <div class="res-total" id="resTotal"></div>
+    <div class="res-sub" id="resPer"></div>
+    <table id="resTable" style="margin-top:10px"></table>
+    <div class="price" id="resPrice"></div>
+    <div id="resExtra"></div>
+    <div class="row">
+      <button class="btn sec" id="saveBtn">Kaydet</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAKİNELER -->
+<section id="t-mak" class="hidden">
+  <div class="card">
+    <h2>Makinelerin</h2>
+    <p class="note">Makineyi seç, bilgilerini değiştir. Parçaların fiyatını ve kaç saatte değiştiğini yaz, saatlik yıpranma kendiliğinden hesaplanır.</p>
+    <select id="mSel"></select>
+    <div class="row">
+      <button class="btn sec sm" id="mAdd">+ Yeni makine</button>
+      <button class="btn del sm" id="mDel">Bu makineyi sil</button>
+    </div>
+  </div>
+  <div class="card" id="mEdit"></div>
+</section>
+
+<!-- MALZEME -->
+<section id="t-mal" class="hidden">
+  <div class="card">
+    <h2>Filament türleri</h2>
+    <p class="note"><b>Hata %</b>: 100 baskıdan kaçı bozuluyor. <b>Yıpr.×</b>: nozul ve parçaları ne kadar hızlı aşındırıyor (PLA = 1). <b>Güç×</b>: makine ne kadar fazla elektrik çekiyor (sıcak yatak, kabin). <b>TL/kg</b>: varsayılan fiyat.</p>
+    <div class="mhd"><span>Tür</span><span>Hata %</span><span>Yıpr.×</span><span>Güç×</span><span>TL/kg</span><span></span></div>
+    <div id="matList"></div>
+    <button class="btn sec sm" id="matAdd">+ Filament türü ekle</button>
+  </div>
+  <div class="card">
+    <h2>Baskı zorluğu</h2>
+    <p class="note">Hata payını çarpar. Örnek: PLA %4 × Zor 1,8 = %7,2.</p>
+    <div class="mhd" style="grid-template-columns:2fr 1fr 34px"><span>Zorluk</span><span>Çarpan</span><span></span></div>
+    <div id="diffList"></div>
+    <button class="btn sec sm" id="diffAdd">+ Zorluk ekle</button>
+  </div>
+</section>
+
+<!-- AYARLAR -->
+<section id="t-ayar" class="hidden">
+  <div class="card">
+    <h2>Güncel fiyatlar (internetten)</h2>
+    <p class="note" id="gDetay"></p>
+    <div class="row">
+      <button class="btn sm" id="gBtn">Şimdi güncelle</button>
+      <button class="btn sec sm" id="gElle">Elle değiştirdiklerimi güncele döndür</button>
+    </div>
+    <p class="note">Uygulama internete (mobil veri ya da Wi-Fi) bağlanınca elektrik fiyatlarını, filament fiyatlarını ve gerekirse kendi ekranlarını kendiliğinden günceller. İnternet yoksa son indirilen fiyatlarla çalışmaya devam eder. Bir fiyatı elle değiştirirsen o fiyat senin yazdığın gibi kalır.</p>
+  </div>
+  <div class="card">
+    <h2>Elektrik (İstanbul, BEDAŞ bölgesi)</h2>
+    <p class="note">Fiyatlar vergiler dahil, TL/kWh. 2027 için EPDK henüz tarife açıklamadı; son tarife (4 Nisan 2026) ve aşağıdaki tahmini artış kullanılıyor.</p>
+    <div id="tarList"></div>
+    <button class="btn sec sm" id="tarAdd">+ Tarife ekle</button>
+    <div class="row">
+      <div><label>2027 tahmini artış (%)</label><input id="sArtis" type="number" inputmode="decimal"></div>
+      <div><label>Artışı uygula</label><select id="sUse"><option value="1">Evet (2027)</option><option value="0">Hayır (bugünkü)</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Genel</h2>
+    <div class="row">
+      <div><label>Varsayılan kâr marjı (%)</label><input id="sKar" type="number" inputmode="decimal"></div>
+      <div><label>Sarf (yapıştırıcı, alkol) TL / baskı</label><input id="sSarf" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label>Emek saat ücretin (TL)</label><input id="sEmek" type="number" inputmode="decimal"></div>
+      <div><label>Müşteri filamentiyle saatlik fiyatın (TL)</label><input id="sSaatlik" type="number" inputmode="decimal"></div>
+    </div>
+    <p class="note">"Saatlik fiyatın" sadece işçilik modunda karşılaştırma için kullanılır (şu an ağabeyine saat başı aldığın ücret gibi).</p>
+  </div>
+  <div class="card">
+    <h2>Yedek</h2>
+    <p class="note">Tüm ayarların bu telefonda saklanıyor. Yedek kodunu kopyalayıp bir yere kaydedebilirsin.</p>
+    <div class="row">
+      <button class="btn sec sm" id="expBtn">Yedek kodunu kopyala</button>
+      <button class="btn sec sm" id="impBtn">Yedek yükle</button>
+    </div>
+    <button class="btn del sm" id="resetBtn">Varsayılanlara dön</button>
+  </div>
+  <div class="card src">
+    <h2>Varsayımlar ve kaynaklar</h2>
+    <p class="note">• Elektrik: EPDK 4 Nisan 2026 tarifesi (Kurul Kararı 14461). Ev düşük kademe 3,24, ev yüksek kademe 4,86, dükkan (ticarethane) günlük 30 kWh'e kadar 6,60, üstü 7,33 TL/kWh, vergiler dahil. 2027'de evde yıllık 3.000 kWh'i geçenler son kaynak tarifesine geçer (Kasım 2026'da yaklaşık 6,84 TL/kWh).<br>
+    • Makine güçleri: Ender-3 V3 güç kaynağı 350 W, ortalama baskıda ~120 W; Creator 5 Pro etiket gücü 1200 W, ortalama ~300 W kabul edildi.<br>
+    • Parça fiyatları ve ömürleri tahminidir; kendi aldığın fiyatlarla değiştir.<br>
+    • Hata payı: bozulan baskının filament, elektrik ve makine payı başarılı baskılara dağıtılır.</p>
+  </div>
+</section>
+
+<!-- GEÇMİŞ -->
+<section id="t-gec" class="hidden">
+  <div class="card">
+    <h2>Kayıtlı hesaplar</h2>
+    <div id="histList"></div>
+  </div>
+</section>
+
+</main>
+
+<nav id="nav">
+  <button data-t="hesap" class="on"><b>🧮</b>Hesapla</button>
+  <button data-t="mak"><b>🖨️</b>Makineler</button>
+  <button data-t="mal"><b>🧵</b>Filament</button>
+  <button data-t="gec"><b>📋</b>Kayıtlar</button>
+  <button data-t="ayar"><b>⚙️</b>Ayarlar</button>
+</nav>
+
+<script>
+"use strict";
+const KEY = "maliyet3d_v1";
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+function defaults() {
+  return {
+    machines: [
+      { id: "ender3v3", ad: "Creality Ender-3 V3 CoreXZ", fiyat: 24000, odeme: "İkinci el, peşin. Borcu yok.", omur: 5000, guc: 120, parcalar: [
+        { ad: "Nozul (pirinç)", fiyat: 200, omur: 400 },
+        { ad: "Hotend / ısıtıcı blok, kartuş, termistör", fiyat: 1200, omur: 2500 },
+        { ad: "PEI baskı plakası", fiyat: 900, omur: 1500 },
+        { ad: "Kayış seti", fiyat: 400, omur: 3000 },
+        { ad: "Fanlar (hotend + soğutma)", fiyat: 500, omur: 3000 },
+        { ad: "Ekstrüder dişlisi", fiyat: 500, omur: 3000 },
+        { ad: "Teker, rulman, mil bakımı", fiyat: 600, omur: 4000 }
+      ]},
+      { id: "creator5pro", ad: "Flashforge Creator 5 Pro", fiyat: 59000, odeme: "12 ay taksit 59.000 TL (ya da 3 ay 50.000 TL).", omur: 6000, guc: 300, parcalar: [
+        { ad: "Nozul (sertleştirilmiş çelik)", fiyat: 600, omur: 1500 },
+        { ad: "Nozul montajı / ısıtıcı", fiyat: 2500, omur: 3000 },
+        { ad: "Silikon çoraplar", fiyat: 200, omur: 500 },
+        { ad: "PTFE borular", fiyat: 300, omur: 1500 },
+        { ad: "PEI baskı plakası", fiyat: 1500, omur: 2000 },
+        { ad: "Kayış seti", fiyat: 800, omur: 3000 },
+        { ad: "Fanlar", fiyat: 800, omur: 3000 },
+        { ad: "Ekstrüder montajı", fiyat: 1500, omur: 4000 },
+        { ad: "Ray, rulman bakımı ve yağ", fiyat: 500, omur: 3000 }
+      ]}
+    ],
+    mats: [
+      { id: "pla", ad: "PLA", hata: 4, yip: 1.0, guc: 1.0, kg: 650 },
+      { id: "petg", ad: "PETG", hata: 7, yip: 1.1, guc: 1.15, kg: 700 },
+      { id: "htpetg", ad: "HT PETG", hata: 9, yip: 1.2, guc: 1.25, kg: 1000 },
+      { id: "asa", ad: "ASA", hata: 12, yip: 1.2, guc: 1.4, kg: 900 },
+      { id: "abs", ad: "ABS", hata: 14, yip: 1.2, guc: 1.4, kg: 750 },
+      { id: "tpu", ad: "TPU", hata: 12, yip: 1.3, guc: 1.0, kg: 1100 },
+      { id: "cf", ad: "Karbon/cam dolgulu (CF/GF)", hata: 10, yip: 3.0, guc: 1.3, kg: 1500 }
+    ],
+    diffs: [
+      { id: "kolay", ad: "Kolay (düz, desteksiz)", k: 1.0 },
+      { id: "orta", ad: "Orta (detaylı, az destek)", k: 1.3 },
+      { id: "zor", ad: "Zor (çok destek, ince, uzun)", k: 1.8 },
+      { id: "cokrenk", ad: "Çok renkli / çok parçalı", k: 1.5 }
+    ],
+    tarifs: [
+      { id: "ev_yuksek", ad: "Ev, yüksek kademe", fiyat: 4.86 },
+      { id: "ev_sktt", ad: "Ev, son kaynak (yıllık 3.000 kWh üstü)", fiyat: 6.84 },
+      { id: "ev_dusuk", ad: "Ev, düşük kademe", fiyat: 3.24 },
+      { id: "dukkan", ad: "Dükkan (ticarethane), günde 30 kWh'e kadar", fiyat: 6.60 },
+      { id: "dukkan_y", ad: "Dükkan (ticarethane), günde 30 kWh üstü", fiyat: 7.33 }
+    ],
+    s: { artis: 25, use2027: 1, kar: 50, sarf: 5, emek: 100, saatlik: 75, tasarimSaat: 250, tarif: "ev_yuksek", mode: "tam", machine: "ender3v3", mat: "pla", diff: "kolay" },
+    hist: []
+  };
+}
+
+let D;
+try { D = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { D = defaults(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
+const UI_SURUM = 3;
+const $ = id => document.getElementById(id);
+const n = v => { const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : 0; };
+const tl = v => v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+const num = (v, d = 2) => v.toLocaleString("tr-TR", { maximumFractionDigits: d });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const find = (arr, id) => arr.find(x => x.id === id) || arr[0];
+
+/* ---------- NAV ---------- */
+$("nav").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main>section").forEach(s => s.classList.add("hidden"));
+  $("t-" + b.dataset.t).classList.remove("hidden");
+  if (b.dataset.t === "hesap") fillForm();
+  if (b.dataset.t === "mak") renderMachines();
+  if (b.dataset.t === "mal") renderMats();
+  if (b.dataset.t === "ayar") renderSettings();
+  if (b.dataset.t === "gec") renderHist();
+  window.scrollTo(0, 0);
+};
+
+/* ---------- HESAPLA FORM ---------- */
+function opts(sel, arr, cur, label) {
+  sel.innerHTML = arr.map(x => `<option value="${x.id}">${esc(label ? label(x) : x.ad)}</option>`).join("");
+  if (arr.some(x => x.id === cur)) sel.value = cur;
+}
+function tarifPrice(t) { return t.fiyat * (D.s.use2027 == 1 ? 1 + n(D.s.artis) / 100 : 1); }
+function fillForm() {
+  opts($("fMachine"), D.machines, D.s.machine);
+  opts($("fMat"), D.mats, D.s.mat);
+  opts($("fDiff"), D.diffs, D.s.diff);
+  opts($("fTarif"), D.tarifs, D.s.tarif, t => `${t.ad} · ${num(tarifPrice(t))} TL`);
+  if (!fillForm.ilk) {
+    fillForm.ilk = true;
+    $("fKar").value = D.s.kar;
+    $("fKg").value = find(D.mats, $("fMat").value).kg;
+    $("fTsUcret").value = D.s.tasarimSaat ?? 250;
+  }
+  setMode(D.s.mode);
+}
+function setMode(m) {
+  D.s.mode = m; save();
+  document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  $("kgWrap").style.visibility = m === "tam" ? "visible" : "hidden";
+  $("modeNote").textContent = m === "tam"
+    ? "Filament senden: filament, elektrik, makine payı, parça yıpranması, hata payı ve sarf dahil."
+    : "Filament müşteriden: filament hariç her şey (elektrik, makine payı, yıpranma, hata payı, sarf). Bozulan baskının filamenti müşteriye, zamanı sana ait.";
+}
+$("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { setMode(b.dataset.m); if (!$("resCard").classList.contains("hidden")) calc(); } };
+$("fMat").onchange = () => { $("fKg").value = find(D.mats, $("fMat").value).kg; };
+["fMachine", "fMat", "fDiff", "fTarif"].forEach(id => $(id).addEventListener("change", () => {
+  D.s.machine = $("fMachine").value; D.s.mat = $("fMat").value; D.s.diff = $("fDiff").value; D.s.tarif = $("fTarif").value; save();
+}));
+
+let last = null;
+function calc() {
+  const mode = D.s.mode;
+  const M = find(D.machines, $("fMachine").value);
+  const F = find(D.mats, $("fMat").value);
+  const Z = find(D.diffs, $("fDiff").value);
+  const T = find(D.tarifs, $("fTarif").value);
+  const gram = n($("fGram").value), kg = n($("fKg").value);
+  const saat = n($("fH").value) + n($("fM").value) / 60;
+  const adet = Math.max(1, Math.round(n($("fAdet").value)) || 1);
+  const kar = n($("fKar").value);
+  const tsSaat = n($("fTsH").value) + n($("fTsM").value) / 60;
+  const tsUcret = n($("fTsUcret").value);
+  const tsSabit = n($("fTsSabit").value);
+  const tasarim = tsSaat * tsUcret + tsSabit;
+
+  const birim = tarifPrice(T);
+  const kw = n(M.guc) * n(F.guc) / 1000;
+  const kwh = kw * saat;
+  const filament = mode === "tam" ? gram / 1000 * kg : 0;
+  const elektrik = kwh * birim;
+  const amorSaat = n(M.omur) > 0 ? n(M.fiyat) / n(M.omur) : 0;
+  const amortisman = amorSaat * saat;
+  const parcaSaat = M.parcalar.reduce((a, p) => a + (n(p.omur) > 0 ? n(p.fiyat) / n(p.omur) : 0), 0);
+  const yipranma = parcaSaat * n(F.yip) * saat;
+  let oran = n(F.hata) / 100 * n(Z.k); if (oran > 0.9) oran = 0.9;
+  const riskli = filament + elektrik + amortisman + yipranma;
+  const hata = riskli * oran;
+  const sarf = n(D.s.sarf);
+  const emek = n($("fEmekDk").value) / 60 * n(D.s.emek);
+  const baski = filament + elektrik + amortisman + yipranma + hata + sarf + emek;
+  const toplam = baski + tasarim;
+  const satis = Math.ceil((baski * (1 + kar / 100) + tasarim) / 5) * 5;
+
+  const rows = [];
+  if (mode === "tam") rows.push(["Filament", filament, `${num(gram)} g × ${num(kg)} TL/kg (${esc(F.ad)})`]);
+  rows.push(["Elektrik", elektrik, `${num(n(M.guc) * n(F.guc), 0)} W ortalama × ${num(saat)} saat = ${num(kwh, 3)} kWh × ${num(birim)} TL (${esc(T.ad)}${D.s.use2027 == 1 ? ", 2027 tahmini" : ""})`]);
+  rows.push(["Makine payı (amortisman)", amortisman, `${num(n(M.fiyat), 0)} TL ÷ ${num(n(M.omur), 0)} saat ömür = ${num(amorSaat)} TL/saat`]);
+  rows.push(["Parça yıpranması", yipranma, `${num(parcaSaat)} TL/saat × ${num(n(F.yip))} (${esc(F.ad)} aşındırma) × ${num(saat)} saat`]);
+  rows.push(["Hatalı baskı payı", hata, `%${num(oran * 100, 1)} risk (${esc(F.ad)} %${num(n(F.hata), 1)} × ${esc(Z.ad.split(" (")[0])} ${num(n(Z.k))}) × ${mode === "tam" ? "filament + " : ""}elektrik + makine + yıpranma`]);
+  rows.push(["Sarf (yapıştırıcı, alkol)", sarf, "Baskı başına sabit"]);
+  if (emek > 0) rows.push(["Emek (hazırlık, temizlik)", emek, `${num(n($("fEmekDk").value), 0)} dk × ${num(n(D.s.emek), 0)} TL/saat`]);
+  rows.push(["Tasarım / çizim", tasarim, tasarim > 0
+    ? [tsSaat > 0 ? `${num(tsSaat)} saat × ${num(tsUcret)} TL/saat` : "", tsSabit > 0 ? `${num(tsSabit)} TL sabit` : ""].filter(Boolean).join(" + ") + " · kâr eklenmez"
+    : "Tasarım yok (boş = 0 TL)"]);
+
+  $("resTitle").textContent = (mode === "tam" ? "Tam maliyet" : "Sadece işçilik maliyeti") + " · " + M.ad;
+  $("resTotal").textContent = tl(toplam);
+  $("resPer").textContent = (saat > 0 ? `Baskının saatlik maliyeti ${tl(baski / saat)}` : "Baskı süresi 0") + (adet > 1 ? ` · adet başı ${tl(toplam / adet)}` : "");
+  $("resTable").innerHTML = rows.map(r => `<tr><td>${r[0]}<small>${r[2]}</small></td><td class="v">${tl(r[1])}</td></tr>`).join("");
+  $("resPrice").innerHTML = `<div class="res-sub">Önerilen satış fiyatı (%${num(kar, 0)} kâr)</div><div class="big">${tl(satis)}</div>` +
+    (adet > 1 ? `<div class="res-sub">Adet başı ${tl(satis / adet)}</div>` : "") +
+    `<div class="res-sub">Kârın: ${tl(satis - toplam)}${tasarim > 0 ? ` · tasarımdan gelen: ${tl(tasarim)}` : ""}</div>`;
+
+  let extra = "";
+  if (mode === "isci") {
+    const saatlik = n(D.s.saatlik) * saat;
+    const fark = saatlik - baski;
+    extra = `<p class="note">Saat başı ${num(n(D.s.saatlik), 0)} TL alırsan bu iş <b>${tl(saatlik)}</b> eder. ` +
+      (fark >= 0 ? `<span class="okc">Maliyetin üstünde, ${tl(fark)} kalır.</span>` : `<span class="warn">Maliyetin altında, ${tl(-fark)} zarar.</span>`) +
+      (saat > 0 ? ` Başabaş saat ücreti: ${tl(baski / saat)}.` : "") + (tasarim > 0 ? ` Bunun üstüne tasarım için ${tl(tasarim)} eklenir.` : "") + `</p>`;
+  }
+  if (D.s.tarif.startsWith("ev") && n(M.guc) >= 250) extra += `<p class="note warn">Evde yılda 3.000 kWh'i geçersen 2027'de son kaynak tarifesine geçersin; o zaman Ayarlar'dan "Ev, son kaynak" seç.</p>`;
+  $("resExtra").innerHTML = extra;
+  $("resCard").classList.remove("hidden");
+  $("resCard").scrollIntoView({ behavior: "smooth" });
+  D.s.tasarimSaat = tsUcret; save();
+  last = { tarih: new Date().toLocaleString("tr-TR"), mode, makine: M.ad, mat: F.ad, gram, saat, toplam, satis, adet, tasarim };
+}
+$("calcBtn").onclick = calc;
+$("saveBtn").onclick = () => {
+  if (!last) return;
+  const ad = prompt("Bu hesaba bir isim ver (örn. Ağabey - kask askısı):", "");
+  if (ad === null) return;
+  D.hist.unshift({ ...last, ad: ad || "İsimsiz" }); D.hist = D.hist.slice(0, 200); save();
+  alertBox("Kaydedildi. Kayıtlar sekmesinde görebilirsin.");
+};
+function alertBox(t) { alert(t); }
+
+/* ---------- MAKİNELER ---------- */
+function renderMachines() {
+  opts($("mSel"), D.machines, D.s.editM || D.machines[0]?.id);
+  const M = find(D.machines, $("mSel").value);
+  if (!M) { $("mEdit").innerHTML = "<p class='note'>Makine yok. Yeni makine ekle.</p>"; return; }
+  D.s.editM = M.id;
+  const ps = M.parcalar.reduce((a, p) => a + (n(p.omur) > 0 ? n(p.fiyat) / n(p.omur) : 0), 0);
+  const am = n(M.omur) > 0 ? n(M.fiyat) / n(M.omur) : 0;
+  $("mEdit").innerHTML = `
+    <label>Makine adı</label><input data-k="ad" value="${esc(M.ad)}">
+    <div class="row">
+      <div><label>Alış fiyatı (TL)</label><input data-k="fiyat" type="number" inputmode="decimal" value="${M.fiyat}"></div>
+      <div><label>Beklenen ömür (baskı saati)</label><input data-k="omur" type="number" inputmode="numeric" value="${M.omur}"></div>
+    </div>
+    <label>Ödeme şekli / not</label><input data-k="odeme" value="${esc(M.odeme || "")}">
+    <label>Ortalama güç (W, PLA baskıda)</label><input data-k="guc" type="number" inputmode="decimal" value="${M.guc}">
+    <p class="note">Makine payı: <b>${num(am)} TL/saat</b> · Parça yıpranması: <b>${num(ps)} TL/saat</b> (PLA'da)</p>
+    <h2 style="margin-top:14px">Yıpranan parçalar</h2>
+    <div class="hd"><span>Parça</span><span>Fiyat TL</span><span>Kaç saatte</span><span></span></div>
+    <div id="pList">${M.parcalar.map((p, i) => `
+      <div class="part">
+        <input data-p="${i}" data-f="ad" value="${esc(p.ad)}">
+        <input data-p="${i}" data-f="fiyat" type="number" inputmode="decimal" value="${p.fiyat}">
+        <input data-p="${i}" data-f="omur" type="number" inputmode="numeric" value="${p.omur}">
+        <button class="x" data-pdel="${i}">×</button>
+      </div>`).join("")}</div>
+    <button class="btn sec sm" id="pAdd">+ Parça ekle</button>`;
+}
+$("mSel").onchange = () => { D.s.editM = $("mSel").value; save(); renderMachines(); };
+$("mEdit").addEventListener("change", e => {
+  const M = find(D.machines, D.s.editM); const t = e.target;
+  if (t.dataset.k) M[t.dataset.k] = t.type === "number" ? n(t.value) : t.value;
+  if (t.dataset.p !== undefined) { const p = M.parcalar[+t.dataset.p]; p[t.dataset.f] = t.type === "number" ? n(t.value) : t.value; }
+  save(); renderMachines();
+});
+$("mEdit").addEventListener("click", e => {
+  const M = find(D.machines, D.s.editM);
+  if (e.target.id === "pAdd") { M.parcalar.push({ ad: "Yeni parça", fiyat: 0, omur: 1000 }); save(); renderMachines(); }
+  if (e.target.dataset.pdel !== undefined) { M.parcalar.splice(+e.target.dataset.pdel, 1); save(); renderMachines(); }
+});
+$("mAdd").onclick = () => {
+  const m = { id: uid(), ad: "Yeni makine", fiyat: 0, odeme: "", omur: 5000, guc: 150, parcalar: [
+    { ad: "Nozul", fiyat: 200, omur: 500 }, { ad: "Hotend / ısıtıcı", fiyat: 1000, omur: 2500 },
+    { ad: "Baskı plakası", fiyat: 900, omur: 1500 }, { ad: "Kayışlar", fiyat: 400, omur: 3000 }, { ad: "Fanlar", fiyat: 500, omur: 3000 }] };
+  D.machines.push(m); D.s.editM = m.id; save(); renderMachines();
+};
+$("mDel").onclick = () => {
+  if (D.machines.length <= 1) { alertBox("En az bir makine kalmalı."); return; }
+  const M = find(D.machines, D.s.editM);
+  if (!confirm(M.ad + " silinsin mi?")) return;
+  D.machines = D.machines.filter(x => x !== M); D.s.editM = D.machines[0].id; save(); renderMachines();
+};
+
+/* ---------- FİLAMENT ---------- */
+function renderMats() {
+  $("matList").innerHTML = D.mats.map((m, i) => `
+    <div class="mat">
+      <input data-i="${i}" data-f="ad" value="${esc(m.ad)}">
+      <input data-i="${i}" data-f="hata" type="number" inputmode="decimal" value="${m.hata}">
+      <input data-i="${i}" data-f="yip" type="number" inputmode="decimal" value="${m.yip}">
+      <input data-i="${i}" data-f="guc" type="number" inputmode="decimal" value="${m.guc}">
+      <input data-i="${i}" data-f="kg" type="number" inputmode="decimal" value="${m.kg}">
+      <button class="x" data-del="${i}">×</button>
+    </div>`).join("");
+  $("diffList").innerHTML = D.diffs.map((d, i) => `
+    <div class="mat" style="grid-template-columns:2fr 1fr 34px">
+      <input data-d="${i}" data-f="ad" value="${esc(d.ad)}">
+      <input data-d="${i}" data-f="k" type="number" inputmode="decimal" value="${d.k}">
+      <button class="x" data-ddel="${i}">×</button>
+    </div>`).join("");
+}
+$("t-mal").addEventListener("change", e => {
+  const t = e.target, v = t.type === "number" ? n(t.value) : t.value;
+  if (t.dataset.i !== undefined) { D.mats[+t.dataset.i][t.dataset.f] = v; if (t.dataset.f === "kg") D.mats[+t.dataset.i].kgElle = true; }
+  if (t.dataset.d !== undefined) D.diffs[+t.dataset.d][t.dataset.f] = v;
+  save();
+});
+$("t-mal").addEventListener("click", e => {
+  const t = e.target;
+  if (t.dataset.del !== undefined) { if (D.mats.length > 1) { D.mats.splice(+t.dataset.del, 1); save(); renderMats(); } }
+  if (t.dataset.ddel !== undefined) { if (D.diffs.length > 1) { D.diffs.splice(+t.dataset.ddel, 1); save(); renderMats(); } }
+});
+$("matAdd").onclick = () => { D.mats.push({ id: uid(), ad: "Yeni filament", hata: 8, yip: 1, guc: 1, kg: 800 }); save(); renderMats(); };
+$("diffAdd").onclick = () => { D.diffs.push({ id: uid(), ad: "Yeni zorluk", k: 1 }); save(); renderMats(); };
+
+/* ---------- AYARLAR ---------- */
+function renderSettings() {
+  $("tarList").innerHTML = D.tarifs.map((t, i) => `
+    <div class="mat" style="grid-template-columns:2.2fr 1fr 34px">
+      <input data-t="${i}" data-f="ad" value="${esc(t.ad)}">
+      <input data-t="${i}" data-f="fiyat" type="number" inputmode="decimal" step="0.01" value="${t.fiyat}">
+      <button class="x" data-tdel="${i}">×</button>
+    </div>`).join("");
+  $("sArtis").value = D.s.artis; $("sUse").value = D.s.use2027; $("sKar").value = D.s.kar;
+  $("sSarf").value = D.s.sarf; $("sEmek").value = D.s.emek; $("sSaatlik").value = D.s.saatlik;
+}
+$("t-ayar").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.t !== undefined) { const tr = D.tarifs[+t.dataset.t]; tr[t.dataset.f] = t.type === "number" ? n(t.value) : t.value; if (t.dataset.f === "fiyat") tr.elle = true; }
+  const map = { sArtis: "artis", sUse: "use2027", sKar: "kar", sSarf: "sarf", sEmek: "emek", sSaatlik: "saatlik" };
+  if (map[t.id]) { D.s[map[t.id]] = n(t.value); if (t.id === "sKar") $("fKar").value = D.s.kar; if (t.id === "sArtis") D.s.artisElle = true; }
+  save();
+});
+$("t-ayar").addEventListener("click", e => {
+  if (e.target.dataset.tdel !== undefined && D.tarifs.length > 1) { D.tarifs.splice(+e.target.dataset.tdel, 1); save(); renderSettings(); }
+});
+$("tarAdd").onclick = () => { D.tarifs.push({ id: uid(), ad: "Yeni tarife", fiyat: 5 }); save(); renderSettings(); };
+$("expBtn").onclick = () => {
+  const code = JSON.stringify({ ...D, hist: D.hist });
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => alertBox("Yedek kodu kopyalandı."), () => prompt("Bu kodu kopyala:", code));
+  else prompt("Bu kodu kopyala:", code);
+};
+$("impBtn").onclick = () => {
+  const c = prompt("Yedek kodunu yapıştır:"); if (!c) return;
+  try { const x = JSON.parse(c); if (!x.machines || !x.mats) throw 0; D = x; save(); renderSettings(); alertBox("Yedek yüklendi."); }
+  catch (e) { alertBox("Bu kod okunamadı."); }
+};
+$("resetBtn").onclick = () => {
+  if (!confirm("Makineler, filamentler ve ayarlar varsayılana dönsün mü? Kayıtlı hesapların kalır.")) return;
+  const h = D.hist; D = defaults(); D.hist = h; save(); renderSettings();
+};
+
+/* ---------- KAYITLAR ---------- */
+function renderHist() {
+  $("histList").innerHTML = D.hist.length ? D.hist.map((h, i) => `
+    <div class="hist"><b>${esc(h.ad)}</b>
+      <span class="pill">${h.mode === "tam" ? "Tam maliyet" : "İşçilik"}</span><span class="pill">${esc(h.makine)}</span><span class="pill">${esc(h.mat)}</span>
+      <div class="res-sub">${num(h.saat)} saat${h.gram ? " · " + num(h.gram) + " g" : ""}${h.adet > 1 ? " · " + h.adet + " adet" : ""} · ${esc(h.tarih)}</div>
+      ${h.tasarim > 0 ? `<div class="res-sub">Tasarım dahil: ${tl(h.tasarim)}</div>` : ""}
+      <div>Maliyet <b style="display:inline">${tl(h.toplam)}</b> · Satış <b style="display:inline;color:var(--acc)">${tl(h.satis)}</b></div>
+      <button class="btn del sm" data-h="${i}">Sil</button>
+    </div>`).join("") : "<p class='note'>Henüz kayıt yok. Hesapladıktan sonra Kaydet'e bas.</p>";
+}
+$("histList").onclick = e => { if (e.target.dataset.h !== undefined) { D.hist.splice(+e.target.dataset.h, 1); save(); renderHist(); } };
+
+/* ---------- OTOMATİK GÜNCELLEME ---------- */
+function okNum(x, lo, hi) { return typeof x === "number" && isFinite(x) && x >= lo && x <= hi; }
+function uygula(v) {
+  if (!v || typeof v !== "object" || !Array.isArray(v.tarifs)) throw new Error("veri bozuk");
+  v.tarifs.forEach(r => {
+    if (!r || typeof r.id !== "string" || !okNum(r.fiyat, 0.1, 100)) return;
+    const t = D.tarifs.find(x => x.id === r.id);
+    if (!t) { D.tarifs.push({ id: r.id, ad: String(r.ad || r.id).slice(0, 80), fiyat: r.fiyat }); return; }
+    t.guncel = r.fiyat;
+    if (!t.elle) { t.fiyat = r.fiyat; if (r.ad) t.ad = String(r.ad).slice(0, 80); }
+  });
+  if (okNum(v.artis, 0, 300) && !D.s.artisElle) D.s.artis = v.artis;
+  if (okNum(v.artis, 0, 300)) D.s.artisGuncel = v.artis;
+  if (Array.isArray(v.mats)) v.mats.forEach(r => {
+    if (!r || typeof r.id !== "string" || !okNum(r.kg, 1, 100000)) return;
+    const m = D.mats.find(x => x.id === r.id);
+    if (m) { m.kgGuncel = r.kg; if (!m.kgElle) m.kg = r.kg; }
+  });
+  D.guncel = { kontrol: Date.now(), veriTarih: String(v.tarih || "").slice(0, 40), not: String(v.not || "").slice(0, 400), hata: "" };
+}
+async function guncelle(elle) {
+  try {
+    let v = null;
+    try {
+      const r = await fetch(VERI_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      v = await r.json();
+    } catch (e1) {
+      const j = (window.Android && Android.veriAl) ? Android.veriAl() : "";
+      if (!j) throw e1;
+      v = JSON.parse(j);
+    }
+    uygula(v);
+    save();
+    if (elle) alertBox("Fiyatlar güncellendi.");
+  } catch (e) {
+    D.guncel = Object.assign({}, D.guncel || {}, { hata: Date.now() });
+    save();
+    if (elle) alertBox("Şu an internetten fiyat alınamadı. Son kayıtlı fiyatlarla devam ediyorum.");
+  }
+  durumGoster();
+  if (!$("t-ayar").classList.contains("hidden")) renderSettings();
+  if (!$("t-hesap").classList.contains("hidden")) opts($("fTarif"), D.tarifs, D.s.tarif, t => `${t.ad} · ${num(tarifPrice(t))} TL`);
+}
+function durumGoster() {
+  const g = D.guncel || {}, el = $("gDurum");
+  const gun = g.kontrol ? new Date(g.kontrol).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  if (g.kontrol) {
+    el.className = "gdurum " + ((Date.now() - g.kontrol) < 3 * 864e5 ? "ok" : "eski");
+    el.textContent = "Fiyatlar son güncelleme: " + gun + (g.veriTarih ? " (veri: " + g.veriTarih + ")" : "");
+  } else {
+    el.className = "gdurum eski";
+    el.textContent = "Fiyatlar henüz internetten güncellenmedi, uygulamadaki fiyatlar kullanılıyor.";
+  }
+  const d = $("gDetay"); if (d) d.textContent = el.textContent + (g.not ? " · " + g.not : "");
+}
+$("gBtn").onclick = () => guncelle(true);
+$("gElle").onclick = () => {
+  let k = 0;
+  D.tarifs.forEach(t => { if (t.elle) { t.elle = false; if (typeof t.guncel === "number") t.fiyat = t.guncel; k++; } });
+  D.mats.forEach(m => { if (m.kgElle) { m.kgElle = false; if (typeof m.kgGuncel === "number") m.kg = m.kgGuncel; k++; } });
+  if (D.s.artisElle) { D.s.artisElle = false; if (typeof D.s.artisGuncel === "number") D.s.artis = D.s.artisGuncel; k++; }
+  save(); renderSettings(); alertBox(k ? "Elle değiştirdiğin fiyatlar internetteki fiyata döndü." : "Elle değiştirilmiş fiyat yok.");
+};
+window.uiHazir = () => alertBox("Uygulamanın yeni sürümü indirildi. Kapatıp açınca gelecek.");
+window.addEventListener("online", () => guncelle(false));
+
+save(); fillForm(); durumGoster();
+try { if (window.Android && Android.uiTamam) Android.uiTamam(UI_SURUM); } catch (e) {}
+if (!D.guncel || !D.guncel.kontrol || Date.now() - D.guncel.kontrol > 6 * 36e5) guncelle(false);
+</script>
+</body>
+</html>
