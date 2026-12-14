@@ -272,6 +272,24 @@ nav#nav .rozet{top:0;left:calc(50% + 8px)}
 nav#nav button.orta{flex:none;width:56px;height:56px;margin:-26px 4px 0;padding:0;border-radius:28px;background:var(--anaDolgu);color:var(--uzerinde);display:grid;place-items:center;box-shadow:0 8px 18px rgba(194,65,12,.38);border:4px solid var(--bg)}
 nav#nav button.orta .ic{width:26px;height:26px;stroke-width:2.2;padding:0;background:none}
 nav#nav button.orta:active{transform:scale(.94)}
+nav#nav button.orta .ic{transition:transform .2s ease}
+nav#nav button.orta.acik .ic{transform:rotate(45deg)}
+nav#nav button.orta .rozet.nokta{top:4px;left:auto;right:4px;min-width:12px;width:12px;height:12px;padding:0;border:2px solid var(--anaDolgu);background:var(--uzerinde)}
+#hm{position:fixed;inset:0;z-index:7;display:none;align-items:flex-end;justify-content:center;background:rgba(12,12,14,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:0 16px calc(118px + env(safe-area-inset-bottom))}
+#hm.acik{display:flex;animation:hmGel .18s ease-out}
+@keyframes hmGel{from{opacity:0}to{opacity:1}}
+#hm.acik .hmIzgara{animation:hmYuksel .22s ease-out}
+@keyframes hmYuksel{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.hmIzgara{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 8px;width:100%;max-width:420px}
+.hmIzgara button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hmIzgara button:active .hmDaire{transform:scale(.93)}
+.hmDaire{position:relative;width:64px;height:64px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .12s}
+.hmDaire .ic{width:28px;height:28px;stroke-width:1.8}
+.hmDaire.r1,.hmDaire.r4{color:#C2410C}.hmDaire.r2,.hmDaire.r5{color:#1F7A4A}.hmDaire.r3,.hmDaire.r6{color:#8A5A0F}
+.hmDaire .rozet{position:absolute;top:-2px;right:-2px;background:var(--anaDolgu);color:var(--uzerinde);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;padding:0 5px;display:grid;place-items:center}
+.hmIzgara b{color:#FFFFFF;font-size:14px;font-weight:700;line-height:1.2}
+.hmIzgara small{color:rgba(255,255,255,.8);font-size:12px;line-height:1.3;max-width:118px}
+@media (max-width:340px){.hmDaire{width:56px;height:56px}.hmIzgara small{display:none}}
 /* Keşfet: kampanya kartları */
 .kpromo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}
 .kpromo::-webkit-scrollbar{display:none}
@@ -365,6 +383,114 @@ main{padding-left:max(16px,calc((100% - 720px)/2));padding-right:max(16px,calc((
 .reklam{position:relative;margin:14px 0;border-radius:var(--r2);background:var(--yuzey);box-shadow:var(--golge);min-height:60px;overflow:hidden}
 .reklam .rketiket{position:absolute;left:10px;top:6px;font-size:10.5px;color:var(--silik);letter-spacing:.04em}
 .reklam .rkapat{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:15px;border:0;background:var(--alan);color:var(--soluk);font-size:16px;line-height:30px;padding:0;z-index:2}
+
+/* 1.7.8 sade, iPhone tarzı tasarım: tek vurgu rengi, gölgesiz gruplar, ince çizgiler */
+:root{
+  --bg:#F2F2F7;--yuzey:#FFFFFF;--yuzey2:#F7F7FA;--alan:#EEEEF3;--cizgi:#E2E2E7;--cizgi2:#C6C6CC;
+  --yazi:#111113;--soluk:#636369;--silik:#6E6E74;
+  --ana:#C2410C;--ana2:#9A3412;--anaAcik:#FCEEE6;--anaDolgu:#C2410C;
+  --r:12px;--r2:10px;--golge:none;--secili:#FFFFFF;--odak:#FFFFFF
+}
+html[data-tema="koyu"]{
+  --bg:#000000;--yuzey:#1C1C1E;--yuzey2:#222224;--alan:#2C2C2E;--cizgi:#323234;--cizgi2:#48484A;
+  --yazi:#F5F5F7;--soluk:#A1A1A8;--silik:#8E8E95;--secili:#636366;--odak:#2C2C2E;--golge:none
+}
+body{font-size:15px;letter-spacing:-.008em;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+/* üst başlık: tek büyük başlık, alt yazı yok, düğmeler sade */
+.ust{padding-top:14px;padding-bottom:6px;align-items:center}
+.ust h1{font-size:28px;font-weight:700;letter-spacing:-.024em}
+#ustAlt{display:none}
+.ikonbtn{background:transparent;box-shadow:none;color:var(--ana);width:40px;height:40px}
+.ikonbtn .ic{width:24px;height:24px;stroke-width:1.7}
+.ikonbtn.on{background:var(--anaAcik);color:var(--ana)}
+.ust .ustdugme{gap:2px}
+/* gruplar: gölge yok, 12px köşe, 8'li aralık */
+.kart,.kutu,.ksonuc,.pzkart,.reklam,.kgrid .kkart{box-shadow:none}
+.kart{border-radius:12px;padding:16px;margin:16px 0}
+.kart>h2,.kartbas h2{font-size:17px;font-weight:600;letter-spacing:-.016em}
+.kutu{border-radius:12px}
+.ozet3{gap:8px}
+label,.lbl{font-size:13px;font-weight:500;margin:16px 0 6px}
+input,select,textarea{border-radius:10px;min-height:44px;padding:10px 12px}
+.satir{gap:8px;align-items:flex-end}
+.not{font-size:13px}
+/* düğmeler */
+.btn{border-radius:12px;min-height:50px;font-size:16px;margin-top:16px}
+.btn.duz{background:var(--alan);color:var(--ana);font-weight:600}
+.btn.kucuk{border-radius:10px;min-height:38px;font-size:14px;margin-top:8px;padding:8px 14px}
+.btn.duz.kucuk{font-weight:500}
+.cip,.cips button{border-radius:10px}
+.seg{border-radius:9px;padding:2px}
+.seg button{border-radius:7px;font-size:13.5px;min-height:34px}
+.seg button.on{box-shadow:0 2px 6px rgba(0,0,0,.10),0 0 0 .5px rgba(0,0,0,.05)}
+details summary{font-size:15px}
+details.gelismis>summary{border-radius:12px}
+/* alt menü: düz iPhone sekme çubuğu, 4 sekme ve ortada artı */
+nav#nav{left:0;right:0;bottom:0;width:auto;margin:0;border:0;border-radius:0;align-items:center;box-shadow:none;
+  border-top:1px solid var(--cizgi);background:rgba(249,249,251,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  padding:6px max(4px,calc((100% - 560px)/2)) calc(4px + env(safe-area-inset-bottom))}
+html[data-tema="koyu"] nav#nav{background:rgba(20,20,22,.94);border:0;border-top:1px solid var(--cizgi);box-shadow:none}
+nav#nav button{color:var(--soluk);padding:2px 0;gap:2px}
+nav#nav button .ic,nav#nav button.on .ic{width:25px;height:25px;padding:0;border-radius:0;background:none;stroke-width:1.6}
+nav#nav button.on{color:var(--ana)}
+nav#nav button .nad{font-size:10.5px;font-weight:500}
+nav#nav button.on .nad{font-weight:600}
+nav#nav .rozet{top:-2px;left:calc(50% + 6px)}
+nav#nav button.orta{width:46px;height:46px;margin:0 8px;border:0;border-radius:23px;box-shadow:none;background:var(--anaDolgu);color:#fff}
+nav#nav button.orta .ic{width:24px;height:24px;stroke-width:2}
+nav#nav button.orta .rozet.nokta{top:2px;right:2px}
+@media (min-width:600px){nav#nav{left:0;right:0;width:auto;margin-left:0}}
+@media (max-width:350px){nav#nav button .ic{padding:0}}
+#tost{bottom:calc(84px + env(safe-area-inset-bottom))}
+/* artı menüsü: aynı renk simgeler, süs gölgesi yok */
+#hm{padding-bottom:calc(92px + env(safe-area-inset-bottom));background:rgba(10,10,12,.58)}
+.hmDaire{box-shadow:none;width:60px;height:60px}
+.hmDaire.r1,.hmDaire.r2,.hmDaire.r3,.hmDaire.r4,.hmDaire.r5,.hmDaire.r6{color:#C2410C}
+.hmIzgara b{font-weight:600}
+/* listeler ve ayar satırları */
+.menu-btn{padding:11px 0;gap:12px;font-size:16px}
+.menu-btn>.ic:first-child{box-sizing:content-box;width:18px;height:18px;padding:6px;border-radius:8px;background:var(--anaDolgu);color:#fff;stroke-width:1.8}
+.anahtar input:checked+span{background:#34A853}
+html[data-tema="koyu"] .anahtar input:checked+span{background:#30D158}
+.gbas{margin:24px 16px 6px;font-size:13px;font-weight:500;color:var(--soluk);letter-spacing:0}
+.gbas:first-child{margin-top:8px}
+.gnot{margin:6px 16px 0;font-size:12.5px;line-height:1.45;color:var(--soluk)}
+.gnot:empty{display:none}
+.grup{background:var(--yuzey);border-radius:12px;padding:0 0 0 16px;overflow:hidden}
+.grup.gpad{padding:12px 16px}
+.grup>.menu-btn{padding-right:14px}
+.grup>.menu-btn:first-child{border-top:0}
+.ir{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 14px 6px 0;border-top:1px solid var(--cizgi)}
+.grup>.ir:first-child,#hAyar>.ir:first-child{border-top:0}
+#hAyar{border-top:1px solid var(--cizgi)}
+.ir.gpad{padding:10px 14px 10px 0}
+.ir>label,.ir>.irad{margin:0;flex:1;min-width:0;font-size:15.5px;font-weight:400;color:var(--yazi);line-height:1.3}
+.ir .irad small{display:block;font-size:13px;color:var(--soluk);margin-top:1px}
+.ir .iv{display:flex;align-items:center;gap:6px;flex:0 1 46%;min-width:96px;justify-content:flex-end}
+.ir .iv input,.ir .iv select{background:transparent;text-align:right;padding:6px 0;min-height:36px;color:var(--soluk);width:100%}
+.ir .iv select{text-align-last:right;padding-right:22px;background-position:right 2px center}
+.ir .iv input:focus,.ir .iv select:focus{outline:0;background:transparent;color:var(--yazi)}
+.ir .iv i{font-style:normal;font-size:15px;color:var(--soluk);flex:none}
+.ir .logoon{margin:0;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ir .logoon img{width:40px;height:40px;border-radius:9px}
+.ir .logoon .btn{margin:0}
+.ir .anahtar{flex:none}
+#t-ayar details.gelismis{margin:24px 0 0}
+#t-ayar details.gelismis>summary{background:var(--yuzey)}
+#t-ayar .kart>h2{font-size:15px;font-weight:600}
+#t-mak .yazibtn,#t-mal .yazibtn{display:none}
+/* Keşfet ve Pazar: düz renkler, degrade yok */
+.kpromo .kp{background:#C2410C}
+.kpromo .kp.p2{background:#1C1C1E}
+.kpromo .kp.p3{background:#7C2D12}
+.kpromo .kp .kpbtn{border-radius:10px}
+.kpromo .kp.p2 .kpbtn{background:#C2410C}
+.ktile .kti{border-radius:16px}
+.kgrid .kkart{border-radius:14px}
+.pztur button,.pzsayi div,.pzbilgi{border-radius:12px}
+/* büyük yazı boyutunda taşma olmasın */
+.satir>*,.renk>*,.btnlar>*,.oge>*,.kutu>*{min-width:0}
+.btnlar .btn{min-width:0;white-space:normal;text-align:center}
 </style>
 </head>
 <body>
@@ -380,7 +506,7 @@ main{padding-left:max(16px,calc((100% - 720px)/2));padding-right:max(16px,calc((
 <script>
 /*MOTOR*/
 function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
-  var AL=1280,S2=0.92,TP=1.05,TOPLAM=2.68;
+  var AL=1280,S2=0,TP=1.05,TOPLAM=2.05,AD="Layerly",TELIF="\u00A9 2026 Art'st Studio";
   function kl(v){return v<0?0:v>1?1:v;}
   function eo(v){v=kl(v);return 1-Math.pow(1-v,3);}
   function eio(v){v=kl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;}
@@ -393,7 +519,7 @@ function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
   // kelime ölçüleri
   var fs=Math.round(Math.max(46,Math.min(W*0.205,104)));
   var f700="700 "+fs+"px "+FONT;
-  ctx.font=f700;var tw=Math.ceil(ctx.measureText("Layerly").width);
+  ctx.font=f700;var tw=Math.ceil(ctx.measureText(AD).width);
   var pad=Math.round(fs*0.08),ust=Math.round(fs*0.80),alt=Math.round(fs*0.25);
   var kw=tw+2*pad,kh=ust+alt;
   var N=Math.max(11,Math.min(17,Math.round(kh/Math.max(5,fs/13))));
@@ -401,7 +527,7 @@ function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
   var D=dpr,KW=Math.ceil(kw*D),KH=Math.ceil(kh*D);
   // maske
   var M=yeni(KW,KH),mc=M.getContext("2d");
-  mc.scale(D,D);mc.fillStyle="#fff";mc.font=f700;mc.textBaseline="alphabetic";mc.fillText("Layerly",pad,ust);
+  mc.scale(D,D);mc.fillStyle="#fff";mc.font=f700;mc.textBaseline="alphabetic";mc.fillText(AD,pad,ust);
   // katman dokulu baskı görüntüsü
   var PR=yeni(KW,KH),pc=PR.getContext("2d");
   pc.scale(D,D);
@@ -416,6 +542,10 @@ function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
   pc.fillStyle=yg;pc.fillRect(0,0,kw,kh);
   pc.setTransform(1,0,0,1,0,0);pc.globalCompositeOperation="destination-in";pc.drawImage(M,0,0);pc.globalCompositeOperation="source-over";
   var F=yeni(KW,KH),fc=F.getContext("2d");
+  var DER=Math.max(6,Math.round(fs*0.11)),DX=0.55,DY=-0.8; // derinlik (px) ve yönü: üst ve sağ yüzler görünür
+  var GW=Math.ceil((kw+DER*DX)*D),GH=Math.ceil((kh+DER*-DY)*D);
+  var DK=yeni(KW,KH),dc=DK.getContext("2d"),G=yeni(GW,GH),gc=G.getContext("2d");
+  var gw=kw+DER*DX,gh=kh+DER*-DY;
   var cx=W/2,tabanY=Math.round(H/2+kh*0.42); // kelimenin alt çizgisi (ekran)
   function xOf(j,f){ // katman j (alttan), ilerleme f -> kelime içi x
     return (j%2===0)?(f*kw):((1-f)*kw);
@@ -457,21 +587,12 @@ function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
     v.addColorStop(0,"#1A1B1E");v.addColorStop(.55,"#111214");v.addColorStop(1,"#0B0B0C");
     c.fillStyle=v;c.fillRect(0,0,W,H);
   }
-  function sahne1(c,s){
-    var cik=eo((s-0.80)/0.24);if(cik>=1)return;
-    var mh=74,sc=mh/368,mw=295*sc;
-    c.save();c.globalAlpha=1-cik;
-    var z=1-0.03*cik;c.translate(W/2,H/2-18);c.scale(z,z);
-    c.save();c.translate(-mw/2,-mh/2);c.scale(sc,sc);
-    var d=eo((s-0.04)/0.58),fa=eo((s-0.42)/0.26);
-    c.lineJoin="round";c.lineCap="round";c.lineWidth=8;c.strokeStyle="rgba(242,242,240,"+(1-fa*0.9)+")";
-    if(c.setLineDash){c.setLineDash([AL,AL]);c.lineDashOffset=AL*(1-d);}
-    if(d>0)c.stroke(aPath);
-    if(c.setLineDash)c.setLineDash([]);
-    if(fa>0){c.fillStyle="rgba(242,242,240,"+fa+")";c.fill(aPath);}
-    c.restore();
-    var ta=eo((s-0.28)/0.4);
-    if(ta>0){c.globalAlpha=(1-cik)*ta;c.fillStyle="#E9E9E7";c.font="600 13px "+FONT;c.textBaseline="alphabetic";aralikli(c,"ART'ST STUDIO",0,mh/2+34+6*(1-ta),3.1);}
+  function altBilgi(c,u){ // altta küçük logo ve telif satırı
+    var a=eo((u-0.25)/0.5);if(a<=0)return;
+    var mh=24,sc=mh/368,mw=295*sc,y=H-58-mh;
+    c.save();c.globalAlpha=a*0.9;
+    c.save();c.translate(W/2-mw/2,y);c.scale(sc,sc);c.fillStyle="#E9E9E7";c.fill(aPath);c.restore();
+    c.fillStyle="#8E9095";c.font="500 11.5px "+FONT;c.textBaseline="alphabetic";c.textAlign="center";c.fillText(TELIF,W/2,y+mh+22);
     c.restore();
   }
   function sahne2(c,u){
@@ -514,13 +635,26 @@ function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
       sg.addColorStop(0,"rgba(255,255,255,0)");sg.addColorStop(.5,"rgba(255,246,236,.55)");sg.addColorStop(1,"rgba(255,255,255,0)");
       fc.fillStyle=sg;fc.fillRect(0,0,kw,kh);fc.restore();
     }
+    // derinlik: basılan kısmın koyu kopyası arkada, katman katman
+    dc.setTransform(1,0,0,1,0,0);dc.globalCompositeOperation="source-over";dc.clearRect(0,0,KW,KH);dc.drawImage(F,0,0);
+    dc.globalCompositeOperation="source-atop";dc.fillStyle="rgba(70,22,4,.74)";dc.fillRect(0,0,KW,KH);dc.globalCompositeOperation="source-over";
+    gc.setTransform(1,0,0,1,0,0);gc.clearRect(0,0,GW,GH);
+    var oy0=DER*-DY*D;
+    for(var dd=DER;dd>=1;dd--)gc.drawImage(DK,dd*DX*D,oy0+dd*DY*D);
+    gc.drawImage(F,0,oy0);
+    // zemin gölgesi
+    c.save();c.globalAlpha=gir*0.55*Math.min(1,p*1.6);
+    var zg=c.createRadialGradient(cx,tabanY+4,0,cx,tabanY+4,kw*0.62);
+    zg.addColorStop(0,"rgba(0,0,0,.65)");zg.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=zg;c.save();c.translate(cx,tabanY+4);c.scale(1,0.12);c.translate(-cx,-(tabanY+4));c.beginPath();c.arc(cx,tabanY+4,kw*0.62,0,Math.PI*2);c.fill();c.restore();
+    c.restore();
     // ekrana bas (eğik)
     c.save();c.globalAlpha=gir;
-    if(k<0.002){var o=projeksiyon(0,kh,0);c.drawImage(F,0,0,KW,KH,o[0],o[1],kw,kh);}
+    if(k<0.002){c.drawImage(G,0,0,GW,GH,cx-kw/2,tabanY-gh,gw,gh);}
     else{
-      var st=2;for(var yb=0;yb<kh;yb+=st){
-        var hh=Math.min(st,kh-yb),s=1-k*((yb+hh/2)/kh),sx=cx-kw/2*s,yy=tabanY-(yb+hh)*(1-k*0.55);
-        c.drawImage(F,0,(kh-yb-hh)*D,KW,hh*D,sx,yy,kw*s,hh*(1-k*0.55)+0.4);
+      var st=2;for(var yb=0;yb<gh;yb+=st){
+        var hh=Math.min(st,gh-yb),s=1-k*((yb+hh/2)/gh),sx=cx-kw/2*s,yy=tabanY-(yb+hh)*(1-k*0.55);
+        c.drawImage(G,0,(gh-yb-hh)*D,GW,hh*D,sx,yy,gw*s,hh*(1-k*0.55)+0.4);
       }
     }
     c.restore();
@@ -529,11 +663,8 @@ function layerlyMotor(ctx,W,H,dpr,yeni,P2D,APATH){
     if(bitti){nx=(N%2===0)?0:kw;nyb=kh;}
     var pos=projeksiyon(nx,nyb,k);
     nozul(c,pos[0],pos[1]-1-ini*26-kalk*34,nzA,bitti?(1-kalk):1);
-    // alt yazı
-    var aa=eo((u-1.22)/0.4);
-    if(aa>0){c.save();c.globalAlpha=aa;c.fillStyle="#8E9095";c.font="600 12px "+FONT;c.textBaseline="alphabetic";aralikli(c,"3D BASKI MALİYETİ",cx,tabanY+38+5*(1-aa),2.6);c.restore();}
   }
-  return {toplam:TOPLAM,kare:function(s){ctx.setTransform(dpr,0,0,dpr,0,0);arka(ctx);sahne1(ctx,s);sahne2(ctx,s-S2);}};
+  return {toplam:TOPLAM,kare:function(s){ctx.setTransform(dpr,0,0,dpr,0,0);arka(ctx);sahne2(ctx,s-S2);altBilgi(ctx,s);}};
 }
 /*MOTOR-SON*/
 (function(){
@@ -767,7 +898,7 @@ try{
 
 <!-- ÖZET -->
 <section id="t-kesfet" class="hidden">
-  <div class="seg" id="kSekme"><button data-k="ara" class="on">Ara</button><button data-k="vit">Vitrinim</button><button data-k="site">Siteler</button><button data-k="kut">Kütüphane</button></div>
+  <div class="seg" id="kSekme"><button data-k="ara" class="on">Ara</button><button data-k="vit">Vitrinim</button><button data-k="kut">Kütüphane</button></div>
   <div id="kAraBolum">
     <div class="kart">
       <div class="arama"><input id="kSorgu" type="search" placeholder="örn. telefon tutucu, saksı, ejderha" enterkeyhint="search" autocomplete="off"><button class="btn kucuk" id="kAraBtn">Ara</button></div>
@@ -869,92 +1000,76 @@ try{
 
 <!-- AYARLAR -->
 <section id="t-ayar" class="hidden">
-  <div class="kart">
+  <p class="gbas">Atölye</p>
+  <div class="grup">
     <button class="menu-btn" data-git="mak"><svg class="ic"><use href="#i-yazici"/></svg><span class="gov">Yazıcılarım<small>Fiyat, ömür, parçalar, güç</small></span><svg class="ic k"><use href="#i-ileri"/></svg></button>
     <button class="menu-btn" data-git="mal"><svg class="ic"><use href="#i-makara"/></svg><span class="gov">Filament türleri<small>Hata oranı, aşındırma, kg fiyatı</small></span><svg class="ic k"><use href="#i-ileri"/></svg></button>
   </div>
-  <div class="kart">
-    <h2>Görünüm</h2>
-    <div class="seg" id="sTema"><button data-tema="sistem" class="on">Telefona göre</button><button data-tema="acik">Açık</button><button data-tema="koyu">Koyu</button></div>
+  <p class="gbas">Görünüm</p>
+  <div class="grup gpad"><div class="seg" id="sTema"><button data-tema="sistem" class="on">Telefona göre</button><button data-tema="acik">Açık</button><button data-tema="koyu">Koyu</button></div></div>
+  <p class="gbas">Fiyat ve kâr</p>
+  <div class="grup">
+    <div class="ir"><label for="sKar">Kâr payı</label><span class="iv"><input id="sKar" type="number" inputmode="decimal"><i>%</i></span></div>
+    <div class="ir"><label for="sMinKar">En az kâr</label><span class="iv"><input id="sMinKar" type="number" inputmode="decimal"><i>TL</i></span></div>
+    <div class="ir"><label for="sMinKarYuzde">En az kâr, maliyetin</label><span class="iv"><input id="sMinKarYuzde" type="number" inputmode="decimal"><i>%</i></span></div>
+    <div class="ir"><label for="sKdv">KDV, fatura kesersen</label><span class="iv"><input id="sKdv" type="number" inputmode="decimal"><i>%</i></span></div>
   </div>
-  <div class="kart">
-    <h2>Genel</h2>
-    <div class="satir">
-      <div><label for="sKar">Kâr payı (%)</label><input id="sKar" type="number" inputmode="decimal"></div>
-      <div><label for="sFire">Defterde filament fire payı (%)</label><input id="sFire" type="number" inputmode="decimal"></div>
-    </div>
-    <div class="satir">
-      <div><label for="sSaatlik">İşçilik saat ücretin (TL)</label><input id="sSaatlik" type="number" inputmode="decimal"></div>
-      <div><label for="sEmek">Hazırlık emeği saat ücreti (TL)</label><input id="sEmek" type="number" inputmode="decimal"></div>
-    </div>
-    <div class="satir">
-      <div><label for="sMinKar">En az kâr (TL)</label><input id="sMinKar" type="number" inputmode="decimal"></div>
-      <div><label for="sMinKarYuzde">En az kâr (maliyetin %)</label><input id="sMinKarYuzde" type="number" inputmode="decimal"></div>
-    </div>
-    <p class="not">Kârın bu ikisinin büyüğünden azsa uygulama onu kâr saymaz, "yetersiz kâr" diye kırmızı gösterir. Küçük kârı görünmeyen giderler yer.</p>
-    <div class="satir">
-      <div><label for="sHazirlik">Hazırlık süresi, varsayılan (dk)</label><input id="sHazirlik" type="number" inputmode="numeric"></div>
-      <div><label for="sSonIslem">Son işlem süresi, varsayılan (dk)</label><input id="sSonIslem" type="number" inputmode="numeric"></div>
-    </div>
-    <div class="satir">
-      <div><label for="sSarf">Sarf (yapıştırıcı, alkol) TL/baskı</label><input id="sSarf" type="number" inputmode="decimal"></div>
-      <div><label for="sAz">Az stok uyarısı (gram)</label><input id="sAz" type="number" inputmode="numeric"></div>
-    </div>
-    <p class="kaynak" id="sSarfKaynak"></p>
-    <div class="satir">
-      <div><label for="sPaket">Paketleme, poşet, etiket (TL/iş)</label><input id="sPaket" type="number" inputmode="decimal"></div>
-      <div><label for="sKdv">Fatura kesersen KDV (%)</label><input id="sKdv" type="number" inputmode="decimal"></div>
-    </div>
-    <p class="not">Hesapta hatalı baskı payı baskının zorluğuna göre alınır (kolay %10, orta %15, zor %20); Ayarlar &gt; Filament türleri &gt; Baskı zorluğu'ndan değiştirebilirsin. Defterdeki fire payı, işi deftere yazarken stoktan düşülecek fazladır. Hazırlık emeği saat ücreti hazırlık ve son işlem dakikalarına uygulanır.</p>
+  <p class="gnot">Kârın bu iki en az kâr tutarının büyüğünden azsa uygulama onu "yetersiz kâr" diye kırmızı gösterir.</p>
+  <p class="gbas">İşçilik ve süreler</p>
+  <div class="grup">
+    <div class="ir"><label for="sSaatlik">İşçilik saat ücretin</label><span class="iv"><input id="sSaatlik" type="number" inputmode="decimal"><i>TL</i></span></div>
+    <div class="ir"><label for="sEmek">Hazırlık emeği saat ücreti</label><span class="iv"><input id="sEmek" type="number" inputmode="decimal"><i>TL</i></span></div>
+    <div class="ir"><label for="sHazirlik">Hazırlık süresi</label><span class="iv"><input id="sHazirlik" type="number" inputmode="numeric"><i>dk</i></span></div>
+    <div class="ir"><label for="sSonIslem">Son işlem süresi</label><span class="iv"><input id="sSonIslem" type="number" inputmode="numeric"><i>dk</i></span></div>
   </div>
-  <div class="kart">
-    <h2>Teklif bilgilerin</h2>
-    <label for="sIsletme">İşletme adın (teklif ve özetlerde görünür)</label>
-    <input id="sIsletme" placeholder="örn. Art'st Studio">
-    <label>Logon (tekliflerde sağ üstte görünür)</label>
-    <div class="logoon"><img id="sLogoRes" class="hidden" alt="Logo"><div class="btnlar" style="flex:1;margin:0"><button class="btn duz kucuk" id="sLogoSec"><svg class="ic k"><use href="#i-galeri"/></svg>Logo seç</button><button class="btn sil kucuk hidden" id="sLogoSil">Kaldır</button></div></div>
-    <div class="satir">
-      <div><label for="sTel">Telefon (teklifte görünür)</label><input id="sTel" type="tel" placeholder="isteğe bağlı"></div>
-      <div><label for="sInsta">Instagram adın</label><input id="sInsta" placeholder="isteğe bağlı"></div>
-    </div>
-    <label for="sTeklifGun">Teklif kaç gün geçerli</label>
-    <input id="sTeklifGun" type="number" inputmode="numeric">
-    <label for="sTahminPay">Hızlı tahminde güvenlik payı (%)</label>
-    <input id="sTahminPay" type="number" inputmode="numeric">
+  <p class="gnot">Süreler yeni hesaplarda başlangıç değeri olarak gelir.</p>
+  <p class="gbas">Sarf ve stok</p>
+  <div class="grup">
+    <div class="ir"><label for="sSarf">Sarf malzemesi, baskı başına</label><span class="iv"><input id="sSarf" type="number" inputmode="decimal"><i>TL</i></span></div>
+    <div class="ir"><label for="sPaket">Paketleme, iş başına</label><span class="iv"><input id="sPaket" type="number" inputmode="decimal"><i>TL</i></span></div>
+    <div class="ir"><label for="sFire">Defterde fire payı</label><span class="iv"><input id="sFire" type="number" inputmode="decimal"><i>%</i></span></div>
+    <div class="ir"><label for="sAz">Az stok uyarısı</label><span class="iv"><input id="sAz" type="number" inputmode="numeric"><i>g</i></span></div>
   </div>
-  <div class="kart">
-    <h2>Hatırlatmalar</h2>
-    <div class="ayar-satir"><span class="gov">Parası alınmayan işleri hatırlat<small>Telefonuna bildirim gelir.</small></span><span class="anahtar"><input type="checkbox" id="hAcik"><span></span></span></div>
+  <p class="kaynak gnot" id="sSarfKaynak"></p>
+  <p class="gnot">Hatalı baskı payı baskının zorluğuna göre alınır; Filament türleri bölümünden değiştirebilirsin. Defterdeki fire payı, işi yazarken stoktan düşülecek fazladır.</p>
+  <p class="gbas">Teklif bilgilerin</p>
+  <div class="grup">
+    <div class="ir"><label for="sIsletme">İşletme adı</label><span class="iv"><input id="sIsletme" placeholder="örn. Art'st Studio"></span></div>
+    <div class="ir"><span class="irad">Logo</span><span class="logoon"><img id="sLogoRes" class="hidden" alt="Logo"><button class="btn duz kucuk" id="sLogoSec"><svg class="ic k"><use href="#i-galeri"/></svg>Logo seç</button><button class="btn sil kucuk hidden" id="sLogoSil">Kaldır</button></span></div>
+    <div class="ir"><label for="sTel">Telefon</label><span class="iv"><input id="sTel" type="tel" placeholder="isteğe bağlı"></span></div>
+    <div class="ir"><label for="sInsta">Instagram</label><span class="iv"><input id="sInsta" placeholder="isteğe bağlı"></span></div>
+    <div class="ir"><label for="sTeklifGun">Teklif geçerliliği</label><span class="iv"><input id="sTeklifGun" type="number" inputmode="numeric"><i>gün</i></span></div>
+    <div class="ir"><label for="sTahminPay">Hızlı tahmin güvenlik payı</label><span class="iv"><input id="sTahminPay" type="number" inputmode="numeric"><i>%</i></span></div>
+  </div>
+  <p class="gnot">İşletme adın, logon ve telefonun tekliflerde görünür.</p>
+  <p class="gbas">Hatırlatmalar</p>
+  <div class="grup">
+    <div class="ir"><span class="irad">Parası alınmayan işler<small>Telefonuna bildirim gelir</small></span><span class="anahtar"><input type="checkbox" id="hAcik" aria-label="Parası alınmayan işleri hatırlat"><span></span></span></div>
     <div id="hAyar">
-      <label>Ne zaman</label>
-      <div class="seg" id="hMod"><button data-h="gun" class="on">İşten belli gün sonra</button><button data-h="aysonu">Ay sonunda</button></div>
-      <div class="satir">
-        <div id="hGunWrap"><label for="hGun">Kaç gün sonra</label><input id="hGun" type="number" inputmode="numeric"></div>
-        <div><label for="hSaat">Saat kaçta</label><select id="hSaat"></select></div>
-      </div>
+      <div class="ir gpad"><div class="seg" id="hMod" style="flex:1"><button data-h="gun" class="on">İşten belli gün sonra</button><button data-h="aysonu">Ay sonunda</button></div></div>
+      <div class="ir" id="hGunWrap"><label for="hGun">Kaç gün sonra</label><span class="iv"><input id="hGun" type="number" inputmode="numeric"><i>gün</i></span></div>
+      <div class="ir"><label for="hSaat">Saat</label><span class="iv"><select id="hSaat"></select></span></div>
     </div>
-    <div class="ayar-satir" style="margin-top:8px"><span class="gov">Yazıcı bakım zamanı gelince hatırlat</span><span class="anahtar"><input type="checkbox" id="hBakim"><span></span></span></div>
-    <p class="not" id="hNot"></p>
+    <div class="ir"><span class="irad">Yazıcı bakım zamanı</span><span class="anahtar"><input type="checkbox" id="hBakim" aria-label="Yazıcı bakım zamanı gelince hatırlat"><span></span></span></div>
   </div>
-  <div class="kart">
-    <h2>Yapay zekâ önerisi (isteğe bağlı)</h2>
-    <p class="not" id="yzDurum"></p>
+  <p class="gnot" id="hNot"></p>
+  <p class="gbas">Yapay zekâ (isteğe bağlı)</p>
+  <div class="grup gpad">
+    <p class="not" id="yzDurum" style="margin-top:0"></p>
     <label for="yzKey">Google Gemini anahtarın</label>
     <input id="yzKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Anahtarı buraya yapıştır">
     <div class="btnlar"><button class="btn kucuk" id="yzKaydet">Kaydet</button><button class="btn duz kucuk" id="yzDeneBtn">Anahtarı dene</button><button class="btn duz kucuk" id="yzSil">Anahtarı sil</button></div>
-    <p class="not">Anahtarı Google AI Studio'da (aistudio.google.com) kendi hesabınla ücretsiz oluşturabilirsin. Anahtar sadece bu telefonda saklanır, yedeğe de girmez. Kimseyle paylaşma.</p>
   </div>
-  <div class="kart">
-    <h2>Yedek</h2>
-    <p class="not">Defterin, müşterilerin, stoğun, gelir-giderin, ayarların ve iş fotoğrafların tek dosyaya yazılır. Dosyayı Drive'a ya da WhatsApp'ta kendine gönderebilirsin.</p>
-    <div class="btnlar">
-      <button class="btn kucuk" id="expBtn"><svg class="ic k"><use href="#i-yedek"/></svg>Yedek al</button>
-      <button class="btn duz kucuk" id="impBtn"><svg class="ic k"><use href="#i-yukle"/></svg>Yedekten geri yükle</button>
-    </div>
-    <p class="not" id="yedekNot"></p>
+  <p class="gnot">Anahtarı Google AI Studio'da (aistudio.google.com) kendi hesabınla ücretsiz oluşturabilirsin. Anahtar sadece bu telefonda saklanır, yedeğe de girmez. Kimseyle paylaşma.</p>
+  <p class="gbas">Yedek</p>
+  <div class="grup">
+    <button class="menu-btn" id="expBtn"><svg class="ic"><use href="#i-yedek"/></svg><span class="gov">Yedek al</span><svg class="ic k"><use href="#i-ileri"/></svg></button>
+    <button class="menu-btn" id="impBtn"><svg class="ic"><use href="#i-yukle"/></svg><span class="gov">Yedekten geri yükle</span><svg class="ic k"><use href="#i-ileri"/></svg></button>
   </div>
+  <p class="gnot">Defterin, müşterilerin, stoğun, gelir-giderin, ayarların ve iş fotoğrafların tek dosyaya yazılır. Dosyayı Drive'a ya da WhatsApp'ta kendine gönderebilirsin.</p>
+  <p class="gnot" id="yedekNot"></p>
   <details class="gelismis" id="gelismis">
-    <summary>Gelişmiş ayarlar<small>Model sitesi anahtarları, yazıcıya gönderme, uygulama güncellemesi, elektrik tarifesi</small></summary>
+    <summary>Gelişmiş<small>Elektrik, güncelleme, yazıcıya gönderme, site anahtarları</small></summary>
   <div class="kart">
     <h2>Model sitesi anahtarları</h2>
     <p class="not" style="margin-top:2px">İsteğe bağlı. Her sitenin geliştirici sayfasından kendi hesabınla alırsın. Sadece bu telefonda saklanır, yedeğe girmez, kimseye gönderilmez.</p>
@@ -1091,12 +1206,21 @@ try{
 <nav id="nav">
   <button data-t="hesap" class="on" aria-label="Hesapla"><svg class="ic"><use href="#i-hesap"/></svg><span class="nad">Hesapla</span></button>
   <button data-t="defter" aria-label="Defter"><svg class="ic"><use href="#i-defter"/></svg><span class="nad">Defter</span><span class="rozet hidden" id="rozetDefter"></span></button>
-  <button data-t="musteri" aria-label="Müşteriler"><svg class="ic"><use href="#i-musteri"/></svg><span class="nad">Müşteri</span></button>
-  <button class="orta" id="navArti" aria-label="Hızlı tahmin"><svg class="ic"><use href="#i-arti"/></svg></button>
-  <button data-t="atolye" aria-label="Atölye"><svg class="ic"><use href="#i-atolye"/></svg><span class="nad">Atölye</span><span class="rozet hidden" id="rozetAtolye"></span></button>
+  <button class="orta" id="navArti" aria-label="Hızlı işlemler" aria-expanded="false"><svg class="ic"><use href="#i-arti"/></svg><span class="rozet nokta hidden" id="rozetArti"></span></button>
   <button data-t="pazar" aria-label="Pazar"><svg class="ic"><use href="#i-pazar"/></svg><span class="nad">Pazar</span><span class="rozet hidden" id="rozetPazar"></span></button>
   <button data-t="kesfet" aria-label="Keşfet"><svg class="ic"><use href="#i-kesfet"/></svg><span class="nad">Keşfet</span></button>
 </nav>
+<!-- ARTI MENÜSÜ: sık işler tek dokunuşta -->
+<div id="hm" aria-hidden="true">
+  <div class="hmIzgara" role="menu">
+    <button data-hm="tahmin" role="menuitem"><span class="hmDaire r1"><svg class="ic"><use href="#i-kamera"/></svg></span><b>Hızlı tahmin</b><small>Ölçüyle fiyatı hemen gör</small></button>
+    <button data-hm="dosya" role="menuitem"><span class="hmDaire r2"><svg class="ic"><use href="#i-yukle"/></svg></span><b>Dosyadan hesap</b><small>STL, 3MF ya da G-code</small></button>
+    <button data-hm="is" role="menuitem"><span class="hmDaire r3"><svg class="ic"><use href="#i-defter"/></svg></span><b>Yeni iş</b><small>Deftere iş yaz</small></button>
+    <button data-hm="makara" role="menuitem"><span class="hmDaire r4"><svg class="ic"><use href="#i-makara"/></svg></span><b>Makara ekle</b><small>Filament stoğuna ekle</small></button>
+    <button data-hm="musteri" role="menuitem"><span class="hmDaire r5"><svg class="ic"><use href="#i-musteri"/></svg></span><b>Müşteriler</b><small>Kim ne aldı, kim borçlu</small></button>
+    <button data-hm="atolye" role="menuitem"><span class="hmDaire r6"><svg class="ic"><use href="#i-atolye"/></svg><span class="rozet hidden" id="rozetAtolye"></span></span><b>Atölye</b><small>Stok ve yazıcı bakımı</small></button>
+  </div>
+</div>
 
 <!-- ALT SAYFALAR -->
 <div id="ortu">
@@ -1393,7 +1517,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 16;
+const UI_SURUM = 17;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -1547,17 +1671,28 @@ function git(t) {
   $("ustBaslik").textContent = BASLIK[t][0]; $("ustAlt").textContent = BASLIK[t][1];
   $("ayarBtn").classList.toggle("on", t === "ayar" || t === "mak" || t === "mal");
   $("ozetBtn").classList.toggle("on", t === "ozet");
-  $("geriBtn").classList.toggle("hidden", t !== "mak" && t !== "mal");
+  $("geriBtn").classList.toggle("hidden", !["mak", "mal", "musteri", "atolye"].includes(t));
   ({ hesap: fillForm, defter: renderDefter, musteri: renderMusteriler, atolye: renderAtolye, ozet: renderKasa, kesfet: kesfetCiz, pazar: pazarCiz, ayar: renderSettings, mak: renderMachines, mal: renderMats })[t]();
   window.scrollTo(0, 0);
 }
-$("nav").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "navArti") { hzAc(); return; } if (b.dataset.t) git(b.dataset.t); };
+function hmAc(ac) {
+  $("hm").classList.toggle("acik", ac); $("hm").setAttribute("aria-hidden", ac ? "false" : "true");
+  $("navArti").classList.toggle("acik", ac); $("navArti").setAttribute("aria-label", ac ? "Menüyü kapat" : "Hızlı işlemler"); $("navArti").setAttribute("aria-expanded", ac ? "true" : "false");
+}
+const hmAcik = () => $("hm").classList.contains("acik");
+$("nav").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "navArti") { hmAc(!hmAcik()); return; } hmAc(false); if (b.dataset.t) git(b.dataset.t); };
+$("hm").onclick = e => {
+  const b = e.target.closest("[data-hm]"); hmAc(false); if (!b) return;
+  ({ tahmin: () => hzAc(), dosya: () => { git("hesap"); $("dosyaAc").click(); }, is: () => { git("defter"); $("dYeni").click(); },
+     makara: () => { git("atolye"); $("sYeni").click(); }, musteri: () => git("musteri"), atolye: () => git("atolye") })[b.dataset.hm]();
+};
 $("ayarBtn").onclick = () => git("ayar");
 $("ozetBtn").onclick = () => git("ozet");
-$("geriBtn").onclick = () => git("ayar");
+$("geriBtn").onclick = () => git(ekran === "mak" || ekran === "mal" ? "ayar" : "hesap");
 document.addEventListener("click", e => { const b = e.target.closest("[data-git]"); if (b) git(b.dataset.git); });
 window.geriBas = () => {
   if ($("diyalog").classList.contains("acik")) { dyKapat($("dyGirdi").classList.contains("hidden") ? false : null); return; }
+  if (hmAcik()) { hmAc(false); return; }
   if (acikSayfa) { sayfaKapat(); return; }
   if (ekran === "mak" || ekran === "mal") { git("ayar"); return; }
   if (ekran !== "hesap") { git("hesap"); return; }
@@ -1567,7 +1702,7 @@ function rozetler() {
   const borc = D.defter.filter(x => isBorc(x) > 0).length;
   $("rozetDefter").textContent = borc; $("rozetDefter").classList.toggle("hidden", !borc);
   const uyari = D.stok.filter(s => { const k = stokKalan(s); return k > 0 && k < n(D.s.azStok); }).length + bakimGelenler().length;
-  $("rozetAtolye").textContent = uyari; $("rozetAtolye").classList.toggle("hidden", !uyari);
+  $("rozetAtolye").textContent = uyari; $("rozetAtolye").classList.toggle("hidden", !uyari); $("rozetArti").classList.toggle("hidden", !uyari);
 }
 
 /* ---------- HESAPLA ---------- */
@@ -2457,11 +2592,11 @@ function renderSettings() {
   $("sTahminPay").value = n(D.s.tahminPay); $("sTel").value = D.s.tel || ""; $("sInsta").value = D.s.insta || ""; $("sTeklifGun").value = n(D.s.teklifGun) || 7;
   $("hAcik").checked = D.s.hatirlat == 1; $("hBakim").checked = D.s.bakimHatirlat == 1;
   segSec("hMod", "h", D.s.hatirlatMod); $("hGun").value = D.s.hatirlatGun; $("hSaat").value = D.s.hatirlatSaat;
-  $("hAyar").classList.toggle("hidden", D.s.hatirlat != 1); $("hGunWrap").style.visibility = D.s.hatirlatMod === "gun" ? "visible" : "hidden";
+  $("hAyar").classList.toggle("hidden", D.s.hatirlat != 1); $("hGunWrap").classList.toggle("hidden", D.s.hatirlatMod !== "gun");
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.7.7 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm 1.7.8 · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -4086,6 +4221,8 @@ function siteListesi() {
 }
 const anahtarVar = id => id === "thingiverse" ? !!anah("tvToken") : id === "mmf" ? !!anah("mmfKey") : id === "cults" ? !!(anah("cultsUser") && anah("cultsKey")) : true;
 const siteUrl = (k, q) => k.ara.indexOf("{q}") < 0 ? k.ara : k.ara.replace("{q}", encodeURIComponent(q || "").replace(/%20/g, "+"));
+/* Site listesi kullanıcıya gösterilmez (Ati'nin isteği); arama arka planda bu kaynaklarla çalışır. */
+const SITE_LISTESI_GORUNSUN = false;
 /* Uygulamanın kendi aramasına bağlanamayan siteler: önce resimli arama sayfası olanlar. */
 const DIGER_SIRA = ["printables", "makerworld", "thangs", "thingiverse", "cults", "mmf", "yeggi", "printables_store", "cgtrader", "etsy", "grabcad", "printables_lib", "crealitycloud", "free3d", "tinkercad", "creazilla", "printpal", "youmagine", "stlfinder", "turbosquid", "3dexport", "gambody", "fab365", "pinshape", "nasa", "smithsonian", "patreon3d"];
 function digerSiteler() {
@@ -4122,7 +4259,7 @@ const tirnak = L => L.map(x => `“${x}”`).join(", ");
 let kBekleyen = false, kTumu = false;
 async function kYukle(devam) {
   if (kYukleniyor) { if (!devam) kBekleyen = true; return; }
-  if (!var_("webIstek")) { $("kDurum").textContent = "Uygulama içinde arama için Layerly 1.7'yi kur. Aşağıdan siteleri açabilirsin."; sonucCiz(); return; }
+  if (!var_("webIstek")) { $("kDurum").textContent = "Uygulama içinde arama için Layerly'nin son sürümünü kur."; sonucCiz(); return; }
   kYukleniyor = true; $("kAraBtn").disabled = true;
   const op = { sira: kSirala, ucret: kFiltre.ucret };
   let isler;
@@ -4176,15 +4313,15 @@ function sonucCiz() {
   $("kSiteCips").innerHTML = siteler.length < 2 ? "" : [["hepsi", "Hepsi"]].concat(siteler.map(s => [s, kisaAd(s)])).map(([s, a]) => `<button data-ks="${s}" class="${f.site === s ? "on" : ""}">${esc(a)}</button>`).join("");
   const kart = x => `<button class="kkart" data-k="${kSonuc.indexOf(x)}"><div class="kres">${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<img src="${esc(x.gorsel)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="kyok" aria-hidden="true">${ic("galeri")}</div>${x.fiyat ? `<span class="kfiyat">${esc(String(x.fiyat).slice(0, 14))}</span>` : `<span class="kfiyat">${x.ucretsiz ? "Ücretsiz" : "Ücretli"}</span>`}</div><div class="kad">${esc(String(x.baslik || "").slice(0, 90))}</div><div class="kmeta">${esc(kisaAd(x.site) + (x.yazar ? " · " + String(x.yazar).slice(0, 24) : ""))}</div>${x.begeni ? `<span class="kbeg">${sayiKisa(x.begeni)} beğeni</span>` : x.goruntu ? `<span class="kbeg">${sayiKisa(x.goruntu)} görüntülenme</span>` : ""}</button>`;
   const D2 = digerSiteler(), daha = kDevam.some(d => d.devam);
-  const bos = kYukleniyor ? "" : kSonuc.length ? `<p class="not">Bu filtrede sonuç yok.</p>` : kSorgu ? `<p class="not">Uygulamanın içinde sonuç bulunamadı. Yukarıdaki önerileri ya da aşağıdaki siteleri dene.</p>`
-    : kFiltre.ucret === "ucretli" ? `<p class="not">Ücretli modeller için aşağıdaki siteleri aç; ödeme her zaman satıcının sayfasında yapılır.</p>` : "";
+  const bos = kYukleniyor ? "" : kSonuc.length ? `<p class="not">Bu filtrede sonuç yok.</p>` : kSorgu ? `<p class="not">Sonuç bulunamadı. Başka bir kelimeyle ya da yukarıdaki önerilerle dene.</p>`
+    : kFiltre.ucret === "ucretli" ? `<p class="not">Şu an gösterilecek ücretli model yok.</p>` : "";
   const ana = !kSorgu && !kTumu, fo = $("kFiltreOzet");
   if (fo) fo.textContent = "Filtrele ve sırala" + [f.ucret !== "hepsi" ? (f.ucret === "ucretli" ? "Ücretli" : "Ücretsiz") : "", kSirala !== "begeni" ? $("kSirala").selectedOptions[0].textContent : "", f.ticari ? "Satılabilir" : ""].filter(Boolean).map(x => " · " + x).join("");
   $("kPromoAlan").classList.toggle("hidden", !!kSorgu);
   const bas = kSorgu ? "" : `<div class="kbasrow"><h3>${kSirala === "yeni" ? "En yeni modeller" : "En popüler modeller"}</h3>${ana ? `<button class="yazibtn" id="kTumuBtn">Tümünü gör</button>` : `<button class="yazibtn" id="kTumuBtn">Kısalt</button>`}</div>`;
   $("kSonuclar").innerHTML = (L.length ? bas + (ana ? `<div class="kgrid yatay">${L.map(kart).join("")}${daha && !kYukleniyor ? `<button class="kdaha" id="kDahaBtn">${ic("ileri")}Daha fazla</button>` : ""}</div>` : `<div class="kgrid">${L.map(kart).join("")}</div>`) : bos)
     + (!ana && daha && !kYukleniyor ? `<button class="btn duz" id="kDahaBtn">Daha fazla göster</button>` : "")
-    + (D2.length ? `<p class="kbaslik">${kSorgu ? `Diğer sitelerde “${esc(kSorguEn || kSorgu)}”` : "Diğer sitelerdeki modeller"}</p><div class="ksiteler">${D2.map(k => `<button class="ksite" data-site="${k.id}">${esc(kisaAd(k.id))}</button>`).join("")}</div>
+    + (SITE_LISTESI_GORUNSUN && D2.length ? `<p class="kbaslik">${kSorgu ? `Diğer sitelerde “${esc(kSorguEn || kSorgu)}”` : "Diğer sitelerdeki modeller"}</p><div class="ksiteler">${D2.map(k => `<button class="ksite" data-site="${k.id}">${esc(kisaAd(k.id))}</button>`).join("")}</div>
       <p class="not">Bu siteler kendi sayfalarıyla, resimleriyle uygulamanın içinde açılır. Giriş yapman gerekirse bir kez yaparsın; sitede indirdiğin model dosyası Kütüphanem'e kendiliğinden kaydedilir.</p>` : "");
 }
 /* Model sayfası: büyük resim, bilgiler, İndir. */

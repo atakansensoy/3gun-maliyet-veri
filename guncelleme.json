@@ -1,7 +1,7 @@
 {
- "versionCode": 16,
- "versionName": "1.7.7",
+ "versionCode": 17,
+ "versionName": "1.7.8",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "c4af9f52246ece3af4d1839803d3d2e7fa313c693d86e4bd2be2b5b8d4be4a30",
- "notlar": "Hesap ekranındaki Gelişmiş bölümü ilk açılışta bozuk görünüyordu, düzeltildi. Yazıcı ayarlarındaki Gelişmiş bölümü ve çok renk satırları da düzeldi. Kayıtların aynen kalır."
+ "sha256": "b127db3208ca1c7ee1324f7ebc5072abd54445c0c10f96016f4e2ef45e43b787",
+ "notlar": "Sade, iPhone tarzı yeni görünüm; 4 sekme ve ortada artı menüsü; Ayarlar baştan düzenlendi; açılış animasyonu yenilendi."
 }
