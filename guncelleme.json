@@ -1,7 +1,7 @@
 {
- "versionCode": 12,
- "versionName": "1.7.3",
+ "versionCode": 13,
+ "versionName": "1.7.4",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "2a1fbc63a1d09f51606bfedfbb0a64a92281ba646ee8e7b2788d02d40ec78cb2",
- "notlar": "Yeni Pazar bölümü hazırlandı: 3D baskı yaptırmak isteyenler talep açacak, yazıcısı olanlar bu taleplere yazacak. Sunucu açılınca kendiliğinden devreye girer; o zamana kadar \"yakında\" yazar. Hesaplama, Defter, Keşfet ve Vitrinim aynen yerinde, kayıtların aynen kalır."
+ "sha256": "b60ed55b15ef6e361f977799ac3237acf70a369863b60382f1bb611b703e2ca2",
+ "notlar": "Pazar bölümüne Üreticiler sayfası eklendi: yazıcısı olanları gör, profiline bak, isteğini doğrudan yaz. İş bitince müşteri ve üretici birbirini 1-5 yıldızla puanlar. Ödeme ve kargonun uygulama dışında olduğu her adımda açıkça yazıyor. Ayarlar'a Gizlilik bölümü eklendi. Kayıtların aynen kalır."
 }

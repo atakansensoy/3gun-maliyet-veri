@@ -8,6 +8,8 @@ const PORT = +process.env.PORT || 8787;
 const DIZIN = process.env.VERI_DIZIN || path.join(__dirname, "veri");
 const FOTO = path.join(DIZIN, "foto");
 const KOKEN = (process.env.IZINLI_KOKEN || "https://appassets.androidplatform.net,https://layerly.artststudio.com,https://layerly.com,https://www.layerly.com").split(",").map(s => s.trim()).filter(Boolean);
+/* İleride işe bağlanınca kullanılabilecek iç ayar; şu an 0 ve hiçbir yerde gösterilmez. */
+const KOMISYON_ORANI = 0;
 const GUN = 86400000, TALEP_OMUR = 30 * GUN, OTURUM_OMUR = 180 * GUN;
 const SEHIRLER_MAX = 40, MALZEME = ["PLA", "PETG", "ABS", "TPU", "Reçine", "Fark etmez"];
 fs.mkdirSync(FOTO, { recursive: true });
@@ -26,7 +28,14 @@ CREATE TABLE IF NOT EXISTS mesaj(id INTEGER PRIMARY KEY, talep_id INTEGER NOT NU
 CREATE TABLE IF NOT EXISTS sikayet(id INTEGER PRIMARY KEY, tur TEXT NOT NULL CHECK(tur IN('talep','kullanici')), hedef_id INTEGER NOT NULL, sikayetci_id INTEGER NOT NULL, neden TEXT NOT NULL,
   durum TEXT NOT NULL DEFAULT 'yeni', olustu INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS i_talep_durum ON talep(durum, olustu);
-CREATE INDEX IF NOT EXISTS i_mesaj ON mesaj(talep_id, uretici_id, id);`);
+CREATE INDEX IF NOT EXISTS i_mesaj ON mesaj(talep_id, uretici_id, id);
+CREATE TABLE IF NOT EXISTS puan(id INTEGER PRIMARY KEY, talep_id INTEGER NOT NULL REFERENCES talep(id) ON DELETE CASCADE, veren_id INTEGER NOT NULL REFERENCES kullanici(id) ON DELETE CASCADE,
+  alan_id INTEGER NOT NULL REFERENCES kullanici(id) ON DELETE CASCADE, yildiz INTEGER NOT NULL CHECK(yildiz BETWEEN 1 AND 5), yorum TEXT NOT NULL DEFAULT '', olustu INTEGER NOT NULL,
+  UNIQUE(talep_id, veren_id, alan_id));
+CREATE INDEX IF NOT EXISTS i_puan_alan ON puan(alan_id, id);`);
+/* eski veritabanına yeni sütunlar */
+for (const [t, c] of [["kullanici", "hakkinda TEXT NOT NULL DEFAULT ''"], ["kullanici", "malzemeler TEXT NOT NULL DEFAULT ''"], ["talep", "hedef_uretici_id INTEGER"]])
+  try { db.exec(`ALTER TABLE ${t} ADD COLUMN ${c}`); } catch (e) { if (!/duplicate column/i.test(e.message)) throw e; }
 
 const q = sql => db.prepare(sql);
 const simdi = () => Date.now();
@@ -34,7 +43,8 @@ const hash = s => crypto.createHash("sha256").update(s).digest("hex");
 function sifreOzet(sifre, tuz) { return crypto.scryptSync(sifre, tuz, 64).toString("hex"); }
 function hata(kod, mesaj) { const e = new Error(mesaj); e.kod = kod; return e; }
 const metin = (v, en, ad, zorunlu = true) => { const s = String(v ?? "").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim(); if (zorunlu && !s) throw hata(400, ad + " boş olamaz."); if (s.length > en) throw hata(400, ad + " çok uzun."); return s; };
-const kKamu = k => k && { id: k.id, ad: k.ad, sehir: k.sehir, tur: k.tur, durum: k.durum };
+const kKamu = k => k && Object.assign({ id: k.id, ad: k.ad, sehir: k.sehir, tur: k.tur, durum: k.durum, hakkinda: k.hakkinda || "", malzemeler: (k.malzemeler || "").split(",").filter(Boolean) }, puanOzet(k.id));
+function puanOzet(id) { const r = db.prepare(`SELECT AVG(yildiz) o, COUNT(*) c FROM puan WHERE alan_id=?`).get(id); return { puan: r.c ? Math.round(r.o * 10) / 10 : 0, puanSayisi: r.c }; }
 
 /* ---- hız sınırı (IP ve kullanıcı başına, bellekte) ---- */
 const kova = new Map();
@@ -80,13 +90,14 @@ function fotoKaydet(b64) {
 function talepJson(t, k) {
   const m = q(`SELECT ad, sehir FROM kullanici WHERE id=?`).get(t.musteri_id) || {};
   const o = { id: t.id, baslik: t.baslik, aciklama: t.aciklama, olcu: t.olcu, adet: t.adet, malzeme: t.malzeme, sehir: t.sehir, foto: t.foto ? "/foto/" + t.foto : "",
-    durum: t.durum, olustu: t.olustu, kapanmaNedeni: t.kapanma_nedeni, musteri: m.ad || "", musteriId: t.musteri_id, benim: !!k && k.id === t.musteri_id };
+    durum: t.durum, olustu: t.olustu, kapanmaNedeni: t.kapanma_nedeni, musteri: m.ad || "", musteriId: t.musteri_id, hedefUreticiId: t.hedef_uretici_id || 0, benim: !!k && k.id === t.musteri_id };
   if (k && k.id === t.musteri_id) o.konusmaSayisi = q(`SELECT COUNT(DISTINCT uretici_id) c FROM mesaj WHERE talep_id=?`).get(t.id).c;
   return o;
 }
 function talepGorebilir(t, k) {
   if (!t) return false;
   if (k && (k.tur === "yonetici" || k.id === t.musteri_id)) return true;
+  if (t.hedef_uretici_id && !(k && k.id === t.hedef_uretici_id)) return false;
   if (t.durum !== "acik" && !(k && q(`SELECT 1 FROM mesaj WHERE talep_id=? AND uretici_id=?`).get(t.id, k.id))) return false;
   return !!k && k.tur === "uretici";
 }
@@ -140,15 +151,19 @@ yol("POST", "/talep", (k, g) => {
   const baslik = metin(g.baslik, 80, "Başlık"), aciklama = metin(g.aciklama, 1500, "Açıklama"), olcu = metin(g.olcu, 80, "Ölçü", false), sehir = metin(g.sehir || k.sehir, SEHIRLER_MAX, "Şehir");
   sinir("talep:" + k.id, 5, GUN);
   const foto = fotoKaydet(g.foto);
-  const r = q(`INSERT INTO talep(musteri_id,baslik,aciklama,olcu,adet,malzeme,sehir,foto,durum,olustu,son_hareket) VALUES(?,?,?,?,?,?,?,?,'acik',?,?)`)
-    .run(k.id, baslik, aciklama, olcu, adet, malzeme, sehir, foto, simdi(), simdi());
+  let hedef = null;
+  if (g.hedef) { hedef = q(`SELECT * FROM kullanici WHERE id=? AND tur='uretici' AND durum='aktif'`).get(Math.floor(+g.hedef || 0)); if (!hedef) { if (foto) fs.rmSync(path.join(FOTO, foto), { force: true }); throw hata(404, "Bu üretici bulunamadı."); } }
+  const r = q(`INSERT INTO talep(musteri_id,baslik,aciklama,olcu,adet,malzeme,sehir,foto,durum,olustu,son_hareket,hedef_uretici_id) VALUES(?,?,?,?,?,?,?,?,'acik',?,?,?)`)
+    .run(k.id, baslik, aciklama, olcu, adet, malzeme, sehir, foto, simdi(), simdi(), hedef ? hedef.id : null);
+  /* üreticiye doğrudan istek: konuşma müşterinin ilk mesajıyla başlar */
+  if (hedef) q(`INSERT INTO mesaj(talep_id,uretici_id,gonderen_id,metin,olustu) VALUES(?,?,?,?,?)`).run(r.lastInsertRowid, hedef.id, k.id, "Yeni istek: " + baslik + "\n" + aciklama, simdi());
   return talepJson(q(`SELECT * FROM talep WHERE id=?`).get(r.lastInsertRowid), k);
 });
 yol("GET", "/talepler", (k, g, req, u) => {
   gerek(k);
   if (k.tur === "musteri") return { liste: q(`SELECT * FROM talep WHERE musteri_id=? ORDER BY id DESC LIMIT 100`).all(k.id).map(t => talepJson(t, k)) };
   const sehir = (u.searchParams.get("sehir") || "").trim(), malzeme = (u.searchParams.get("malzeme") || "").trim(), once = +u.searchParams.get("once") || 0;
-  let sql = `SELECT * FROM talep WHERE durum='acik'`, p = [];
+  let sql = `SELECT * FROM talep WHERE durum='acik' AND (hedef_uretici_id IS NULL OR hedef_uretici_id=?)`, p = [k.id];
   if (sehir) { sql += ` AND sehir=?`; p.push(sehir); }
   if (malzeme && MALZEME.includes(malzeme)) { sql += ` AND malzeme=?`; p.push(malzeme); }
   if (once) { sql += ` AND id<?`; p.push(once); }
@@ -184,7 +199,10 @@ yol("GET", "/talep/:id/mesaj/:uid", (k, g, req, u, p) => {
   const L = q(`SELECT id, gonderen_id, metin, olustu FROM mesaj WHERE talep_id=? AND uretici_id=? ORDER BY id LIMIT 500`).all(t.id, +p.uid);
   if (k.tur !== "yonetici") q(`UPDATE mesaj SET okundu=1 WHERE talep_id=? AND uretici_id=? AND gonderen_id<>? AND okundu=0`).run(t.id, +p.uid, k.id);
   const ur = q(`SELECT ad, sehir FROM kullanici WHERE id=?`).get(+p.uid) || {};
-  return { talep: talepJson(t, k), uretici: { id: +p.uid, ad: ur.ad || "", sehir: ur.sehir || "" }, liste: L.map(m => ({ id: m.id, benim: m.gonderen_id === k.id, metin: m.metin, olustu: m.olustu })) };
+  const karsiId = k.tur === "uretici" ? t.musteri_id : +p.uid, iki = konusmaIki(t.id, +p.uid);
+  const pm = k.tur !== "yonetici" && q(`SELECT yildiz, yorum FROM puan WHERE talep_id=? AND veren_id=? AND alan_id=?`).get(t.id, k.id, karsiId);
+  return { talep: talepJson(t, k), uretici: Object.assign({ id: +p.uid, ad: ur.ad || "", sehir: ur.sehir || "" }, puanOzet(+p.uid)), karsiId,
+    puanVerebilir: k.tur !== "yonetici" && t.durum === "kapali" && iki, puanim: pm ? { yildiz: pm.yildiz, yorum: pm.yorum } : null, liste: L.map(m => ({ id: m.id, benim: m.gonderen_id === k.id, metin: m.metin, olustu: m.olustu })) };
 });
 yol("POST", "/talep/:id/mesaj/:uid", (k, g, req, u, p) => {
   gerek(k); sinir("mesaj:" + k.id, 60, 3600000);
@@ -192,7 +210,7 @@ yol("POST", "/talep/:id/mesaj/:uid", (k, g, req, u, p) => {
   if (k.tur === "yonetici") throw hata(403, "Yönetici konuşmalara yazamaz.");
   const t = q(`SELECT * FROM talep WHERE id=?`).get(+p.id); konusmaYetki(k, t, +p.uid);
   const ilk = !q(`SELECT 1 FROM mesaj WHERE talep_id=? AND uretici_id=?`).get(t.id, +p.uid);
-  if (ilk && k.tur !== "uretici") throw hata(400, "Konuşmayı üretici başlatır.");
+  if (ilk && k.tur !== "uretici" && t.hedef_uretici_id !== +p.uid) throw hata(400, "Konuşmayı üretici başlatır.");
   if (t.durum !== "acik" && (ilk || t.durum !== "kapali")) throw hata(400, "Bu talep kapandı.");
   const m = metin(g.metin, 2000, "Mesaj");
   q(`INSERT INTO mesaj(talep_id,uretici_id,gonderen_id,metin,olustu) VALUES(?,?,?,?,?)`).run(t.id, +p.uid, k.id, m, simdi());
@@ -206,6 +224,52 @@ yol("GET", "/mesajlar", k => {
      FROM mesaj m JOIN talep t ON t.id=m.talep_id WHERE t.musteri_id=? OR m.uretici_id=? GROUP BY m.talep_id, m.uretici_id) g ORDER BY g.son_id DESC LIMIT 100`).all(k.id, k.id, k.id);
   return { liste: rows.map(r => { const karsi = q(`SELECT ad FROM kullanici WHERE id=?`).get(r.musteri_id === k.id ? r.uretici_id : r.musteri_id) || {};
     return { talepId: r.talep_id, ureticiId: r.uretici_id, baslik: r.baslik, karsi: karsi.ad || "", son: r.son, zaman: r.zaman, okunmamis: r.okunmamis }; }) };
+});
+
+/* puan: iş bitince (talep kapanınca) iki taraf birbirini 1-5 yıldızla puanlar */
+function konusmaIki(talepId, ureticiId) {
+  return !!q(`SELECT 1 FROM mesaj m JOIN talep t ON t.id=m.talep_id WHERE m.talep_id=? AND m.uretici_id=? AND m.gonderen_id=t.musteri_id`).get(talepId, ureticiId)
+    && !!q(`SELECT 1 FROM mesaj WHERE talep_id=? AND uretici_id=? AND gonderen_id=?`).get(talepId, ureticiId, ureticiId);
+}
+yol("POST", "/puan", (k, g) => {
+  gerek(k); if (k.tur === "yonetici") throw hata(403, "Yönetici puan veremez.");
+  sinir("puan:" + k.id, 30, GUN);
+  const t = q(`SELECT * FROM talep WHERE id=?`).get(Math.floor(+g.talep || 0)); if (!t) throw hata(404, "Talep bulunamadı.");
+  const alan = Math.floor(+g.alan || 0), uid = k.tur === "uretici" ? k.id : alan;
+  if (k.tur === "uretici" ? alan !== t.musteri_id : k.id !== t.musteri_id) throw hata(403, "Bu kişiyi puanlayamazsın.");
+  if (!konusmaIki(t.id, uid)) throw hata(403, "Sadece karşılıklı yazıştığın kişiyi puanlayabilirsin.");
+  if (t.durum !== "kapali") throw hata(400, "Puan, iş bitip talep kapandıktan sonra verilir.");
+  const yildiz = Math.floor(+g.yildiz || 0); if (yildiz < 1 || yildiz > 5) throw hata(400, "1 ile 5 arasında yıldız seç.");
+  const yorum = metin(g.yorum, 300, "Yorum", false);
+  q(`INSERT INTO puan(talep_id,veren_id,alan_id,yildiz,yorum,olustu) VALUES(?,?,?,?,?,?) ON CONFLICT(talep_id,veren_id,alan_id) DO UPDATE SET yildiz=excluded.yildiz, yorum=excluded.yorum, olustu=excluded.olustu`)
+    .run(t.id, k.id, alan, yildiz, yorum, simdi());
+  return Object.assign({ tamam: true }, puanOzet(alan));
+});
+/* profil: üretici kendini tanıtır, şehir ve malzeme seçer */
+yol("POST", "/ben", (k, g) => {
+  gerek(k);
+  const sehir = metin(g.sehir ?? k.sehir, SEHIRLER_MAX, "Şehir"), hakkinda = metin(g.hakkinda ?? k.hakkinda, 600, "Tanıtım yazısı", false);
+  const malz = Array.isArray(g.malzemeler) ? [...new Set(g.malzemeler.filter(m => MALZEME.includes(m) && m !== "Fark etmez"))].join(",") : (k.malzemeler || "");
+  q(`UPDATE kullanici SET sehir=?, hakkinda=?, malzemeler=? WHERE id=?`).run(sehir, hakkinda, malz, k.id);
+  return { kullanici: kKamu(q(`SELECT * FROM kullanici WHERE id=?`).get(k.id)) };
+});
+yol("GET", "/kullanici/:id", (k, g, req, u, p) => {
+  gerek(k); const x = q(`SELECT * FROM kullanici WHERE id=? AND durum='aktif'`).get(+p.id);
+  if (!x || x.tur === "yonetici") throw hata(404, "Kullanıcı bulunamadı.");
+  const o = kKamu(x); delete o.durum;
+  o.yorumlar = q(`SELECT p.yildiz, p.yorum, p.olustu, v.ad FROM puan p JOIN kullanici v ON v.id=p.veren_id WHERE p.alan_id=? ORDER BY p.id DESC LIMIT 20`).all(x.id);
+  if (x.tur === "uretici") o.isSayisi = q(`SELECT COUNT(DISTINCT talep_id) c FROM mesaj WHERE uretici_id=?`).get(x.id).c;
+  return o;
+});
+yol("GET", "/ureticiler", (k, g, req, u) => {
+  gerek(k);
+  const sehir = (u.searchParams.get("sehir") || "").trim(), malzeme = (u.searchParams.get("malzeme") || "").trim();
+  let sql = `SELECT * FROM kullanici WHERE tur='uretici' AND durum='aktif'`, p = [];
+  if (sehir) { sql += ` AND sehir=?`; p.push(sehir); }
+  if (malzeme && MALZEME.includes(malzeme) && malzeme !== "Fark etmez") { sql += ` AND (','||malzemeler||',') LIKE ?`; p.push("%," + malzeme + ",%"); }
+  const L = q(sql + ` LIMIT 500`).all(...p).map(kKamu).map(x => { delete x.durum; return x; });
+  L.sort((a, b) => (b.puan - a.puan) || (b.puanSayisi - a.puanSayisi) || (b.id - a.id));
+  return { liste: L.slice(0, 100) };
 });
 
 /* şikayet: şikayet edilen talep yönetici bakana kadar gizlenir */
