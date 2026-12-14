@@ -302,6 +302,26 @@ nav#nav button.orta:active{transform:scale(.94)}
 .kgrid.yatay .kdaha{flex:0 0 120px;border:0;border-radius:18px;background:var(--anaAcik);color:var(--ana);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 details.kfiltre{border-top:0;margin-top:10px;padding-top:0}
 details.kfiltre summary{padding:6px 2px;font-size:14px;color:var(--ana)}
+
+/* Pazar alanı */
+.pztur{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pztur button{border:2px solid transparent;background:var(--alan);border-radius:16px;padding:12px;text-align:left;color:var(--yazi);display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600}
+.pztur button small{font-size:12.5px;font-weight:400;color:var(--soluk);line-height:1.35}
+.pztur button.on{border-color:var(--ana);background:var(--anaAcik)}
+.pzhata{color:var(--kotu);font-size:14px;margin:10px 2px 0}.pzhata:empty{display:none}
+.pzhesap{display:flex;align-items:center;gap:12px}.pzhesap .gov{flex:1;min-width:0}.pzhesap b{display:block;font-size:17px}.pzhesap small{color:var(--soluk);font-size:13px}
+.pzav{width:44px;height:44px;border-radius:22px;background:var(--anaAcik);color:var(--ana);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.pzkart{display:flex;gap:12px;width:100%;text-align:left;border:0;background:var(--yuzey);border-radius:var(--r);padding:12px;margin:10px 0;box-shadow:var(--golge);color:var(--yazi)}
+.pzkart img,.pzkart .pzres{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none;background:var(--alan);display:grid;place-items:center;color:var(--silik)}
+.pzkart .gov{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pzkart b{font-size:15.5px;font-weight:600;line-height:1.3}
+.pzkart small{font-size:13px;color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pzrozet{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--alan);color:var(--soluk);align-self:flex-start}
+.pzrozet.ana{background:var(--anaAcik);color:var(--ana)}.pzrozet.iyi{background:var(--iyiAcik);color:var(--iyi)}.pzrozet.kotu{background:var(--kotuAcik);color:var(--kotu)}
+.pzbalon{max-width:82%;padding:9px 12px;border-radius:16px;margin:6px 0;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--alan);color:var(--yazi)}
+.pzbalon.ben{margin-left:auto;background:var(--anaDolgu);color:var(--uzerinde);border-bottom-right-radius:6px}.pzbalon:not(.ben){border-bottom-left-radius:6px}
+.pzbalon small{display:block;font-size:11px;opacity:.75;margin-top:3px}
+.pzyaz{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.pzyaz textarea{flex:1;min-height:46px;max-height:140px;resize:none}.pzyaz .btn{width:auto;margin:0;min-height:46px}
+.pzsayi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pzsayi div{background:var(--alan);border-radius:14px;padding:10px;text-align:center}.pzsayi b{display:block;font-size:20px}.pzsayi small{font-size:12px;color:var(--soluk)}
 </style>
 </head>
 <body>
@@ -527,6 +547,7 @@ try{
 </script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pazar" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
   <symbol id="i-kesfet" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-hesap" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01" stroke-width="2.6"/></symbol>
   <symbol id="i-defter" viewBox="0 0 24 24"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol>
@@ -743,6 +764,35 @@ try{
     </div>
     <div id="gListe"></div>
     <button class="btn duz kucuk" id="gZip"><svg class="ic k"><use href="#i-yedek"/></svg>Hepsini tek dosyada yedekle (zip)</button>
+  </div>
+</section>
+
+<section id="t-pazar" class="hidden">
+  <div class="kart hidden" id="pzYok"><h2>Pazar alanı yakında açılıyor</h2><p class="not">3D baskı yaptırmak isteyenler burada talep açacak, yazıcısı olanlar bu talepleri görüp onlara yazacak. Sunucu hazır olunca bu bölüm kendiliğinden açılır.</p></div>
+  <div class="hidden" id="pzGiris">
+    <div class="kart">
+      <div class="seg" id="pzGSekme"><button data-pzg="giris" class="on">Giriş yap</button><button data-pzg="kayit">Hesap aç</button></div>
+      <div id="pzKayitAlan" class="hidden">
+        <label>Hesap türü</label>
+        <div class="pztur" id="pzTur"><button data-pztur="musteri" class="on">Müşteri<small>3D baskı yaptırmak istiyorum, talep açarım.</small></button><button data-pztur="uretici">Üretici<small>Yazıcım var, taleplere yazarım. Hesabım onayla açılır.</small></button></div>
+        <label for="pzAd">Adın</label><input id="pzAd" maxlength="60" autocomplete="name" placeholder="örn. Ahmet Y.">
+        <label for="pzSehir">Şehir</label><input id="pzSehir" maxlength="40" placeholder="örn. İstanbul">
+      </div>
+      <label for="pzEposta">E-posta</label><input id="pzEposta" type="email" autocomplete="email" inputmode="email" maxlength="120">
+      <label for="pzSifre">Şifre</label><input id="pzSifre" type="password" autocomplete="current-password" maxlength="200" placeholder="en az 8 karakter">
+      <label class="ayar-satir hidden" id="pzKuralSatir" style="margin-top:14px"><span class="gov">Pazar kurallarını okudum ve kabul ediyorum</span><span class="anahtar"><input type="checkbox" id="pzKural"><span></span></span></label>
+      <details class="hidden" id="pzKuralMetin"><summary>Pazar kuralları</summary><p class="not">Talepler gerçek baskı işleri için açılır. Hakaret, yasa dışı ya da tehlikeli ürün ve başkasının telifli modelinin izinsiz satışı yasaktır. Fiyat ve ödeme taraflar arasında konuşulur; Layerly ödeme almaz ve aracılık etmez. Adres ve telefon gibi bilgilerini paylaşırken dikkatli ol. Şikayet edilen talep incelenene kadar gizlenir; kurallara uymayan hesap kapatılır. Hesabını istediğin an silebilirsin; silince talep ve mesajların da silinir.</p></details>
+      <button class="btn" id="pzGirBtn">Giriş yap</button>
+      <p class="pzhata" id="pzGHata"></p>
+    </div>
+  </div>
+  <div class="hidden" id="pzIc">
+    <div class="kart pzhesap"><span class="pzav" id="pzAv"></span><div class="gov"><b id="pzKimAd"></b><small id="pzKimAlt"></small></div><button class="yazibtn" id="pzCikis">Çıkış</button></div>
+    <p class="not hidden" id="pzBekliyor" style="margin:0 4px 10px">Üretici hesabın onay bekliyor. Onaylanınca taleplere yazabilirsin; şimdilik talepleri görebilirsin.</p>
+    <div class="seg" id="pzSekme"></div>
+    <div id="pzUst"></div>
+    <div id="pzListe"></div>
+    <details style="margin-top:20px"><summary>Hesap</summary><p class="not">Hesabını silersen talep ve mesajların da silinir, geri alınamaz.</p><button class="btn sil kucuk" id="pzHesapSil">Hesabımı sil</button></details>
   </div>
 </section>
 
@@ -981,6 +1031,7 @@ try{
   <button data-t="musteri" aria-label="Müşteriler"><svg class="ic"><use href="#i-musteri"/></svg><span class="nad">Müşteriler</span></button>
   <button class="orta" id="navArti" aria-label="Hızlı tahmin"><svg class="ic"><use href="#i-arti"/></svg></button>
   <button data-t="atolye" aria-label="Atölye"><svg class="ic"><use href="#i-atolye"/></svg><span class="nad">Atölye</span><span class="rozet hidden" id="rozetAtolye"></span></button>
+  <button data-t="pazar" aria-label="Pazar"><svg class="ic"><use href="#i-pazar"/></svg><span class="nad">Pazar</span><span class="rozet hidden" id="rozetPazar"></span></button>
   <button data-t="kesfet" aria-label="Keşfet"><svg class="ic"><use href="#i-kesfet"/></svg><span class="nad">Keşfet</span></button>
   <button data-t="ozet" aria-label="Özet"><svg class="ic"><use href="#i-ozet"/></svg><span class="nad">Özet</span></button>
 </nav>
@@ -988,6 +1039,34 @@ try{
 <!-- ALT SAYFALAR -->
 <div id="ortu">
   <!-- İŞ -->
+  <div class="sayfa hidden" id="sh-pztalep">
+    <div class="sayfa-bas"><h2>Baskı talebi aç</h2><button class="ikonbtn" data-kapat aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="kart" style="margin-top:4px">
+      <label for="ptBaslik" style="margin-top:0">Ne bastırmak istiyorsun?</label><input id="ptBaslik" maxlength="80" placeholder="örn. kulaklık askısı">
+      <label for="ptAciklama">Açıklama</label><textarea id="ptAciklama" rows="4" maxlength="1500" placeholder="Nerede kullanılacak, renk, ne zamana lazım…"></textarea>
+      <div class="satir"><div><label for="ptOlcu">Ölçü</label><input id="ptOlcu" maxlength="80" placeholder="örn. 10x5x3 cm"></div><div><label for="ptAdet">Adet</label><input id="ptAdet" inputmode="numeric" value="1"></div></div>
+      <div class="satir"><div><label for="ptMalzeme">Malzeme</label><select id="ptMalzeme"><option>Fark etmez</option><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option><option>Reçine</option></select></div><div><label for="ptSehir">Şehir</label><input id="ptSehir" maxlength="40"></div></div>
+    </div>
+    <div class="kart">
+      <div class="kartbas"><h2>Fotoğraf (isteğe bağlı)</h2><button class="yazibtn hidden" id="ptFotoSil"><svg class="ic k"><use href="#i-cop"/></svg>Kaldır</button></div>
+      <img id="ptFoto" class="foto-buyuk hidden" alt="Talep fotoğrafı">
+      <div class="btnlar" id="ptFotoBtn"><button class="btn duz kucuk" data-pfoto="kamera"><svg class="ic k"><use href="#i-kamera"/></svg>Fotoğraf çek</button><button class="btn duz kucuk" data-pfoto="galeri"><svg class="ic k"><use href="#i-galeri"/></svg>Galeriden seç</button></div>
+    </div>
+    <button class="btn" id="ptGonder">Talebi yayınla</button>
+    <p class="pzhata" id="ptHata"></p>
+  </div>
+  <div class="sayfa hidden" id="sh-pzdetay">
+    <div class="sayfa-bas"><h2>Talep</h2><button class="ikonbtn" data-kapat aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div id="pdIcerik"></div>
+  </div>
+  <div class="sayfa hidden" id="sh-pzsohbet">
+    <div class="sayfa-bas"><h2 id="psBaslik">Mesajlar</h2><button class="ikonbtn" data-kapat aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="not" id="psAlt" style="margin:0 4px 8px"></p>
+    <div id="psListe"></div>
+    <div class="pzyaz" id="psYazAlan"><textarea id="psMetin" rows="1" maxlength="2000" placeholder="Mesaj yaz"></textarea><button class="btn" id="psGonder" aria-label="Gönder"><svg class="ic"><use href="#i-ileri"/></svg></button></div>
+    <p class="pzhata" id="psHata"></p>
+    <button class="yazibtn" id="psSikayet" style="margin-top:12px;color:var(--soluk)">Bu kişiyi şikayet et</button>
+  </div>
   <div class="sayfa hidden" id="sh-vitrin">
     <div class="sayfa-bas"><h2 id="vtBaslik">Vitrine ürün ekle</h2><button class="ikonbtn" data-kapat aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="kart" style="margin-top:4px">
@@ -1230,7 +1309,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 11;
+const UI_SURUM = 12;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -1375,7 +1454,7 @@ $("ortu").addEventListener("click", e => { if (e.target.id === "ortu" || e.targe
 
 /* ---------- gezinme ---------- */
 const BASLIK = { hesap: ["Layerly", "Baskının maliyeti ve satış fiyatı"], defter: ["Defter", "Yaptığın işler ve alacakların"], musteri: ["Müşteriler", "Kim ne yaptırdı, kim ne borçlu"],
-  atolye: ["Atölye", "Filament stoğu ve yazıcı bakımı"], ozet: ["Özet", "Aylık gelir, gider ve kâr"], kesfet: ["Keşfet", "Hazır modeller ve kütüphanen"], ayar: ["Ayarlar", "Fiyatlar, hatırlatmalar, yedek"], mak: ["Yazıcılarım", "Ayarlar"], mal: ["Filament türleri", "Ayarlar"] };
+  atolye: ["Atölye", "Filament stoğu ve yazıcı bakımı"], ozet: ["Özet", "Aylık gelir, gider ve kâr"], kesfet: ["Keşfet", "Hazır modeller ve kütüphanen"], pazar: ["Pazar", "3D baskı talepleri ve mesajlar"], ayar: ["Ayarlar", "Fiyatlar, hatırlatmalar, yedek"], mak: ["Yazıcılarım", "Ayarlar"], mal: ["Filament türleri", "Ayarlar"] };
 let ekran = "hesap";
 function git(t) {
   ekran = t;
@@ -1383,7 +1462,7 @@ function git(t) {
   document.querySelectorAll("main>section").forEach(s => s.classList.toggle("hidden", s.id !== "t-" + t));
   $("ustBaslik").textContent = BASLIK[t][0]; $("ustAlt").textContent = BASLIK[t][1];
   $("ayarBtn").classList.toggle("hidden", t === "ayar" || t === "mak" || t === "mal");
-  ({ hesap: fillForm, defter: renderDefter, musteri: renderMusteriler, atolye: renderAtolye, ozet: renderKasa, kesfet: kesfetCiz, ayar: renderSettings, mak: renderMachines, mal: renderMats })[t]();
+  ({ hesap: fillForm, defter: renderDefter, musteri: renderMusteriler, atolye: renderAtolye, ozet: renderKasa, kesfet: kesfetCiz, pazar: pazarCiz, ayar: renderSettings, mak: renderMachines, mal: renderMats })[t]();
   window.scrollTo(0, 0);
 }
 $("nav").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "navArti") { hzAc(); return; } if (b.dataset.t) git(b.dataset.t); };
@@ -2194,7 +2273,7 @@ function renderSettings() {
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.7.2 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm 1.7.3 · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -2427,6 +2506,7 @@ window.fotoGeldi = (ad, durum) => {
   if (acikSayfa === "sh-is") { dFoto = ad; fotoGoster(); }
   if (acikSayfa === "sh-tahmin") { hzFoto = ad; hzFotoGoster(); }
   if (acikSayfa === "sh-vitrin") { vtFotoAd = ad; vtFotoGoster(); }
+  if (acikSayfa === "sh-pztalep") { ptFotoAd = ad; ptFotoGoster(); }
 };
 
 /* ---------- PAYLAŞILAN GÖRSELLER ---------- */
@@ -3232,6 +3312,184 @@ $("vtPaylas").onclick = async () => {
   if (png) dosyaPaylas(png, "image/png", "Vitrin-" + bugun() + ".png", metin);
   else if (var_("paylasMetin")) { try { AND.paylasMetin(metin); } catch (e) {} }
 };
+
+/* ---------- PAZAR ALANI: müşteri talep açar, üretici yazar, yönetici onaylar ---------- */
+const PZ_URL = "layerly_pazar_url", PZ_TOK = "layerly_pazar_oturum";
+const pzUrl = () => { try { const u = localStorage.getItem(PZ_URL) || ""; return /^https:\/\/[\w.-]+(:\d+)?(\/[\w.-]*)*$/.test(u) ? u.replace(/\/$/, "") : ""; } catch (e) { return ""; } };
+function pazarAdres(v) { try { if (v && typeof v.pazarApi === "string") { if (/^https:\/\//.test(v.pazarApi)) localStorage.setItem(PZ_URL, v.pazarApi); else if (!v.pazarApi) localStorage.removeItem(PZ_URL); } } catch (e) {} }
+let pzTok = ""; try { pzTok = localStorage.getItem(PZ_TOK) || ""; } catch (e) {}
+let pzBen = null, pzSek = "", pzGSek = "giris", pzTurSec = "musteri", pzSuz = { sehir: "", malzeme: "" }, ptFotoAd = "", pzSohbet = null, pzSohbetZaman = null, pzDetay = null;
+const pzTarih = t => { const d = new Date(t), f = (Date.now() - t) / 60000; return f < 1 ? "şimdi" : f < 60 ? Math.floor(f) + " dk önce" : f < 1440 ? Math.floor(f / 60) + " sa önce" : d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }); };
+function pzOturum(tok, k) { pzTok = tok || ""; pzBen = k || null; try { if (pzTok) localStorage.setItem(PZ_TOK, pzTok); else localStorage.removeItem(PZ_TOK); } catch (e) {} }
+async function pz(yontem, yol, govde) {
+  const u = pzUrl(); if (!u) throw new Error("Pazar alanı henüz açılmadı.");
+  let r; try { r = await fetch(u + yol, { method: yontem, headers: Object.assign({ "Content-Type": "application/json" }, pzTok ? { Authorization: "Bearer " + pzTok } : {}), body: govde ? JSON.stringify(govde) : undefined, cache: "no-store" }); }
+  catch (e) { throw new Error("Sunucuya ulaşılamadı. İnternet bağlantını kontrol et."); }
+  let v = {}; try { v = await r.json(); } catch (e) {}
+  if (r.status === 401 && pzTok && yol !== "/giris") { pzOturum("", null); if (ekran === "pazar") pazarCiz(); }
+  if (!r.ok) throw new Error(v.hata || "Bir sorun oldu, biraz sonra tekrar dene.");
+  return v;
+}
+async function pzSor(m) { $("dyGirdi").type = "text"; const v = await soru(m, { deger: "", evet: "Gönder" }); $("dyGirdi").type = "number"; return (v || "").trim(); }
+const pzHataYaz = (id, e) => { const el = $(id); if (el) el.textContent = e ? (e.message || String(e)) : ""; };
+async function pzKontrol() {
+  const rz = $("rozetPazar"); if (!rz) return;
+  if (!pzUrl() || !pzTok) { rz.classList.add("hidden"); return; }
+  try { const v = await pz("GET", "/ben"); pzBen = v.kullanici; const s = (v.okunmamis || 0) + (v.bekleyen || 0); rz.textContent = s > 9 ? "9+" : s; rz.classList.toggle("hidden", !s); } catch (e) {}
+}
+setInterval(() => { if (!document.hidden) pzKontrol(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pzKontrol(); });
+setTimeout(pzKontrol, 1500);
+async function pazarCiz() {
+  const var1 = !!pzUrl();
+  $("pzYok").classList.toggle("hidden", var1); $("pzGiris").classList.toggle("hidden", !var1 || !!pzTok); $("pzIc").classList.toggle("hidden", !var1 || !pzTok);
+  if (!var1) return;
+  if (!pzTok) { pzGirisCiz(); return; }
+  if (!pzBen) { $("pzListe").innerHTML = `<p class="not">Yükleniyor…</p>`; await pzKontrol(); if (!pzTok) { pazarCiz(); return; } if (!pzBen) { $("pzListe").innerHTML = `<p class="pzhata">Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.</p>`; return; } }
+  const k = pzBen, TUR = { musteri: "Müşteri", uretici: "Üretici", yonetici: "Yönetici" };
+  $("pzAv").textContent = (k.ad || "?").slice(0, 1).toLocaleUpperCase("tr"); $("pzKimAd").textContent = k.ad; $("pzKimAlt").textContent = TUR[k.tur] + " · " + k.sehir;
+  $("pzBekliyor").classList.toggle("hidden", !(k.tur === "uretici" && k.durum === "bekliyor"));
+  const S = k.tur === "musteri" ? [["taleplerim", "Taleplerim"], ["mesajlar", "Mesajlar"]] : k.tur === "uretici" ? [["pano", "Talepler"], ["mesajlar", "Mesajlar"]] : [["yonetim", "Yönetim"], ["pano", "Talepler"]];
+  if (!S.some(x => x[0] === pzSek)) pzSek = S[0][0];
+  $("pzSekme").innerHTML = S.map(([a, b]) => `<button data-pzs="${a}" class="${a === pzSek ? "on" : ""}">${b}</button>`).join("");
+  $("pzUst").innerHTML = pzSek === "taleplerim" ? `<button class="btn" id="pzYeniTalep">${ic("arti")}Baskı talebi aç</button>`
+    : pzSek === "pano" ? `<div class="satir" style="margin-top:12px;align-items:end"><div><label for="pzSuzSehir" style="margin-top:0">Şehir</label><input id="pzSuzSehir" maxlength="40" placeholder="Hepsi" value="${esc(pzSuz.sehir)}"></div><div><label for="pzSuzMal" style="margin-top:0">Malzeme</label><select id="pzSuzMal">${["", "PLA", "PETG", "ABS", "TPU", "Reçine", "Fark etmez"].map(m => `<option value="${m}"${m === pzSuz.malzeme ? " selected" : ""}>${m || "Hepsi"}</option>`).join("")}</select></div></div>` : "";
+  $("pzListe").innerHTML = `<p class="not" style="margin:12px 4px">Yükleniyor…</p>`;
+  try {
+    if (pzSek === "taleplerim" || pzSek === "pano") {
+      const v = await pz("GET", "/talepler" + (pzSek === "pano" ? "?" + new URLSearchParams({ sehir: pzSuz.sehir, malzeme: pzSuz.malzeme }) : ""));
+      $("pzListe").innerHTML = v.liste.length ? v.liste.map(pzTalepKart).join("") : `<p class="not" style="margin:12px 4px">${pzSek === "taleplerim" ? "Henüz talebin yok. Bastırmak istediğin şeyi anlat, yazıcısı olanlar sana yazsın." : "Bu süzgece uyan açık talep yok."}</p>`;
+    } else if (pzSek === "mesajlar") {
+      const v = await pz("GET", "/mesajlar");
+      $("pzListe").innerHTML = v.liste.length ? v.liste.map(m => `<button class="pzkart" data-pzm="${m.talepId}:${m.ureticiId}"><span class="pzav">${esc((m.karsi || "?").slice(0, 1).toLocaleUpperCase("tr"))}</span><span class="gov"><b>${esc(m.karsi)}${m.okunmamis ? ` <span class="pzrozet ana">${m.okunmamis} yeni</span>` : ""}</b><small>${esc(m.baslik)}</small><small>${esc(m.son)}</small></span><small>${pzTarih(m.zaman)}</small></button>`).join("")
+        : `<p class="not" style="margin:12px 4px">Henüz mesajın yok.</p>`;
+    } else if (pzSek === "yonetim") pzYonetimCiz(await pz("GET", "/yonetim"));
+  } catch (e) { $("pzListe").innerHTML = `<p class="pzhata">${esc(e.message)}</p>`; }
+}
+function pzTalepKart(t) {
+  const D2 = { acik: ["Açık", "iyi"], kapali: ["Kapandı", ""], incelemede: ["İnceleniyor", "kotu"], gizli: ["Gizlendi", "kotu"] }[t.durum] || ["", ""];
+  return `<button class="pzkart" data-pzt="${t.id}">${t.foto ? `<img src="${esc(pzUrl() + t.foto)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="pzres">${ic("galeri")}</span>`}<span class="gov"><b>${esc(t.baslik)}</b><small>${esc([t.adet > 1 ? t.adet + " adet" : "", t.malzeme, t.sehir].filter(Boolean).join(" · "))}</small><small>${pzTarih(t.olustu)}${t.benim && t.konusmaSayisi ? " · " + t.konusmaSayisi + " üretici yazdı" : ""}</small>${t.benim || t.durum !== "acik" ? `<span class="pzrozet ${D2[1]}">${D2[0]}</span>` : ""}</span></button>`;
+}
+function pzYonetimCiz(v) {
+  const g = v.gunluk, t = v.toplam;
+  $("pzListe").innerHTML = `<div class="kart"><h2>Son 24 saat</h2><div class="pzsayi"><div><b>${g.yeniKullanici}</b><small>yeni hesap</small></div><div><b>${g.yeniTalep}</b><small>yeni talep</small></div><div><b>${g.mesaj}</b><small>mesaj</small></div></div>
+    <p class="not">Toplam ${t.musteri} müşteri, ${t.uretici} onaylı üretici, ${t.acikTalep} açık talep.</p></div>
+    <div class="kart"><h2>Onay bekleyen üreticiler</h2>${v.bekleyenler.length ? v.bekleyenler.map(u => `<div class="menu-btn" style="cursor:default"><span class="gov">${esc(u.ad)}<small>${esc(u.sehir)} · ${esc(u.eposta)}</small></span><button class="btn kucuk" data-pzy="kullanici:${u.id}:onayla">Onayla</button><button class="btn sil kucuk" data-pzy="kullanici:${u.id}:engelle">Reddet</button></div>`).join("") : `<p class="not">Bekleyen yok.</p>`}</div>
+    <div class="kart"><h2>Şikayetler</h2>${v.sikayetler.length ? v.sikayetler.map(x => `<div class="menu-btn" style="cursor:default;flex-wrap:wrap"><span class="gov">${x.tur === "talep" ? "Talep" : "Kişi"}: ${esc(x.hedef)}<small>${esc(x.neden)} · ${pzTarih(x.olustu)}</small></span>
+      ${x.tur === "talep" ? `<button class="btn kucuk" data-pzy="talep:${x.hedefId}:yayinla:${x.id}">Yayında kalsın</button><button class="btn sil kucuk" data-pzy="talep:${x.hedefId}:gizle:${x.id}">Gizle</button>` : `<button class="btn kucuk" data-pzy="sikayet:${x.id}:bak">Sorun yok</button><button class="btn sil kucuk" data-pzy="kullanici:${x.hedefId}:engelle:${x.id}">Engelle</button>`}</div>`).join("") : `<p class="not">Yeni şikayet yok.</p>`}</div>`;
+}
+function pzGirisCiz() {
+  segSec("pzGSekme", "pzg", pzGSek); const k = pzGSek === "kayit";
+  ["pzKayitAlan", "pzKuralSatir", "pzKuralMetin"].forEach(id => $(id).classList.toggle("hidden", !k));
+  $("pzGirBtn").textContent = k ? "Hesap aç" : "Giriş yap"; $("pzSifre").autocomplete = k ? "new-password" : "current-password";
+  document.querySelectorAll("#pzTur [data-pztur]").forEach(b => b.classList.toggle("on", b.dataset.pztur === pzTurSec));
+  if (k && !$("pzSehir").value && D.s.sehir) $("pzSehir").value = D.s.sehir;
+}
+$("pzGSekme").onclick = e => { const b = e.target.closest("[data-pzg]"); if (b) { pzGSek = b.dataset.pzg; pzHataYaz("pzGHata"); pzGirisCiz(); } };
+$("pzTur").onclick = e => { const b = e.target.closest("[data-pztur]"); if (b) { pzTurSec = b.dataset.pztur; pzGirisCiz(); } };
+$("pzGirBtn").onclick = async () => {
+  pzHataYaz("pzGHata"); const b = $("pzGirBtn"); b.disabled = true;
+  try {
+    const g = { eposta: $("pzEposta").value.trim(), sifre: $("pzSifre").value };
+    if (pzGSek === "kayit" && !$("pzKural").checked) throw new Error("Hesap açmak için pazar kurallarını kabul etmen gerekiyor.");
+    const v = pzGSek === "kayit" ? await pz("POST", "/kayit", Object.assign(g, { ad: $("pzAd").value.trim(), sehir: $("pzSehir").value.trim(), tur: pzTurSec, kurallar: $("pzKural").checked })) : await pz("POST", "/giris", g);
+    pzOturum(v.belirtec, v.kullanici); $("pzSifre").value = ""; const yeni = pzGSek === "kayit"; pzGSek = "giris"; pzSek = ""; pazarCiz(); pzKontrol();
+    tost(yeni ? (v.kullanici.durum === "bekliyor" ? "Hesabın açıldı, onay bekliyor." : "Hesabın açıldı.") : "Giriş yapıldı.");
+  } catch (e) { pzHataYaz("pzGHata", e); }
+  b.disabled = false;
+};
+$("pzCikis").onclick = async () => { try { await pz("POST", "/cikis"); } catch (e) {} pzOturum("", null); pazarCiz(); pzKontrol(); };
+$("pzHesapSil").onclick = async () => {
+  if (!await soru("Pazar hesabın silinsin mi?", { alt: "Talep ve mesajların da silinir, geri alınamaz.", evet: "Hesabı sil", tehlike: true })) return;
+  try { await pz("DELETE", "/ben"); pzOturum("", null); pazarCiz(); pzKontrol(); tost("Hesabın silindi."); } catch (e) { tost(e.message); }
+};
+$("t-pazar").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.pzs) { pzSek = b.dataset.pzs; pazarCiz(); return; }
+  if (b.id === "pzYeniTalep") { ptAc(); return; }
+  if (b.dataset.pzt) { pzDetayAc(+b.dataset.pzt); return; }
+  if (b.dataset.pzm) { const [t, u] = b.dataset.pzm.split(":").map(Number); pzSohbetAc(t, u); return; }
+  if (b.dataset.pzy) {
+    const [tur, id, islem, sk] = b.dataset.pzy.split(":"); b.disabled = true;
+    try { if (tur === "sikayet") await pz("POST", `/yonetim/sikayet/${+id}`); else await pz("POST", `/yonetim/${tur}/${+id}`, { islem }); if (sk) await pz("POST", `/yonetim/sikayet/${+sk}`); tost("Kaydedildi."); }
+    catch (er) { tost(er.message); }
+    pazarCiz(); pzKontrol(); return;
+  }
+});
+$("t-pazar").addEventListener("change", e => { if (e.target.id === "pzSuzMal") { pzSuz.malzeme = e.target.value; pazarCiz(); } if (e.target.id === "pzSuzSehir") { pzSuz.sehir = e.target.value.trim(); pazarCiz(); } });
+function ptFotoGoster() {
+  const var1 = var_("fotoSec"); $("ptFotoBtn").classList.toggle("hidden", !var1);
+  $("ptFoto").classList.toggle("hidden", !ptFotoAd); $("ptFotoSil").classList.toggle("hidden", !ptFotoAd); if (ptFotoAd) $("ptFoto").src = fotoUrl(ptFotoAd);
+}
+function ptAc() { ["ptBaslik", "ptAciklama", "ptOlcu"].forEach(id => $(id).value = ""); $("ptAdet").value = "1"; $("ptMalzeme").value = "Fark etmez"; $("ptSehir").value = (pzBen && pzBen.sehir) || ""; ptFotoAd = ""; pzHataYaz("ptHata"); ptFotoGoster(); sayfaAc("sh-pztalep"); }
+$("ptFotoBtn").onclick = e => { const b = e.target.closest("[data-pfoto]"); if (b && var_("fotoSec")) AND.fotoSec(b.dataset.pfoto, "pz-" + uid() + ".jpg"); };
+$("ptFotoSil").onclick = () => { ptFotoAd = ""; ptFotoGoster(); };
+$("ptGonder").onclick = async () => {
+  pzHataYaz("ptHata"); const b = $("ptGonder"); b.disabled = true;
+  try {
+    const foto = ptFotoAd ? fotoGemini(ptFotoAd) : "";
+    await pz("POST", "/talep", { baslik: $("ptBaslik").value.trim(), aciklama: $("ptAciklama").value.trim(), olcu: $("ptOlcu").value.trim(), adet: n($("ptAdet").value) || 1, malzeme: $("ptMalzeme").value, sehir: $("ptSehir").value.trim(), foto });
+    if (ptFotoAd) fotoSilDosya(ptFotoAd); ptFotoAd = "";
+    sayfaKapat(); pzSek = "taleplerim"; pazarCiz(); tost("Talebin yayında. Üreticiler yazınca burada görürsün.");
+  } catch (e) { pzHataYaz("ptHata", e); }
+  b.disabled = false;
+};
+async function pzDetayAc(id) {
+  pzDetay = id; $("pdIcerik").innerHTML = `<p class="not">Yükleniyor…</p>`; sayfaAc("sh-pzdetay");
+  try {
+    const t = await pz("GET", "/talep/" + id), k = pzBen || {};
+    let alt = "";
+    if (t.benim) {
+      const v = await pz("GET", `/talep/${id}/konusmalar`);
+      alt = `<div class="kart"><h2>Sana yazan üreticiler</h2>${v.liste.length ? v.liste.map(c => `<button class="menu-btn" data-pdm="${c.ureticiId}"><span class="gov">${esc(c.ad)}${c.okunmamis ? ` <span class="pzrozet ana">${c.okunmamis} yeni</span>` : ""}<small>${esc(c.sehir)} · ${esc(c.son)}</small></span>${ic("ileri", 1)}</button>`).join("") : `<p class="not">Henüz kimse yazmadı. Yazan olunca bildirim rozeti çıkar.</p>`}</div>`
+        + (t.durum === "acik" ? `<button class="btn duz" data-pd="kapat">Talebi kapat</button>` : "");
+    } else if (k.tur === "uretici") alt = (t.durum === "acik" ? `<button class="btn" data-pdm="${k.id}">${ic("ileri")}Müşteriye yaz</button>` : "") + `<button class="yazibtn" data-pd="sikayet" style="margin-top:12px;color:var(--soluk)">Bu talebi şikayet et</button>`;
+    else if (k.tur === "yonetici") alt = `<div class="btnlar"><button class="btn sil" data-pd="gizle">Talebi gizle</button></div>`;
+    $("pdIcerik").innerHTML = (t.foto ? `<img class="kdetay-res" src="${esc(pzUrl() + t.foto)}" alt="">` : "")
+      + `<div class="kart"><h2>${esc(t.baslik)}</h2><p class="not">${esc(t.aciklama).replace(/\n/g, "<br>")}</p><div class="kbilgi">${[["Ölçü", t.olcu], ["Adet", t.adet], ["Malzeme", t.malzeme], ["Şehir", t.sehir], ["Müşteri", t.musteri], ["Tarih", pzTarih(t.olustu)], ["Durum", t.durum === "kapali" ? "Kapandı" + (t.kapanmaNedeni ? " (" + t.kapanmaNedeni + ")" : "") : t.durum === "acik" ? "Açık" : "İnceleniyor"]].filter(a => a[1]).map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join("")}</div></div>` + alt;
+  } catch (e) { $("pdIcerik").innerHTML = `<p class="pzhata">${esc(e.message)}</p>`; }
+}
+$("pdIcerik").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || !pzDetay) return;
+  if (b.dataset.pdm) { pzSohbetAc(pzDetay, +b.dataset.pdm); return; }
+  const a = b.dataset.pd; if (!a) return;
+  try {
+    if (a === "kapat") { if (!await soru("Talep kapatılsın mı?", { alt: "Üreticiler artık göremez; yazışmalar durur.", evet: "Kapat" })) return; await pz("POST", `/talep/${pzDetay}/kapat`); tost("Talep kapandı."); }
+    if (a === "sikayet") { const neden = await pzSor("Neden şikayet ediyorsun?"); if (!neden) return; await pz("POST", "/sikayet", { tur: "talep", hedef: pzDetay, neden: String(neden).slice(0, 300) }); tost("Teşekkürler, talep incelenene kadar gizlendi."); }
+    if (a === "gizle") { await pz("POST", `/yonetim/talep/${pzDetay}`, { islem: "gizle" }); tost("Talep gizlendi."); }
+    sayfaKapat(); pazarCiz();
+  } catch (er) { tost(er.message); }
+});
+async function pzSohbetAc(talepId, ureticiId) {
+  pzSohbet = { talepId, ureticiId }; $("psListe").innerHTML = `<p class="not">Yükleniyor…</p>`; $("psMetin").value = ""; pzHataYaz("psHata");
+  sayfaAc("sh-pzsohbet"); await pzSohbetYukle(true);
+  clearInterval(pzSohbetZaman); pzSohbetZaman = setInterval(() => { if (acikSayfa === "sh-pzsohbet" && !document.hidden) pzSohbetYukle(false); else if (acikSayfa !== "sh-pzsohbet") { clearInterval(pzSohbetZaman); pzKontrol(); } }, 6000);
+}
+async function pzSohbetYukle(ilk) {
+  const s = pzSohbet; if (!s) return;
+  try {
+    const v = await pz("GET", `/talep/${s.talepId}/mesaj/${s.ureticiId}`); if (pzSohbet !== s) return;
+    const k = pzBen || {}, karsi = v.talep.benim ? v.uretici.ad : v.talep.musteri;
+    $("psBaslik").textContent = karsi || "Mesajlar"; $("psAlt").textContent = v.talep.baslik + (v.talep.durum !== "acik" ? " · talep kapandı" : "");
+    $("psSikayet").classList.toggle("hidden", k.tur === "yonetici"); $("psYazAlan").classList.toggle("hidden", k.tur === "yonetici");
+    const alt = $("psListe").scrollHeight - $("psListe").scrollTop;
+    $("psListe").innerHTML = v.liste.length ? v.liste.map(m => `<div class="pzbalon${m.benim ? " ben" : ""}">${esc(m.metin)}<small>${pzTarih(m.olustu)}</small></div>`).join("")
+      : `<p class="not">${k.tur === "uretici" ? "Müşteriye ilk mesajını yaz: ne zaman, hangi malzemeyle basabileceğini anlat." : "Henüz mesaj yok."}</p>`;
+    if (ilk) { const sb = $("sh-pzsohbet"); sb.scrollTop = sb.scrollHeight; }
+  } catch (e) { pzHataYaz("psHata", e); }
+}
+$("psGonder").onclick = async () => {
+  const s = pzSohbet, m = $("psMetin").value.trim(); if (!s || !m) return;
+  const b = $("psGonder"); b.disabled = true; pzHataYaz("psHata");
+  try { await pz("POST", `/talep/${s.talepId}/mesaj/${s.ureticiId}`, { metin: m }); $("psMetin").value = ""; await pzSohbetYukle(true); } catch (e) { pzHataYaz("psHata", e); }
+  b.disabled = false;
+};
+$("psSikayet").onclick = async () => {
+  const s = pzSohbet; if (!s) return;
+  const neden = await pzSor("Bu kişiyi neden şikayet ediyorsun?"); if (!neden) return;
+  try { const k = pzBen || {}; const v = await pz("GET", `/talep/${s.talepId}`); await pz("POST", "/sikayet", { tur: "kullanici", hedef: k.tur === "uretici" ? v.musteriId : s.ureticiId, neden: String(neden).slice(0, 300) }); tost("Şikayetin iletildi."); }
+  catch (e) { tost(e.message); }
+};
 /* ---------- KEŞFET: model siteleri ---------- */
 // tur: ucretsiz | karisik | ucretli | yz | arama ; erisim: api (uygulama içinde canlı), anahtar (kendi anahtarınla canlı), ara (sitenin kendi aramasını açar), site (siteyi açar)
 const G = d => `https://www.google.com/search?tbm=isch&q=site%3A${d}+{q}`;
@@ -3903,7 +4161,7 @@ async function guncelle(elle) {
       if (!j) throw e1;
       v = JSON.parse(j);
     }
-    const fr = uygula(v); save();
+    pazarAdres(v); const fr = uygula(v); save();
     if (elle) tost("Fiyatlar güncellendi" + (fr && fr.guncel ? ", " + fr.guncel + " fiyat değişti" : "") + (fr && fr.korunan ? ". Senin değiştirdiğin " + fr.korunan + " fiyat korundu." : "."));
     if (ekran === "mak") renderMachines();
   } catch (e) {

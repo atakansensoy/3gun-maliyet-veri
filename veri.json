@@ -59,7 +59,7 @@
    "kg": 1580
   }
  ],
- "uiSurum": 11,
+ "uiSurum": 12,
  "uiUrl": "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/index.html",
  "piyasa": {
   "tarih": "Aralık 2026",
@@ -343,5 +343,6 @@
    "tl": 5,
    "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."
   }
- }
+ },
+ "pazarApi": ""
 }

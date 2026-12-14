@@ -1,7 +1,7 @@
 {
- "versionCode": 11,
- "versionName": "1.7.2",
+ "versionCode": 12,
+ "versionName": "1.7.3",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "de5a264f044ba82531e092b829040a6f9e2edd705c193974118365f929c4c9fb",
- "notlar": "Yeni tasarım: büyük yuvarlak kartlar, yüzen alt menü ve ortada Hızlı tahmin düğmesi. Keşfet'te kayan tanıtım kartları, kategori kutucukları ve yana kayan popüler modeller var; filtreler tek düğmede toplandı. Yeni Vitrinim bölümü: bastığın ürünleri resim, ad ve fiyatla ekle, hepsini tek görsel olarak müşterine gönder. Defter'deki bir işi \"Vitrine ekle\" ile aktarabilirsin. Kayıtların aynen kalır."
+ "sha256": "2a1fbc63a1d09f51606bfedfbb0a64a92281ba646ee8e7b2788d02d40ec78cb2",
+ "notlar": "Yeni Pazar bölümü hazırlandı: 3D baskı yaptırmak isteyenler talep açacak, yazıcısı olanlar bu taleplere yazacak. Sunucu açılınca kendiliğinden devreye girer; o zamana kadar \"yakında\" yazar. Hesaplama, Defter, Keşfet ve Vitrinim aynen yerinde, kayıtların aynen kalır."
 }

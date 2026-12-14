@@ -1,0 +1,21 @@
+[Unit]
+Description=Layerly pazar alanı
+After=network.target
+
+[Service]
+Type=simple
+User=layerly
+WorkingDirectory=/opt/layerly/pazar
+Environment=PORT=8787
+Environment=VERI_DIZIN=/opt/layerly/veri
+Environment=SITE_DIZIN=/opt/layerly/site
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/layerly/veri
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
