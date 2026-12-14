@@ -18,6 +18,6 @@
     { "id": "tpu", "kg": 1100 },
     { "id": "cf", "kg": 1500 }
   ],
-  "uiSurum": 3,
+  "uiSurum": 4,
   "uiUrl": "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/index.html"
 }

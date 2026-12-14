@@ -52,6 +52,15 @@ td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 details summary{cursor:pointer;font-weight:700;padding:4px 0}
 .hist{padding:10px 0;border-bottom:1px solid var(--line)}
 .hist b{display:block}
+.dfr{padding:12px 0;border-bottom:1px solid var(--line)}
+.dfr .ust{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dfr .ad{font-weight:700;font-size:15px}
+.dfr .tut{font-weight:800;font-size:16px;white-space:nowrap}
+.dfr .alt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ode{border:1px solid var(--line);background:var(--card2);color:var(--warn);font-weight:700;border-radius:10px;padding:8px 12px;font-size:13px}
+.ode.on{background:#16321f;color:var(--ok);border-color:#24552f}
+.top{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.top b{font-size:16px}
 .hidden{display:none}
 .src a{color:var(--acc)}
 .gdurum{margin:6px 0 0;font-size:12px;color:var(--mut)}
@@ -131,7 +140,7 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
     <div class="price" id="resPrice"></div>
     <div id="resExtra"></div>
     <div class="row">
-      <button class="btn sec" id="saveBtn">Kaydet</button>
+      <button class="btn sec" id="saveBtn">Deftere ekle</button>
     </div>
   </div>
 </section>
@@ -219,12 +228,42 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
   </div>
 </section>
 
-<!-- GEÇMİŞ -->
+<!-- DEFTER -->
 <section id="t-gec" class="hidden">
-  <div class="card">
-    <h2>Kayıtlı hesaplar</h2>
-    <div id="histList"></div>
+  <div class="card" id="dForm">
+    <h2 id="dBaslik">Deftere yeni iş</h2>
+    <label>Ne basıldı / kimin için</label>
+    <input id="dAd" placeholder="örn. Ahmet - kask askısı">
+    <div class="row">
+      <div><label>Tarih</label><input id="dTarih" type="date"></div>
+      <div><label>Filament türü</label><select id="dMat"></select></div>
+    </div>
+    <div class="row">
+      <div><label>Filament (gram)</label><input id="dGram" type="number" inputmode="decimal" placeholder="0"></div>
+      <div><label>Filament kimin</label>
+        <div class="seg" id="dKimin"><button data-k="ben" class="on">Benim</button><button data-k="musteri">Müşterinin</button></div>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>Baskı süresi (saat)</label><input id="dH" type="number" inputmode="decimal" placeholder="0"></div>
+      <div><label>(dakika)</label><input id="dM" type="number" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div><label>Saat ücreti (TL)</label><input id="dUcret" type="number" inputmode="decimal" placeholder="0"></div>
+      <div><label>Tutar (TL)</label><input id="dTutar" type="number" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <p class="note" id="dTutarNot"></p>
+    <div class="seg" id="dOdeme" style="margin-top:10px"><button data-o="0" class="on">Ödenmedi</button><button data-o="1">Ödendi</button></div>
+    <button class="btn" id="dKaydet">Deftere kaydet</button>
+    <button class="btn sec hidden" id="dVazgec">Vazgeç</button>
   </div>
+
+  <div class="card">
+    <div class="seg" id="dFiltre"><button data-f="hepsi" class="on">Hepsi</button><button data-f="borc">Ödenmeyenler</button></div>
+    <div id="dListe"></div>
+  </div>
+
+  <div class="card" id="dToplam"></div>
 </section>
 
 </main>
@@ -233,7 +272,7 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
   <button data-t="hesap" class="on"><b>🧮</b>Hesapla</button>
   <button data-t="mak"><b>🖨️</b>Makineler</button>
   <button data-t="mal"><b>🧵</b>Filament</button>
-  <button data-t="gec"><b>📋</b>Kayıtlar</button>
+  <button data-t="gec"><b>📒</b>Defter</button>
   <button data-t="ayar"><b>⚙️</b>Ayarlar</button>
 </nav>
 
@@ -289,15 +328,17 @@ function defaults() {
       { id: "dukkan_y", ad: "Dükkan (ticarethane), günde 30 kWh üstü", fiyat: 7.33 }
     ],
     s: { artis: 25, use2027: 1, kar: 50, sarf: 5, emek: 100, saatlik: 75, tasarimSaat: 250, tarif: "ev_yuksek", mode: "tam", machine: "ender3v3", mat: "pla", diff: "kolay" },
-    hist: []
+    hist: [],
+    defter: []
   };
 }
 
 let D;
 try { D = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { D = defaults(); }
+if (!Array.isArray(D.defter)) D.defter = [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
-const UI_SURUM = 3;
+const UI_SURUM = 4;
 const $ = id => document.getElementById(id);
 const n = v => { const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : 0; };
 const tl = v => v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
@@ -315,7 +356,7 @@ $("nav").onclick = e => {
   if (b.dataset.t === "mak") renderMachines();
   if (b.dataset.t === "mal") renderMats();
   if (b.dataset.t === "ayar") renderSettings();
-  if (b.dataset.t === "gec") renderHist();
+  if (b.dataset.t === "gec") renderDefter();
   window.scrollTo(0, 0);
 };
 
@@ -419,15 +460,16 @@ function calc() {
   $("resCard").classList.remove("hidden");
   $("resCard").scrollIntoView({ behavior: "smooth" });
   D.s.tasarimSaat = tsUcret; save();
-  last = { tarih: new Date().toLocaleString("tr-TR"), mode, makine: M.ad, mat: F.ad, gram, saat, toplam, satis, adet, tasarim };
+  last = { tarih: new Date().toLocaleString("tr-TR"), mode, makine: M.ad, mat: F.ad, matId: F.id, gram, saat, toplam, satis, adet, tasarim };
 }
 $("calcBtn").onclick = calc;
 $("saveBtn").onclick = () => {
   if (!last) return;
-  const ad = prompt("Bu hesaba bir isim ver (örn. Ağabey - kask askısı):", "");
-  if (ad === null) return;
-  D.hist.unshift({ ...last, ad: ad || "İsimsiz" }); D.hist = D.hist.slice(0, 200); save();
-  alertBox("Kaydedildi. Kayıtlar sekmesinde görebilirsin.");
+  const h = Math.floor(last.saat), m = Math.round((last.saat - h) * 60);
+  dFormDoldur({ ad: "", tarih: bugun(), mat: last.matId, gram: last.gram || "", saat: h || "", dk: m || "",
+    ucret: n(D.s.saatlik), kimin: last.mode === "tam" ? "ben" : "musteri", tutar: last.satis, tutarElle: true, odendi: false });
+  document.querySelector('#nav button[data-t="gec"]').click();
+  window.scrollTo(0, 0); $("dAd").focus();
 };
 function alertBox(t) { alert(t); }
 
@@ -545,26 +587,102 @@ $("expBtn").onclick = () => {
 };
 $("impBtn").onclick = () => {
   const c = prompt("Yedek kodunu yapıştır:"); if (!c) return;
-  try { const x = JSON.parse(c); if (!x.machines || !x.mats) throw 0; D = x; save(); renderSettings(); alertBox("Yedek yüklendi."); }
+  try { const x = JSON.parse(c); if (!x.machines || !x.mats) throw 0; D = x; if (!Array.isArray(D.defter)) D.defter = []; save(); renderSettings(); alertBox("Yedek yüklendi."); }
   catch (e) { alertBox("Bu kod okunamadı."); }
 };
 $("resetBtn").onclick = () => {
-  if (!confirm("Makineler, filamentler ve ayarlar varsayılana dönsün mü? Kayıtlı hesapların kalır.")) return;
-  const h = D.hist; D = defaults(); D.hist = h; save(); renderSettings();
+  if (!confirm("Makineler, filamentler ve ayarlar varsayılana dönsün mü? Defterin kalır.")) return;
+  const h = D.hist, df = D.defter; D = defaults(); D.hist = h; D.defter = df; save(); renderSettings();
 };
 
-/* ---------- KAYITLAR ---------- */
-function renderHist() {
-  $("histList").innerHTML = D.hist.length ? D.hist.map((h, i) => `
-    <div class="hist"><b>${esc(h.ad)}</b>
-      <span class="pill">${h.mode === "tam" ? "Tam maliyet" : "İşçilik"}</span><span class="pill">${esc(h.makine)}</span><span class="pill">${esc(h.mat)}</span>
-      <div class="res-sub">${num(h.saat)} saat${h.gram ? " · " + num(h.gram) + " g" : ""}${h.adet > 1 ? " · " + h.adet + " adet" : ""} · ${esc(h.tarih)}</div>
-      ${h.tasarim > 0 ? `<div class="res-sub">Tasarım dahil: ${tl(h.tasarim)}</div>` : ""}
-      <div>Maliyet <b style="display:inline">${tl(h.toplam)}</b> · Satış <b style="display:inline;color:var(--acc)">${tl(h.satis)}</b></div>
-      <button class="btn del sm" data-h="${i}">Sil</button>
-    </div>`).join("") : "<p class='note'>Henüz kayıt yok. Hesapladıktan sonra Kaydet'e bas.</p>";
+/* ---------- DEFTER ---------- */
+const bugun = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const trTarih = t => { const p = String(t || "").split("-"); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : String(t || ""); };
+let dDuzen = null, dTutarElle = false, dKimin = "ben", dOdendi = false, dFiltre = "hepsi";
+function dSeg(id, attr, val) { document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset[attr] === String(val))); }
+function dOtoTutar() {
+  const saat = n($("dH").value) + n($("dM").value) / 60;
+  const F = find(D.mats, $("dMat").value);
+  const fil = dKimin === "ben" ? n($("dGram").value) / 1000 * n(F && F.kg) : 0;
+  return Math.round((saat * n($("dUcret").value) + fil) * 100) / 100;
 }
-$("histList").onclick = e => { if (e.target.dataset.h !== undefined) { D.hist.splice(+e.target.dataset.h, 1); save(); renderHist(); } };
+function dTutarGuncelle() {
+  if (!dTutarElle) $("dTutar").value = dOtoTutar() || "";
+  $("dTutarNot").textContent = dTutarElle
+    ? "Tutarı sen yazdın. Kutuyu silersen kendiliğinden hesaplanır."
+    : "Tutar kendiliğinden hesaplanır: saat × saat ücreti" + (dKimin === "ben" ? " + filament parası" : "") + ". İstersen üstüne yaz.";
+}
+function dFormDoldur(e) {
+  opts($("dMat"), D.mats, e.mat || D.s.mat);
+  $("dAd").value = e.ad || ""; $("dTarih").value = e.tarih || bugun();
+  $("dGram").value = e.gram === 0 ? "" : (e.gram ?? ""); $("dH").value = e.saat || ""; $("dM").value = e.dk || "";
+  $("dUcret").value = e.ucret ?? n(D.s.saatlik);
+  dKimin = e.kimin || "ben"; dSeg("dKimin", "k", dKimin);
+  dOdendi = !!e.odendi; dSeg("dOdeme", "o", dOdendi ? 1 : 0);
+  dTutarElle = !!e.tutarElle; $("dTutar").value = e.tutar || "";
+  dTutarGuncelle();
+}
+function dFormSifirla() {
+  dDuzen = null; $("dBaslik").textContent = "Deftere yeni iş"; $("dKaydet").textContent = "Deftere kaydet"; $("dVazgec").classList.add("hidden");
+  dFormDoldur({});
+}
+["dGram", "dH", "dM", "dUcret"].forEach(id => $(id).addEventListener("input", dTutarGuncelle));
+$("dMat").addEventListener("change", dTutarGuncelle);
+$("dTutar").addEventListener("input", () => { dTutarElle = $("dTutar").value.trim() !== ""; if (!dTutarElle) dTutarGuncelle(); else $("dTutarNot").textContent = "Tutarı sen yazdın. Kutuyu silersen kendiliğinden hesaplanır."; });
+$("dKimin").onclick = e => { const b = e.target.closest("button"); if (!b) return; dKimin = b.dataset.k; dSeg("dKimin", "k", dKimin); dTutarGuncelle(); };
+$("dOdeme").onclick = e => { const b = e.target.closest("button"); if (!b) return; dOdendi = b.dataset.o === "1"; dSeg("dOdeme", "o", b.dataset.o); };
+$("dFiltre").onclick = e => { const b = e.target.closest("button"); if (!b) return; dFiltre = b.dataset.f; dSeg("dFiltre", "f", dFiltre); renderDefterListe(); };
+$("dVazgec").onclick = dFormSifirla;
+$("dKaydet").onclick = () => {
+  const F = find(D.mats, $("dMat").value);
+  const e = {
+    id: dDuzen || uid(), ad: $("dAd").value.trim() || "İsimsiz iş", tarih: $("dTarih").value || bugun(),
+    mat: F ? F.id : "", matAd: F ? F.ad : "", gram: n($("dGram").value), saat: n($("dH").value), dk: n($("dM").value),
+    ucret: n($("dUcret").value), kimin: dKimin, tutar: n($("dTutar").value), tutarElle: dTutarElle, odendi: dOdendi
+  };
+  if (dDuzen) { const k = D.defter.findIndex(x => x.id === dDuzen); if (k >= 0) { e.eklendi = D.defter[k].eklendi; D.defter[k] = e; } }
+  else { e.eklendi = Date.now(); D.defter.push(e); }
+  save(); dFormSifirla(); renderDefterListe();
+  alertBox("Deftere kaydedildi.");
+};
+function renderDefterListe() {
+  const sirali = D.defter.slice().sort((a, b) => (b.tarih || "").localeCompare(a.tarih || "") || (b.eklendi || 0) - (a.eklendi || 0));
+  const liste = dFiltre === "borc" ? sirali.filter(x => !x.odendi) : sirali;
+  $("dListe").innerHTML = liste.length ? liste.map(x => {
+    const sure = n(x.saat) + n(x.dk) / 60;
+    return `<div class="dfr">
+      <div class="ust"><span class="ad">${esc(x.ad)}</span><span class="tut">${tl(n(x.tutar))}</span></div>
+      <div class="res-sub">${esc(trTarih(x.tarih))}</div>
+      <div><span class="pill">${esc(x.matAd || "")}</span>${n(x.gram) ? `<span class="pill">${num(n(x.gram))} g</span>` : ""}${sure ? `<span class="pill">${num(sure)} saat</span>` : ""}${n(x.ucret) ? `<span class="pill">${num(n(x.ucret))} TL/saat</span>` : ""}<span class="pill">Filament ${x.kimin === "musteri" ? "müşterinin" : "benim"}</span></div>
+      <div class="alt">
+        <button class="ode ${x.odendi ? "on" : ""}" data-ode="${x.id}">${x.odendi ? "✓ Ödendi" : "Ödenmedi"}</button>
+        <button class="btn sec sm" style="margin-top:0" data-duz="${x.id}">Düzenle</button>
+        <button class="btn del sm" style="margin-top:0" data-sil="${x.id}">Sil</button>
+      </div>
+    </div>`;
+  }).join("") : `<p class="note">${D.defter.length ? "Ödenmemiş iş yok." : "Defter boş. Yukarıdan iş ekle, ya da Hesapla ekranında hesaptan sonra Deftere ekle'ye bas."}</p>`;
+  const top = D.defter.reduce((a, x) => a + n(x.tutar), 0);
+  const odenen = D.defter.reduce((a, x) => a + (x.odendi ? n(x.tutar) : 0), 0);
+  const kalanAdet = D.defter.filter(x => !x.odendi).length;
+  $("dToplam").innerHTML = `
+    <div class="top"><span>Tüm işler (${D.defter.length})</span><b>${tl(top)}</b></div>
+    <div class="top okc"><span>Ödenen</span><b>${tl(odenen)}</b></div>
+    <div class="top ${top - odenen > 0 ? "warn" : ""}"><span>Kalan alacak${kalanAdet ? ` (${kalanAdet} iş)` : ""}</span><b>${tl(top - odenen)}</b></div>`;
+}
+$("dListe").onclick = e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.ode) { const x = D.defter.find(y => y.id === t.dataset.ode); if (x) { x.odendi = !x.odendi; save(); renderDefterListe(); } }
+  else if (t.dataset.duz) {
+    const x = D.defter.find(y => y.id === t.dataset.duz); if (!x) return;
+    dDuzen = x.id; dFormDoldur(x); $("dBaslik").textContent = "İşi düzenle"; $("dKaydet").textContent = "Değişikliği kaydet"; $("dVazgec").classList.remove("hidden");
+    $("dForm").scrollIntoView({ behavior: "smooth" });
+  } else if (t.dataset.sil) {
+    const x = D.defter.find(y => y.id === t.dataset.sil); if (!x) return;
+    if (!confirm(`"${x.ad}" defterden silinsin mi?`)) return;
+    D.defter = D.defter.filter(y => y.id !== x.id); if (dDuzen === x.id) dFormSifirla(); save(); renderDefterListe();
+  }
+};
+function renderDefter() { if (!dDuzen && !$("dAd").value && !dTutarElle) dFormSifirla(); renderDefterListe(); }
 
 /* ---------- OTOMATİK GÜNCELLEME ---------- */
 function okNum(x, lo, hi) { return typeof x === "number" && isFinite(x) && x >= lo && x <= hi; }
