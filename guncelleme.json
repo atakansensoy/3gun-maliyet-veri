@@ -1,7 +1,7 @@
 {
- "versionCode": 19,
- "versionName": "1.8.4",
+ "versionCode": 20,
+ "versionName": "1.8.5",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "97813eb3731734585f35bc07821dcdfedd166ea6b944118b3b687b9e5e14e53e",
- "notlar": "Teklif takibi, Muhasebeci için Excel, satış kanalları, yazıcı panosu ve ana ekran widget'ı, makara QR etiketi, İngilizce ve dövizli teklif, teslim günü, sabit giderler, malzemeler, hazır ürün rafı, güven rozetleri ve müşteriye durum mesajı."
+ "sha256": "04b7b920fa42fb907273038662ae70137b1c25996df27a3cac802ef4dba737d4",
+ "notlar": "Madalya rozetler, bildirim ekranı, kapora, başarısız baskı kaydı, yedek hatırlatması, kapatılabilir reklam şeridi ve satış kanalı kesintisinin kasada görünmesi."
 }

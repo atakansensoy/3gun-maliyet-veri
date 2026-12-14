@@ -518,6 +518,7 @@ html[data-tema="koyu"] .anahtar input:checked+span{background:#30D158}
 .rcparca .rcbas input{flex:1}
 .vteski{display:block;margin-top:4px;font-size:12px;color:var(--dikkat);font-weight:600}
 .rzsatir{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pzrozet.rz{background:var(--anaAcik);color:var(--ana)}.pzrozet.rz .ic{width:12px;height:12px;vertical-align:-2px;margin-right:3px}.pzrozet.tsr{margin:0 6px 2px 0;background:var(--anaAcik);color:var(--ana)}.ykliste{margin:10px 0 10px 18px;padding:0;color:var(--soluk);font-size:14px;line-height:1.45}.ykliste li{margin:4px 0}.rzkart .rzik{display:inline-flex;width:28px;color:var(--soluk)}.rzkart.on .rzik{color:var(--ana)}#pzYakinda .menu-btn .pzrozet{margin-left:auto}
+#bildirimBtn{position:relative}#bildirimSayi{position:absolute;top:2px;right:2px;background:var(--anaDolgu);color:var(--uzerinde);font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:9px;padding:0 4px;display:grid;place-items:center}#bildirimSayi.hidden{display:none}.bdkart{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--yuzey);border:0;border-radius:12px;padding:14px;margin:0 0 10px;color:var(--yazi);font:inherit;cursor:pointer}.bdkart .gov{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.bdkart small{color:var(--soluk);font-size:13px}.bdkart.yeni{box-shadow:inset 3px 0 0 var(--ana)}.bdik{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--anaAcik);color:var(--ana)}.rzizgara{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rzhucre{background:var(--yuzey);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.rzhucre b{font-size:14px}.rzhucre small{color:var(--soluk);font-size:12px;line-height:1.35}.rzhucre:not(.on) .rzm{opacity:.75}.rzcubuk{display:block;width:80%;height:6px;border-radius:3px;background:var(--alan);overflow:hidden}.rzcubuk i{display:block;height:100%;background:var(--ana);border-radius:3px}.pzrozet.rz{display:inline-flex;align-items:center;gap:4px}.pzrozet.rz .rzm{flex:none}.rzmini{display:inline-flex;gap:2px;vertical-align:middle;margin-right:6px}
 </style>
 </head>
 <body>
@@ -778,6 +779,7 @@ try{
   <div class="logo"><svg class="lgo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><clipPath id="lcU"><rect width="1024" height="1024" rx="230"/></clipPath></defs><g clip-path="url(#lcU)"><defs><linearGradient id="lgU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4EA"/><stop offset="1" stop-color="#FFDDC4"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgU)"/><ellipse cx="500" cy="880" rx="250" ry="26" fill="#C2410C" opacity=".13"/><rect x="300" y="754" width="424" height="96" rx="48" fill="#E2461B"/><rect x="322" y="767" width="364" height="16" rx="8" fill="#fff" opacity=".32"/><rect x="300" y="644" width="424" height="96" rx="48" fill="#F25A22"/><rect x="322" y="657" width="364" height="16" rx="8" fill="#fff" opacity=".32"/><rect x="300" y="534" width="180" height="96" rx="48" fill="#FF7330"/><rect x="322" y="547" width="120" height="16" rx="8" fill="#fff" opacity=".32"/><rect x="300" y="424" width="180" height="96" rx="48" fill="#FF8C3E"/><rect x="322" y="437" width="120" height="16" rx="8" fill="#fff" opacity=".32"/><rect x="300" y="314" width="128" height="96" rx="48" fill="#FFA853"/><rect x="322" y="327" width="68" height="16" rx="8" fill="#fff" opacity=".32"/><circle cx="474" cy="288" r="22" fill="#FFC94A" opacity=".45"/><rect x="396" y="124" width="156" height="92" rx="30" fill="#2A2135"/><rect x="418" y="142" width="72" height="14" rx="7" fill="#fff" opacity=".18"/><path d="M428 216 L520 216 L490 268 L458 268 Z" fill="#4A3C5C" stroke="#4A3C5C" stroke-width="14" stroke-linejoin="round"/><circle cx="474" cy="284" r="12" fill="#FFC94A"/></g></svg></div>
   <div class="ustbaslik"><h1 id="ustBaslik">Layerly</h1><p id="ustAlt">Art'st Studio</p></div>
   <div class="ustdugme">
+    <button class="ikonbtn" id="bildirimBtn" aria-label="Bildirimler"><svg class="ic"><use href="#i-zil"/></svg><span class="rozet hidden" id="bildirimSayi"></span></button>
     <button class="ikonbtn" id="ozetBtn" aria-label="Özet"><svg class="ic"><use href="#i-ozet"/></svg></button>
     <button class="ikonbtn" id="ayarBtn" aria-label="Ayarlar"><svg class="ic"><use href="#i-ayar"/></svg></button>
   </div>
@@ -1417,6 +1419,7 @@ try{
       <h2>Ödeme</h2>
       <label id="dOdemeLbl">İşin parası</label>
       <div class="seg" id="dOdeme"><button data-o="0" class="on">Alınmadı</button><button data-o="1">Alındı</button></div>
+      <div id="dKaporaWrap"><label for="dKapora">Ön ödeme (kapora) aldıysan yaz</label><input id="dKapora" type="number" inputmode="decimal" min="0" placeholder="0"></div>
       <div id="dFilOdemeWrap">
         <label>Filament parası</label>
         <div class="seg" id="dFilOdeme"><button data-o="0" class="on">Alınmadı</button><button data-o="1">Alındı</button></div>
@@ -1431,6 +1434,7 @@ try{
       </div>
       <p class="not hidden" id="dFotoYok">Fotoğraf eklemek için uygulamanın yeni sürümü gerekiyor.</p>
     </div>
+    <p class="not hidden" id="dFireNot"></p>
     <button class="btn" id="dKaydet">Deftere kaydet</button>
     <div class="btnlar" id="dDuzenBtn">
       <button class="btn" id="dTekrar"><svg class="ic"><use href="#i-hesap"/></svg>Yeniden fiyatla</button>
@@ -1672,6 +1676,10 @@ try{
   </div>
 
   <!-- MODEL -->
+  <div class="sayfa hidden" id="sh-bildirim">
+    <div class="sayfa-bas"><h2>Bildirimler</h2><button class="ikonbtn" data-kapat aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div id="bdIcerik"></div>
+  </div>
   <div class="sayfa hidden" id="sh-yakinda">
     <div class="sayfa-bas"><h2 id="ykBaslik">Yakında</h2><button class="ikonbtn" data-kapat aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div id="ykIcerik"></div>
@@ -1694,7 +1702,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 19;
+const UI_SURUM = 20;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -2083,7 +2091,7 @@ $("teklifBtn").onclick = () => { if (last) teklifAc(last); };
 const makaraKg = id => { const s = D.stok.find(x => x.id === id); return s && n(s.gram) > 0 && n(s.fiyat) > 0 ? n(s.fiyat) / n(s.gram) * 1000 : 0; };
 const isAd = x => x.ad || (x.matAd ? x.matAd + " baskı" : "Baskı");
 const musteriAd = x => (x.musteri || "").trim();
-const isBorc = x => (x.odendi ? 0 : n(x.tutar)) + (x.kimin === "aldim" && !x.filOdendi ? n(x.filAlim) : 0);
+const isBorc = x => (x.odendi ? 0 : Math.max(0, n(x.tutar) - n(x.kapora))) + (x.kimin === "aldim" && !x.filOdendi ? n(x.filAlim) : 0);
 const isToplam = x => n(x.tutar) + (x.kimin === "aldim" ? n(x.filAlim) : 0);
 const isSaat = x => n(x.saat) + n(x.dk) / 60;
 const isGram = x => x.kimin === "musteri" ? 0 : payli(x.gram, x.fire);
@@ -2229,7 +2237,7 @@ function isSatir(x, musteriGoster = true) {
     <div class="gov"><div class="ad">${esc(isAd(x))}</div><div class="alt">${alt}</div>
       <div class="etiketler">
         <button class="ode durum ${isDurum(x)}" data-durum="${esc(x.id)}">${DURUM[isDurum(x)]}</button>
-        <button class="ode ${x.odendi ? "on" : ""}" data-ode="${esc(x.id)}" data-alan="odendi">${x.odendi ? ic("tik", 1) + (aldim ? "İşçilik alındı" : "Alındı") : (aldim ? "İşçilik bekliyor" : "Para bekliyor")}</button>
+        <button class="ode ${x.odendi ? "on" : ""}" data-ode="${esc(x.id)}" data-alan="odendi">${x.odendi ? ic("tik", 1) + (aldim ? "İşçilik alındı" : "Alındı") : (n(x.kapora) > 0 ? "Kapora alındı" : aldim ? "İşçilik bekliyor" : "Para bekliyor")}</button>
         ${aldim ? `<button class="ode ${x.filOdendi ? "on" : ""}" data-ode="${esc(x.id)}" data-alan="filOdendi">${x.filOdendi ? ic("tik", 1) + "Filament alındı" : "Filament " + tl(n(x.filAlim))}</button>` : ""}
       </div></div>
     <div class="sag"><b>${tl(isToplam(x))}</b>${borc > 0 && borc < isToplam(x) ? `<span class="kucukyazi dikkat">${tl(borc)} kaldı</span>` : ""}</div>
@@ -2334,7 +2342,7 @@ $("mkAdDegis").onclick = async () => {
 
 /* ---------- ATÖLYE: STOK ---------- */
 const makaraAd = s => [find(D.mats, s.tur)?.ad || "Filament", s.renk, s.marka].filter(Boolean).join(" · ");
-const stokKullanilan = s => D.defter.filter(x => x.makara === s.id && x.kimin !== "musteri").reduce((a, x) => a + payli(x.gram, x.fire), 0);
+const stokKullanilan = s => D.defter.filter(x => x.makara === s.id && x.kimin !== "musteri").reduce((a, x) => a + payli(x.gram, x.fire) + (typeof fireGram === "function" ? fireGram(x) : 0), 0);
 const stokKalan = s => Math.max(0, n(s.gram) - stokKullanilan(s) + n(s.ayar));
 let sDuzen = null, aSekme = "stok";
 $("aSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; aSekme = b.dataset.a; renderAtolye(); };
@@ -2787,7 +2795,7 @@ function renderSettings() {
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 || D.s.isHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.8.4 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm 1.8.5 · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -4762,7 +4770,7 @@ async function odemeOzetiPaylas(kim, isler) {
   let borc = 0, top = 0;
   sirala(isler).forEach(x => {
     const aldim = x.kimin === "aldim" && n(x.filAlim) > 0;
-    bl.push({ tur: "satir", sol: isAd(x), alt: trTarih(x.tarih) + " · " + (x.odendi ? "ödendi" : "ödenmedi"), sag: tl(n(x.tutar)), renk: x.odendi ? "#1F7A4A" : "#16171A" });
+    bl.push({ tur: "satir", sol: isAd(x), alt: trTarih(x.tarih) + " · " + (x.odendi ? "ödendi" : n(x.kapora) > 0 ? tl(n(x.kapora)) + " kapora alındı" : "ödenmedi"), sag: tl(n(x.tutar)), renk: x.odendi ? "#1F7A4A" : "#16171A" });
     if (aldim) bl.push({ tur: "satir", sol: "Filament (" + (x.matAd || "") + ")", alt: x.filOdendi ? "ödendi" : "ödenmedi", sag: tl(n(x.filAlim)), renk: x.filOdendi ? "#1F7A4A" : "#16171A" });
     borc += isBorc(x); top += isToplam(x);
   });
@@ -6146,6 +6154,222 @@ function reklamBirim(ad) {
   return (reklamPlay() && reklamAyar[tur]) || K[tur];
 }
 
+</script>
+<script>
+/* 1.8.5 yeni özellikler */
+/* ---------- 1.8.5: güven rozetleri madalya görünümünde, uygulama içi bildirim ekranı ---------- */
+const RZ_RENK = { zamaninda: "#0E9F8E", is10: "#B5713A", is50: "#7D8996", is100: "#D49B12", musteri3: "#E8601F", yildiz: "#E2A50A" };
+function rozetIcerik(id) {
+  if (id === "zamaninda") return '<circle cx="32" cy="30" r="10.5" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M32 23.5v7l4.8 3.2" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  if (/^is\d+$/.test(id)) { const t = id.slice(2); return `<text x="32" y="${t.length > 2 ? 35.5 : 37}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="${t.length > 2 ? 15 : 19}" fill="#fff">${t}</text>`; }
+  if (id === "musteri3") return '<path d="M32 41s-11.5-6.9-11.5-14.4c0-3.6 2.7-6.3 6.1-6.3 2.3 0 4.3 1.2 5.4 3.1 1.1-1.9 3.1-3.1 5.4-3.1 3.4 0 6.1 2.7 6.1 6.3C43.5 34.1 32 41 32 41z" fill="#fff"/>';
+  const p = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 5.2 : 12, a = -Math.PI / 2 + i * Math.PI / 5; p.push((32 + r * Math.cos(a)).toFixed(1) + "," + (31 + r * Math.sin(a)).toFixed(1)); }
+  return `<polygon points="${p.join(" ")}" fill="#fff"/>`;
+}
+function rozetSvg(id, on, boy) {
+  const c = on ? (RZ_RENK[id] || "#E8601F") : "#B9BDC4", b = boy || 48;
+  return `<svg class="rzm${on ? " on" : ""}" viewBox="0 0 64 78" width="${b}" height="${Math.round(b * 78 / 64)}" aria-hidden="true">
+    <path d="M20 46 14 76l9.5-5.5L30 77l4-29z" fill="${c}" opacity=".72"/><path d="M44 46l6 30-9.5-5.5L34 77l-4-29z" fill="${c}" opacity=".72"/>
+    <circle cx="32" cy="30" r="27" fill="${c}"/><circle cx="32" cy="30" r="21.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>${rozetIcerik(id)}</svg>`;
+}
+function rozetYuzde(r) {
+  const m = String(r.ilerleme || "").match(/(\d+)\/(\d+)/); if (m) return Math.min(100, Math.round(+m[1] / +m[2] * 100));
+  const z = String(r.ilerleme || "").match(/(\d+) işin (\d+) tanesi/); if (z) return Math.min(100, Math.round(Math.min(+z[1], 5) / 5 * 100));
+  return 0;
+}
+pzRozetHtml = function (u) {
+  const L = Array.isArray(u && u.rozetler) ? u.rozetler : [];
+  const A = L.map(id => ROZET_TANIM.find(r => r.id === id)).filter(Boolean);
+  return A.length ? `<span class="rzsatir">${A.map(r => `<span class="pzrozet rz">${rozetSvg(r.id, true, 15)}${esc(r.ad)}</span>`).join("")}</span>` : "";
+};
+rozetSayfaAc = function () {
+  const R = rozetDurum(), k = R.filter(r => r.kazandi).length;
+  try { D.s.rozetGoruldu = Array.from(new Set((D.s.rozetGoruldu || []).concat(R.filter(r => r.kazandi).map(r => r.id)))); save(); } catch (e) {}
+  $("ykBaslik").textContent = "Güven rozetlerin";
+  $("ykIcerik").innerHTML = `<p class="not" style="margin:0 4px 12px">${k ? `${R.length} rozetten ${k} tanesini kazandın.` : "Henüz rozetin yok."} Rozetler defterindeki işlerden hesaplanır; pazar açılınca profilinde görünecek.</p>
+    <div class="rzizgara">${R.map(r => `<div class="rzhucre${r.kazandi ? " on" : ""}">${rozetSvg(r.id, r.kazandi, 56)}<b>${esc(r.ad)}</b><small>${esc(r.kazandi ? r.alt : r.ilerleme)}</small>${r.kazandi ? `<span class="pzrozet ana">Kazandın</span>` : r.sunucu ? `<span class="pzrozet">Yakında</span>` : `<span class="rzcubuk"><i style="width:${rozetYuzde(r)}%"></i></span>`}</div>`).join("")}</div>
+    <button class="btn duz" id="ykRozetPazar" style="margin-top:14px">Pazar profilimde göster</button>`;
+  sayfaAc("sh-yakinda");
+};
+pzYakindaCiz = function () {
+  const R = rozetDurum().filter(r => r.kazandi), el = $("pzYkRozetAlt"); if (!el) return;
+  el.innerHTML = R.length ? `<span class="rzmini">${R.slice(0, 5).map(r => rozetSvg(r.id, true, 18)).join("")}</span>${R.length} rozet kazandın` : "Defterindeki işlerden hesaplanır";
+};
+
+/* ---------- BİLDİRİMLER: telefonda olan her şey tek yerde ---------- */
+const BD_TUR = {
+  teslim: { ad: "Teslim", ik: "defter", git: () => { dFiltre = "teslim"; git("defter"); try { segSec("dFiltre", "f", "teslim"); renderDefterListe(); } catch (e) {} } },
+  teklif: { ad: "Teklif", ik: "zil", git: () => { gFiltre = "bekleyen"; kSekme = "kut"; git("kesfet"); } },
+  filament: { ad: "Stok", ik: "makara", git: () => { aSekme = "stok"; git("atolye"); } },
+  malzeme: { ad: "Stok", ik: "atolye", git: () => { aSekme = "yardimci"; git("atolye"); } },
+  para: { ad: "Para", ik: "uyari", git: () => { dFiltre = "borc"; git("defter"); try { segSec("dFiltre", "f", "borc"); renderDefterListe(); } catch (e) {} } },
+  bakim: { ad: "Bakım", ik: "bakim", git: () => { aSekme = "bakim"; git("atolye"); } },
+  baski: { ad: "Yazıcı", ik: "yazici", git: () => { git("defter"); try { panoAc(); } catch (e) {} } },
+  rozet: { ad: "Rozet", ik: "tik", git: () => rozetSayfaAc() },
+  pazar: { ad: "Pazar", ik: "pazar", git: () => { pzSek = "mesajlar"; git("pazar"); } }
+};
+const bdId = (tur, s) => tur + ":" + String(s).slice(0, 80);
+function bildirimler() {
+  const bg = bugun(), G = [];
+  const ekle = (tur, baslik, satirlar) => { if (satirlar.length) G.push({ tur, baslik, satirlar: satirlar.map(s => ({ id: bdId(tur, baslik + "|" + s), s })) }); };
+  let U = []; try { U = uyarilarHazirla().filter(u => (u.gun || bg) <= bg); } catch (e) {}
+  const grp = {}; U.forEach(u => { const t = u.grup === 10 || u.grup === 11 ? "teslim" : u.grup === 12 ? "teklif" : u.grup === 13 ? "filament" : u.grup === 14 ? "malzeme" : "teslim"; const k = t + "|" + u.baslik; (grp[k] = grp[k] || { t, b: u.baslik, s: [] }).s.push(u.satir); });
+  Object.values(grp).forEach(g => ekle(g.t, g.b, g.s));
+  try { ekle("para", "Parası gecikenler", D.defter.filter(x => isBorc(x) > 0 && vadeHesap(x) <= bg).map(x => `${[musteriAd(x), isAd(x)].filter(Boolean).join(" · ")} · ${tl(isBorc(x))}`)); } catch (e) {}
+  try { ekle("baski", "Teslim bekleyen hazır işler", D.defter.filter(x => isDurum(x) === "hazir").map(x => [musteriAd(x), isAd(x)].filter(Boolean).join(" · "))); } catch (e) {}
+  try { ekle("baski", "Baskısı bitmiş olmalı", D.defter.filter(x => isDurum(x) === "baskida" && x.baslangic && isSaat(x) > 0 && x.baslangic + isSureMs(x) <= Date.now()).map(x => `${isAd(x)}${x.makine ? " · " + makAdi(x.makine) : ""}`)); } catch (e) {}
+  try { ekle("bakim", "Bakım zamanı", bakimGelenler().map(b => `${b.m.ad}: ${b.p.ad}`)); } catch (e) {}
+  try { const gor = D.s.rozetGoruldu || []; ekle("rozet", "Yeni rozet kazandın", rozetDurum().filter(r => r.kazandi && !gor.includes(r.id)).map(r => r.ad)); } catch (e) {}
+  try { const rz = $("rozetPazar"); if (pzUrl() && pzTok && rz && !rz.classList.contains("hidden")) ekle("pazar", "Pazar'da seni bekleyenler", [`${rz.textContent} yeni mesaj ya da istek`]); } catch (e) {}
+  return G;
+}
+const bdGordu = () => { const g = D.s.bdGordu; return Array.isArray(g) ? g : []; };
+function bdOkunmamis() { const g = new Set(bdGordu()); return bildirimler().reduce((a, x) => a + x.satirlar.filter(s => !g.has(s.id)).length, 0); }
+function bdRozetCiz() { const el = $("bildirimSayi"); if (!el) return; let k = 0; try { k = bdOkunmamis(); } catch (e) {} el.textContent = k > 9 ? "9+" : k; el.classList.toggle("hidden", !k); $("bildirimBtn").setAttribute("aria-label", k ? `Bildirimler, ${k} yeni` : "Bildirimler"); }
+const BD_YAKINDA = [["Pazar mesajları", "Müşteri ya da üretici sana yazınca"], ["Yeni talepler ve sana özel istekler", "Şehrine uyan baskı talebi açılınca"], ["Teklif cevabı ve sipariş", "Müşteri teklifini linkten kabul edince"], ["Takip linki", "Müşteri işinin durumuna bakınca"], ["Puan ve haftanın işi", "Puan aldığında ya da işin öne çıkınca"]];
+function bildirimAc() {
+  const G = bildirimler(), g = new Set(bdGordu()), yeniler = [];
+  const sunucu = !!(pzUrl() && pzTok);
+  $("bdIcerik").innerHTML = (G.length ? G.map((x, i) => {
+    const T = BD_TUR[x.tur] || BD_TUR.teslim, ys = x.satirlar.filter(s => !g.has(s.id)).length;
+    x.satirlar.forEach(s => yeniler.push(s.id));
+    return `<button class="bdkart${ys ? " yeni" : ""}" data-bd="${i}"><span class="bdik">${ic(T.ik)}</span><span class="gov"><b>${esc(x.baslik)}${ys ? ` <span class="pzrozet ana">${ys} yeni</span>` : ""}</b>${x.satirlar.slice(0, 4).map(s => `<small>${esc(s.s)}</small>`).join("")}${x.satirlar.length > 4 ? `<small>ve ${x.satirlar.length - 4} tane daha</small>` : ""}</span>${ic("ileri", 1)}</button>`;
+  }).join("") : `<div class="bos-durum">${ic("zil")}<br>Şu an yeni bir şey yok. Teslim günü, geciken para, azalan filament ve cevap bekleyen teklifler burada görünür.</div>`)
+    + `<div class="kart"><h2>Sunucu açılınca burada</h2><p class="not">Bunlar Layerly sunucusu kurulunca gelir; telefonun bildirim çubuğuna da düşer.</p>${BD_YAKINDA.map(([a, b], i) => `<div class="menu-btn" style="cursor:default"><span class="gov">${esc(a)}<small>${esc(b)}</small></span>${i === 0 && sunucu ? `<span class="pzrozet iyi">Açık</span>` : `<span class="pzrozet">Yakında</span>`}</div>`).join("")}</div>
+    <button class="btn duz" id="bdAyar">Bildirim ayarları</button>`;
+  sayfaAc("sh-bildirim");
+  try { D.s.bdGordu = Array.from(new Set(bdGordu().concat(yeniler))).slice(-400); D.s.rozetGoruldu = Array.from(new Set((D.s.rozetGoruldu || []).concat(rozetKazanilan()))); save(); } catch (e) {}
+  bildirimAc.son = G; bdRozetCiz();
+}
+$("bildirimBtn").onclick = bildirimAc;
+$("bdIcerik").addEventListener("click", e => {
+  if (e.target.closest("#bdAyar")) { sayfaKapat(); git("ayar"); return; }
+  const b = e.target.closest("[data-bd]"); if (!b) return;
+  const x = (bildirimAc.son || [])[+b.dataset.bd]; if (!x) return;
+  const T = BD_TUR[x.tur] || BD_TUR.teslim; if (x.tur !== "rozet") sayfaKapat(); T.git();
+});
+let bdZ = null;
+document.addEventListener("click", () => { clearTimeout(bdZ); bdZ = setTimeout(bdRozetCiz, 250); }, true);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) bdRozetCiz(); });
+setInterval(() => { if (!document.hidden) bdRozetCiz(); }, 60000);
+setTimeout(bdRozetCiz, 600);
+
+</script>
+<script>
+/* ---------- 1.8.5 amaç gözden geçirme: kapora, başarısız baskı, yedek hatırlatma ---------- */
+/* Kapora: işin parasının bir kısmı önceden alındıysa kalan alacak olarak görünür */
+function kapGoster() { const w = $("dKaporaWrap"); if (w) w.classList.toggle("hidden", !!dOdendi); }
+$("dOdeme").addEventListener("click", () => setTimeout(kapGoster, 0));
+const _dFormAc185 = dFormAc;
+dFormAc = function (e = {}, duzen = null) {
+  const r = _dFormAc185.apply(this, arguments);
+  $("dKapora").value = e && n(e.kapora) ? n(e.kapora) : "";
+  kapGoster(); fireNotCiz(e || {});
+  return r;
+};
+const _dEk185 = dEkAlanlar;
+dEkAlanlar = function () {
+  const r = _dEk185.apply(this, arguments), o = dAcikE || {};
+  const k = n($("dKapora").value);
+  if (!dOdendi && k > 0) { r.kapora = k; r.kapTarih = o.kapTarih && n(o.kapora) === k ? o.kapTarih : bugun(); }
+  if (Array.isArray(o.fireler) && o.fireler.length) r.fireler = o.fireler;
+  return r;
+};
+const _kHar185 = kHareketler;
+kHareketler = function () {
+  const h = _kHar185.apply(this, arguments);
+  D.defter.forEach(x => { if (!x.odendi && n(x.kapora) > 0) h.push({ id: "k" + x.id, tur: "gelir", ad: [musteriAd(x), isAd(x)].filter(Boolean).join(" · "), alt: "Defter: kapora", tutar: Math.min(n(x.kapora), n(x.tutar) || n(x.kapora)), tarih: x.kapTarih || x.tarih, oto: "defter", ref: x.id, eklendi: x.eklendi || 0 }); });
+  return h;
+};
+
+/* Başarısız baskı: harcanan filament makaradan düşer, kaybı işin kârından çıkar, iş sıraya döner */
+function fireGram(x) { return (x.fireler || []).reduce((a, f) => a + n(f.gram), 0); }
+const fireSaat = x => (x.fireler || []).reduce((a, f) => a + n(f.saat), 0);
+function fireMaliyet(x) {
+  if (!x || !(x.fireler || []).length) return 0;
+  const M = D.machines.find(m => m.id === x.makine) || D.machines[0] || {}, saat = fireSaat(x);
+  const T = D.tarifs.find(t => t.id === D.s.tarif) || D.tarifs[0] || { fiyat: 0 };
+  let kg = 0;
+  if (x.kimin !== "musteri") { const s = D.stok.find(k => k.id === x.makara); kg = s && n(s.gram) > 0 && n(s.fiyat) > 0 ? n(s.fiyat) / n(s.gram) * 1000 : n((D.mats.find(m => m.id === x.mat) || {}).kg); }
+  return fireGram(x) / 1000 * kg + saat * n(M.guc) / 1000 * n(T.fiyat) + (n(M.omur) > 0 ? saat * n(M.fiyat) / n(M.omur) : 0);
+}
+const _isMal185 = isMaliyet;
+isMaliyet = function (x) { return _isMal185.apply(this, arguments) + fireMaliyet(x); };
+async function baskiBasarisiz(x) {
+  const gecen = x.baslangic ? Math.max(0, (Date.now() - x.baslangic) / 3600000) : isSaat(x);
+  const oran = isSaat(x) > 0 ? Math.min(1, gecen / isSaat(x)) : 1;
+  const tahmin = Math.round(isGram(x) * oran) || Math.round(isGram(x)) || 0;
+  const v = await soru("Baskı başarısız mı oldu?", { alt: "Boşa giden filamenti gram olarak yaz. Makaradan düşer, kaybı bu işin kârından çıkar, iş yeniden sıraya döner.", deger: tahmin, evet: "Kaydet" });
+  sayfaAc("sh-pano");
+  if (v === null || v === false) return;
+  (x.fireler = x.fireler || []).push({ tarih: bugun(), gram: n(v), saat: Math.round(gecen * 100) / 100 });
+  x.durum = "bekliyor"; delete x.baslangic; delete x.bitis;
+  panoDegisti(); tost("Kaydedildi. İş yeniden sırada.");
+}
+const _panoCiz185 = panoCiz;
+panoCiz = function () {
+  const r = _panoCiz185.apply(this, arguments);
+  document.querySelectorAll("#pnMak [data-pnbitti]").forEach(b => {
+    if (b.parentNode.querySelector("[data-pnfire]")) return;
+    b.insertAdjacentHTML("afterend", `<button class="btn duz kucuk" data-pnfire="${esc(b.dataset.pnbitti)}">Başarısız oldu</button>`);
+  });
+  return r;
+};
+$("sh-pano").addEventListener("click", e => {
+  const b = e.target.closest("[data-pnfire]"); if (!b) return;
+  const x = D.defter.find(y => y.id === b.dataset.pnfire); if (x) baskiBasarisiz(x);
+});
+function fireNotCiz(e) {
+  const p = $("dFireNot"); if (!p) return;
+  const L = e.fireler || [];
+  p.classList.toggle("hidden", !L.length);
+  p.textContent = L.length ? `Bu işte ${L.length} başarısız baskı: ${num(fireGram(e), 0)} g filament${fireSaat(e) ? ", " + num(fireSaat(e), 1) + " sa" : ""}. Kârdan düşüldü.` : "";
+}
+
+/* Yedek hatırlatma: telefon bozulursa kayıtlar gitmesin */
+BD_TUR.yedek = { ad: "Yedek", ik: "yedek", git: () => { git("ayar"); setTimeout(() => { try { $("yedekNot").scrollIntoView({ block: "center" }); } catch (e) {} }, 60); } };
+const _bildirimler185 = bildirimler;
+bildirimler = function () {
+  const G = _bildirimler185.apply(this, arguments);
+  try {
+    const son = D.s.sonYedek, gun = son ? (Date.parse(bugun()) - Date.parse(son)) / 864e5 : Infinity;
+    if (D.defter.length >= 5 && gun >= 30) {
+      const s = son ? "Son yedeğin üzerinden bir ay geçti. Telefon bozulursa kayıtların gitmesin." : "Henüz hiç yedek almadın. Telefon bozulursa kayıtların gitmesin.";
+      G.push({ tur: "yedek", baslik: "Yedek al", satirlar: [{ id: bdId("yedek", s + (son || "")), s }] });
+    }
+  } catch (e) {}
+  return G;
+};
+</script>
+<script>
+/* ---------- 1.8.5 REKLAM ŞERİDİ: uygulamanın altındaki kapatılabilir şerit; tam ekran reklam yok ----------
+   Hangi ekranda hangi reklam: REKLAM_TUR. Kimlik: reklamBirim (Play sürümü gerçek, elle kurulan sürüm Google test). */
+let reklamSonYer = null;
+if (var_("reklamAc")) {
+  reklamYenile = function () {
+    document.querySelectorAll(".reklam[data-reklam]").forEach(el => el.classList.add("hidden"));
+    const ad = REKLAM_TUR[ekran] ? ekran : "";
+    const yer = ad && reklamAyar.acik === true && !reklamKapali(ad) ? ad : "";
+    if (yer === reklamSonYer) return;
+    reklamSonYer = yer;
+    try { if (yer) AND.reklamAc(yer, reklamBirim(yer), REKLAM_TUR[yer]); else AND.reklamGizle(""); } catch (e) {}
+  };
+  const reklamEskiGit = git;
+  git = function (t) { reklamEskiGit(t); reklamYenile(); };
+}
+window.reklamKapatildi = ad => { try { if (/^[a-z]+$/.test(ad || "")) localStorage.setItem("layerly_rk_" + ad, Date.now()); } catch (e) {} reklamSonYer = ""; };
+/* Satış kanalı kesintisi (Trendyol, Etsy…): para hareketlerinde gider olarak görünür; yoksa kasa kârı fazla gösterirdi.
+   Sadece satıcının kendi ekranında; müşteriye giden hiçbir şeye girmez. */
+const _kHar185k = kHareketler;
+kHareketler = function () {
+  const h = _kHar185k.apply(this, arguments);
+  D.defter.forEach(x => {
+    if (!x.odendi || !x.kanal || x.kanal === "dogrudan") return;
+    const k = kanalBul(x.kanal), t = k ? Math.round(kanalKesinti(k, isToplam(x)) * 100) / 100 : 0;
+    if (t > 0) h.push({ id: "kk" + x.id, tur: "gider", kat: "diger", ad: k.ad + " kesintisi: " + [musteriAd(x), isAd(x)].filter(Boolean).join(" · "), alt: "Defter: satış kanalı", tutar: t, tarih: x.tarih, oto: "defter", ref: x.id, eklendi: x.eklendi || 0 });
+  });
+  return h;
+};
 </script>
 </body>
 </html>
