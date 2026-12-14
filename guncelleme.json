@@ -1,7 +1,7 @@
 {
- "versionCode": 10,
- "versionName": "1.7.1",
+ "versionCode": 11,
+ "versionName": "1.7.2",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "830a528f534f0de48dcfeea165fe2b8a760cf3b7028b71e476287fd4c3b38252",
- "notlar": "Keşfet yenilendi: aramadan en popüler modeller listelenir, yazım hatasında \"Bunu mu demek istediniz\" çıkar, ilgili aramalar ve popüler kategoriler var, Türkçe aramalar hem Türkçe hem İngilizce yapılır, Ücretsiz / Ücretli filtresi ve sıralama eklendi. Gemini bağlantı hatası düzeltildi; Ayarlar'da \"Anahtarı dene\" düğmesi var. Hızlı tahminde ölçü alanları açıklandı ve ölçüyü fotoğraftan tahmin etme eklendi. Kayıtların aynen kalır."
+ "sha256": "de5a264f044ba82531e092b829040a6f9e2edd705c193974118365f929c4c9fb",
+ "notlar": "Yeni tasarım: büyük yuvarlak kartlar, yüzen alt menü ve ortada Hızlı tahmin düğmesi. Keşfet'te kayan tanıtım kartları, kategori kutucukları ve yana kayan popüler modeller var; filtreler tek düğmede toplandı. Yeni Vitrinim bölümü: bastığın ürünleri resim, ad ve fiyatla ekle, hepsini tek görsel olarak müşterine gönder. Defter'deki bir işi \"Vitrine ekle\" ile aktarabilirsin. Kayıtların aynen kalır."
 }
