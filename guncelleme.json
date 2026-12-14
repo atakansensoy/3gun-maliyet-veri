@@ -1,7 +1,7 @@
 {
- "versionCode": 15,
- "versionName": "1.7.6",
+ "versionCode": 16,
+ "versionName": "1.7.7",
  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "cc1d138ec9f75ca2f0fd9962f4c58ead29d8662340f590f74620be5bbbfd13c0",
- "notlar": "Hesap ekranı sadeleşti, ayrıntılar Gelişmiş altında. Yeni: çok renkli baskı maliyeti, uygun makaranın kendiliğinden seçilmesi, iş durumu (bekliyor, baskıda, teslim), tek dokunuşla yeniden fiyatlama, en çok satanlar, Excel (CSV) çıktısı, logolu PDF teklif ve hazır yazıcı listesi. Kayıtların aynen kalır."
+ "sha256": "c4af9f52246ece3af4d1839803d3d2e7fa313c693d86e4bd2be2b5b8d4be4a30",
+ "notlar": "Hesap ekranındaki Gelişmiş bölümü ilk açılışta bozuk görünüyordu, düzeltildi. Yazıcı ayarlarındaki Gelişmiş bölümü ve çok renk satırları da düzeldi. Kayıtların aynen kalır."
 }
