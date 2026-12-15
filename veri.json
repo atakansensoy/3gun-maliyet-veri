@@ -345,10 +345,11 @@
    "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."
   }
  },
- "pazarApi": "",
+ "pazarApi": "https://layerly.artststudio.com/api",
  "reklam": {
   "acik": false,
   "banner": "",
   "yerel": ""
- }
+ },
+ "slicerApi": "https://layerly.artststudio.com/slicer"
 }
