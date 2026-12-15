@@ -1187,9 +1187,11 @@ try{
     <h2>Uygulama güncellemesi</h2>
     <p class="not" id="surumBilgi"></p>
     <p class="not" id="guncDurum"></p>
+    <p class="not" id="ekranDurumYazi"></p>
     <div class="btnlar">
       <button class="btn kucuk" id="guncDenetle">Güncellemeleri denetle</button>
       <button class="btn kucuk hidden" id="guncKur">Güncellemeyi kur</button>
+      <button class="btn kucuk hidden" id="ekranAc">Yeni ekranları aç</button>
     </div>
     <label for="sGuncUrl" class="hidden">Güncelleme adresi</label>
     <input class="hidden" id="sGuncUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Varsayılan adres">
@@ -1703,7 +1705,7 @@ try{
 <script>
 "use strict";
 const KEY = "maliyet3d_v1";
-const UI_SURUM = 23;
+const UI_SURUM = 24;
 const VERI_URL = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/veri.json";
 const FIYATLAR = {"surum": 1, "tarih": "14 Ara 2026", "kur": "Yurt dışı fiyatlar 1 $ = 51,21 TL, 1 € = 55,24 TL ile çevrildi (11 Ara 2026); kargo ve gümrük dahil değil.", "not": "Bulunamayanlar tahmin olarak işaretli.", "makineler": [{"id": "ender3v3", "piyasa": {"fiyat": 21282, "kaynak": "Robolink Market (Porima3D 21.299 TL, stokta yok)"}, "parcalar": [{"ref": "e3_nozul", "ad": "Nozul kiti (Unicorn, hızlı değişen)", "fiyat": 1890, "omur": 1000, "kaynak": "Creality resmi mağaza, 36,85 $", "eskiAd": ["Nozul (pirinç)"], "eski": {"fiyat": 200, "omur": 400}}, {"ref": "e3_hotend", "ad": "Hotend, seramik ısıtıcı, termistör", "fiyat": 1810, "omur": 3000, "kaynak": "spool3d.ca, 49 Kanada doları (yaklaşık çevrildi)", "eskiAd": ["Hotend / ısıtıcı blok, kartuş, termistör"], "eski": {"fiyat": 1200, "omur": 2500}}, {"ref": "e3_pei", "ad": "PEI baskı plakası", "fiyat": 1380, "omur": 1500, "kaynak": "Creality Avrupa mağazası, 24,99 €", "eski": {"fiyat": 900, "omur": 1500}}, {"ref": "e3_kayis", "ad": "Kayış seti (GT2 6 mm, 5 m)", "fiyat": 306, "omur": 3000, "kaynak": "Direnç.net, 5 m GT2 kayış", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 400, "omur": 3000}}, {"ref": "e3_fan", "ad": "Fanlar (hotend + soğutma)", "fiyat": 770, "omur": 3000, "kaynak": "spool3d.ca, 12 + 9 Kanada doları (yaklaşık çevrildi)", "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_eks", "ad": "Ekstrüder dişlisi", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}, {"ref": "e3_ray", "ad": "Teker, rulman, mil bakımı", "fiyat": 600, "omur": 4000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 600, "omur": 4000}}]}, {"id": "creator5pro", "piyasa": {"fiyat": 51519, "kaynak": "Porima3D, stokta (Robotistan 52.915 TL)"}, "parcalar": [{"ref": "c5_nozul", "ad": "Nozul montajı (çelik nozul, hotend dahil)", "fiyat": 1790, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 35 $", "eskiAd": ["Nozul (sertleştirilmiş çelik)"], "eski": {"fiyat": 600, "omur": 1500}}, {"ref": "c5_isitici", "ad": "Nozul montajı / ısıtıcı", "sil": true, "eski": {"fiyat": 2500, "omur": 3000}}, {"ref": "c5_corap", "ad": "Silikon çoraplar", "fiyat": 510, "omur": 500, "kaynak": "Flashforge resmi mağaza, 9,90 $", "eski": {"fiyat": 200, "omur": 500}}, {"ref": "c5_ptfe", "ad": "PTFE / filament kılavuz borusu", "fiyat": 870, "omur": 1500, "kaynak": "Flashforge resmi mağaza, 16,90 $", "eskiAd": ["PTFE borular"], "eski": {"fiyat": 300, "omur": 1500}}, {"ref": "c5_pei", "ad": "PEI baskı plakası", "fiyat": 1530, "omur": 2000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eski": {"fiyat": 1500, "omur": 2000}}, {"ref": "c5_kayis", "ad": "Kayış seti (GT2 6 mm, 2 × 5 m)", "fiyat": 612, "omur": 3000, "kaynak": "Direnç.net GT2 kayış; yazıcıya özel kayış satan bulunamadı", "eskiAd": ["Kayış seti"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_fan", "ad": "Ekstrüder soğutma fanı", "fiyat": 2560, "omur": 3000, "kaynak": "Flashforge resmi mağaza, 49,90 $", "eskiAd": ["Fanlar"], "eski": {"fiyat": 800, "omur": 3000}}, {"ref": "c5_eks", "ad": "Ekstrüder dişli montajı", "fiyat": 1530, "omur": 4000, "kaynak": "Flashforge resmi mağaza, 29,90 $", "eskiAd": ["Ekstrüder montajı"], "eski": {"fiyat": 1500, "omur": 4000}}, {"ref": "c5_hepa", "ad": "HEPA filtre", "fiyat": 760, "omur": 1000, "kaynak": "Flashforge resmi mağaza, 14,90 $"}, {"ref": "c5_ray", "ad": "Ray, rulman bakımı ve yağ", "fiyat": 500, "omur": 3000, "kaynak": "Satan yer bulunamadı", "tahmin": true, "eski": {"fiyat": 500, "omur": 3000}}]}], "mats": [{"id": "pla", "kg": 720, "kaynak": "Porima PLA 1 kg, Filament Marketim"}, {"id": "petg", "kg": 734, "kaynak": "Porima PETG 1 kg, Filament Marketim"}, {"id": "htpetg", "kg": 1000, "kaynak": "Tahmin; HT PETG satan bulunamadı"}, {"id": "asa", "kg": 916, "kaynak": "Porima ASA, Filament Marketim"}, {"id": "abs", "kg": 717, "kaynak": "Porima ABS, Filament Marketim"}, {"id": "tpu", "kg": 1179, "kaynak": "Porima TPU 98A 750 g 884 TL, Filament Marketim (1 kg'a çevrildi)"}, {"id": "cf", "kg": 1580, "kaynak": "Creality Hyper PETG-CF 1 kg, Filament Marketim"}], "sarf": {"tl": 5, "kaynak": "İzopropil alkol 1 L 622 TL (Direnç.net), baskı başına ~5 ml ≈ 3 TL; tabla spreyi 40 ml 285 TL (Robotistan) ≈ 2 TL. 14 Ara 2026."}};
 const uid = () => Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 7);
@@ -2811,7 +2813,7 @@ function renderSettings() {
   $("hNot").textContent = var_("hatirlatmaKur") ? (D.s.hatirlat == 1 || D.s.bakimHatirlat == 1 || D.s.isHatirlat == 1 ? `Her gün saat ${String(D.s.hatirlatSaat).padStart(2, "0")}:00 civarında, gereken bir şey varsa bildirim gelir.` : "")
     : "Bildirimler için uygulamanın 1.4 ya da daha yeni sürümü gerekiyor.";
   $("yedekNot").textContent = D.s.sonYedek ? "Son yedek: " + trTarih(D.s.sonYedek) : "Henüz yedek alınmadı.";
-  $("surumNot").textContent = "Sürüm 1.8.5 · ekran sürümü " + UI_SURUM;
+  $("surumNot").textContent = "Sürüm " + ((surumBilgi() || {}).ad || "1.8.6") + " · ekran sürümü " + UI_SURUM;
   yzAyarGoster(); durumGoster();
 }
 $("t-ayar").addEventListener("change", e => {
@@ -4762,13 +4764,51 @@ async function agaGonder(g) {
 /* ---------- UYGULAMA GÜNCELLEMESİ ---------- */
 const GUNC_VARSAYILAN = "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/guncelleme.json";
 const guncUrl = () => GUNC_VARSAYILAN;
+const GUNC_YEDEK = "https://cdn.jsdelivr.net/gh/atakansensoy/3gun-maliyet-veri@main/guncelleme.json";
+/* Ekran güncellemesi: uygulama açılışta kendisi bakar; Güncellemeleri denetle'ye basınca hemen bakar ve sonucu yazar. */
+const ekranZaman = ms => { const d = new Date(+ms); return isFinite(d) && +ms > 0 ? d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : ""; };
+function ekranSonucYaz(s, zaman) {
+  const el = $("ekranDurumYazi"), ac = $("ekranAc"); if (!el) return;
+  const i = String(s || "").indexOf(":"), tur = i > 0 ? s.slice(0, i) : "", d = i > 0 ? s.slice(i + 1) : "";
+  const z = zaman ? " (" + ekranZaman(zaman) + ")" : "";
+  ac.classList.add("hidden");
+  if (tur === "guncel" || tur === "indi") {
+    if (n(d) > UI_SURUM) { el.textContent = `Yeni ekranlar indi (ekran sürümü ${d}). Açmak için düğmeye bas.` + z; ac.classList.remove("hidden"); }
+    else el.textContent = `Ekranlar güncel (ekran sürümü ${UI_SURUM}).` + z;
+  } else if (tur === "kotu") el.textContent = `Ekran sürümü ${d} bu telefonda açılamadı; eski ekranlarla devam ediliyor. Güncellemeleri denetle'ye basınca yeniden dener.` + z;
+  else if (tur === "geri") el.textContent = `Ekran sürümü ${d} iki kez açılamadı, eski ekranlara dönüldü.` + z;
+  else if (tur === "hata") el.textContent = `Ekran güncellemesi indirilemedi: ${d}.` + z;
+  else el.textContent = "";
+}
+function ekranDurumGoster() {
+  if (!var_("ekranDurum")) return;
+  let o = {}; try { o = JSON.parse(AND.ekranDurum()) || {}; } catch (e) {}
+  const d = String(o.durum || ""), k = d.indexOf("|");
+  if (n(o.indirilen) > UI_SURUM) { ekranSonucYaz("indi:" + o.indirilen); return; }
+  if (k > 0) ekranSonucYaz(d.slice(k + 1), d.slice(0, k));
+}
+async function ekranDenetle() {
+  const el = $("ekranDurumYazi"); if (!el || !var_("ekranGuncelle") || ekranDenetle.calisiyor) return;
+  ekranDenetle.calisiyor = true; $("ekranAc").classList.add("hidden");
+  el.innerHTML = `<span class="yzBekle"><span class="yzNokta"></span>Ekran güncellemesine bakılıyor…</span>`;
+  const id = uid().replace(/[^A-Za-z0-9]/g, "");
+  let s = "";
+  try {
+    AND.ekranGuncelle(id);
+    s = await new Promise(res => { let k = 0; const iv = setInterval(() => { let v = ""; try { v = AND.yzSonuc(id); } catch (e) {} if (v || ++k > 480) { clearInterval(iv); res(v); } }, 250); });
+  } catch (e) {}
+  ekranDenetle.calisiyor = false;
+  if (!s) { el.textContent = "Ekran güncellemesi zamanında bitmedi. Biraz sonra tekrar dene."; return; }
+  ekranSonucYaz(s, Date.now());
+}
 let guncBilgi = null;
 function surumBilgi() { try { return var_("surum") ? JSON.parse(AND.surum()) : null; } catch (e) { return null; } }
 async function guncellemeDenetle(elle) {
   const s = surumBilgi(); if (!s) { if (elle) tost("Bu sürüm uygulama içi güncellemeyi desteklemiyor; 1.6'yı linkten kur."); return; }
   const u = guncUrl(); if (!/^https:\/\//.test(u)) { if (elle) tost("Güncelleme adresi https ile başlamalı."); return; }
-  if (elle) $("guncDurum").textContent = "Denetleniyor…";
-  const r = await webGet(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now());
+  if (elle) { $("guncDurum").textContent = "Denetleniyor…"; ekranDenetle(); }
+  let r = await webGet(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now());
+  if (r.code !== 200 && u === GUNC_VARSAYILAN && var_("ekranGuncelle")) r = await webGet(GUNC_YEDEK + "?t=" + Date.now());
   D.s.guncKontrol = Date.now(); save();
   let j = null; try { j = JSON.parse(r.text); } catch (e) {}
   if (r.code !== 200 || !j || !j.versionCode) { if (elle) $("guncDurum").textContent = r.code === 0 ? "İnternete bağlanılamadı." : "Güncelleme bilgisi okunamadı."; return; }
@@ -4780,7 +4820,8 @@ async function guncellemeDenetle(elle) {
 }
 function guncGoster() {
   const s = surumBilgi();
-  $("surumBilgi").textContent = s ? `Yüklü sürüm: ${s.ad} (${s.kod})` : "Yüklü sürüm bilinmiyor.";
+  $("surumBilgi").textContent = s ? `Yüklü sürüm: ${s.ad} (${s.kod}) · ekran sürümü ${UI_SURUM}` : "Yüklü sürüm bilinmiyor.";
+  if (!ekranDenetle.calisiyor) ekranDurumGoster();
   $("guncKur").classList.toggle("hidden", !guncBilgi);
   if (guncBilgi) $("guncDurum").textContent = `Yeni sürüm hazır: ${guncBilgi.versionName || guncBilgi.versionCode}.`;
 }
@@ -4791,6 +4832,10 @@ async function guncellemeKur() {
   try { AND.guncellemeIndir(id, j.apkUrl, j.sha256.toLowerCase()); } catch (e) { $("guncDurum").textContent = "İndirme başlatılamadı."; $("guncKur").disabled = false; return; }
   const s = await new Promise(res => { let k = 0; const iv = setInterval(() => { let v = ""; try { v = AND.yzSonuc(id); } catch (e) {} if (v || ++k > 2400) { clearInterval(iv); res(v); } }, 250); });
   $("guncKur").disabled = false;
+  if (s === "ag" && /^https:\/\/cdn\.jsdelivr\.net\/gh\/atakansensoy\/3gun-maliyet-veri@/.test(j.apkYedekUrl || "") && !guncellemeKur.yedek) {
+    guncellemeKur.yedek = true; const j2 = Object.assign({}, j, { apkUrl: j.apkYedekUrl }); guncBilgi = j2;
+    try { await guncellemeKur(); } finally { guncellemeKur.yedek = false; guncBilgi = j; } return;
+  }
   const MESAJ = { tamam: "Kurulum ekranı açıldı. Onayla, uygulama güncellenir; kayıtların kalır.", izin: "Android, Layerly'nin uygulama kurmasına izin istiyor. Açılan ekranda izni ver, sonra yine Güncellemeyi kur'a bas.",
     sha: "İnen dosya beklenen dosya değil (doğrulama tutmadı). Kurulmadı.", imza: "İnen dosya senin uygulamanın imzasını taşımıyor. Güvenlik için kurulmadı.", paket: "İnen dosya bu uygulama değil. Kurulmadı.", eski: "İnen sürüm yüklü olandan yeni değil.", buyuk: "Dosya çok büyük.", ag: "İndirilemedi. İnterneti kontrol et." };
   $("guncDurum").textContent = MESAJ[s] || "Güncelleme yapılamadı.";
@@ -4846,6 +4891,7 @@ $("gelismisSil").onclick = async () => {
 };
 $("guncDenetle").onclick = () => guncellemeDenetle(true);
 $("guncKur").onclick = () => guncellemeKur();
+$("ekranAc").onclick = () => { try { AND.ekranYenile(); } catch (e) { tost("Uygulamayı kapatıp açınca yeni ekranlar gelir."); } };
 $("modelTemizle").onclick = async () => {
   if (!var_("modelTemizle")) return;
   if (!await soru("Kullanılmayan model dosyaları silinsin mi?", { alt: "Kütüphanede kayıtlı olanlar kalır.", evet: "Temizle" })) return;

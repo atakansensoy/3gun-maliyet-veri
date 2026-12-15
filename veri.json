@@ -59,8 +59,9 @@
    "kg": 1580
   }
  ],
- "uiSurum": 23,
+ "uiSurum": 24,
  "uiUrl": "https://raw.githubusercontent.com/atakansensoy/3gun-maliyet-veri/main/index.html",
+ "uiYedekUrl": "https://cdn.jsdelivr.net/gh/atakansensoy/3gun-maliyet-veri@main/index.html",
  "piyasa": {
   "tarih": "Aralık 2026",
   "kaynak": "ucuz3d.com gram başı 1,6–6 TL; 3dbasici.com 1,5 TL/g, en az 350 TL; oemotomotiv.com PLA 4, PETG 5 TL/g; pea3d.com saatlik 80–120 TL (PLA)",

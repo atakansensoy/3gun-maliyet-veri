@@ -1,7 +1,8 @@
 {
- "versionCode": 20,
- "versionName": "1.8.5",
- "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
- "sha256": "04b7b920fa42fb907273038662ae70137b1c25996df27a3cac802ef4dba737d4",
- "notlar": "Madalya rozetler, bildirim ekranı, kapora, başarısız baskı kaydı, yedek hatırlatması, kapatılabilir reklam şeridi ve satış kanalı kesintisinin kasada görünmesi."
+  "versionCode": 21,
+  "versionName": "1.8.6",
+  "apkUrl": "https://github.com/atakansensoy/3gun-maliyet-veri/raw/main/Layerly.apk",
+  "sha256": "fc354ea755aff809021b9ca61f138f73287d14174207ddd96688390d9129dfc7",
+  "notlar": "Beş turluk düzeltmeler uygulamanın içinde: kapora, çok renkli iş, yeniden teklif, yapay zekâ bekleme göstergesi. Güncellemeleri denetle artık ekran güncellemesine de bakıyor ve indiremezse nedenini yazıyor; GitHub açılmazsa yedek adresten indiriyor.",
+  "apkYedekUrl": "https://cdn.jsdelivr.net/gh/atakansensoy/3gun-maliyet-veri@main/Layerly.apk"
 }
